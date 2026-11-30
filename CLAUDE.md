@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-`escape-room-lloa/` is a static HTML/CSS/JS escape room (no build, no dependencies). Open `escape-room-lloa/index.html` in a browser to run it. All game content lives in `escape-room-lloa/js/missions.js`; the engine is `js/game.js`. Validate content after edits with `node escape-room-lloa/tests/verificar-contenido.js`.
+`escape-room-lloa/` (classic edition) and `escape-room-lloa-v2/` (games edition, every challenge is a minigame) are static HTML/CSS/JS escape rooms (no build, no dependencies). Open `escape-room-lloa/index.html` in a browser to run it. All game content lives in `escape-room-lloa/js/missions.js`; the engine is `js/game.js`. Each folder has the same layout; validate content after edits with `node <folder>/tests/verificar-contenido.js`.
 
 ## Design rule
 

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misión Lloa · Juegos</title>
+  <meta name="description" content="Escape room educativo interdisciplinario ambientado en Lloa, Pichincha: los guardianes de la quinua deben decidir el futuro del canal.">
+  <link rel="icon" href="assets/images/icono.svg" type="image/svg+xml">
+  <!-- Tipografías (si no hay internet, se usan tipografías del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Escenario vivo de fondo: paisaje de Lloa, nubes, cóndores y luz del día -->
+  <div class="escenario" id="escenario" data-momento="amanecer" aria-hidden="true">
+    <img class="paisaje seco" src="assets/backgrounds/lloa.svg" alt="">
+    <img class="paisaje con-agua" src="assets/backgrounds/lloa-agua.svg" alt="">
+    <div class="nubes"><span></span><span></span><span></span></div>
+    <svg class="condor" viewBox="0 0 120 40"><path d="M60 22C50 13 32 7 2 9c20 4 32 9 42 15 6 3 11 3 16 1 5 2 10 2 16-1 10-6 22-11 42-15-30-2-48 4-58 13z"/></svg>
+    <svg class="condor" viewBox="0 0 120 40"><path d="M60 22C50 13 32 7 2 9c20 4 32 9 42 15 6 3 11 3 16 1 5 2 10 2 16-1 10-6 22-11 42-15-30-2-48 4-58 13z"/></svg>
+    <div class="escenario-bruma"></div>
+    <div class="escenario-alba"></div>
+    <div class="escenario-ocaso"></div>
+  </div>
+
+  <!-- Barra superior: progreso, mapa, mochila y reinicio -->
+  <header class="barra" id="barra" hidden>
+    <button type="button" class="barra-marca" data-accion="mapa">Misión Lloa<span class="marca-edicion"> · Juegos</span></button>
+    <div class="barra-progreso">
+      <div class="progreso" role="progressbar" aria-label="Misiones completadas" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+        <span class="progreso-relleno"></span>
+      </div>
+      <span class="progreso-texto">0/7</span>
+      <span class="gotas" title="Gotas de agua reunidas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5s7 7.7 7 12.8a7 7 0 0 1-14 0C5 10.2 12 2.5 12 2.5z"/></svg>
+        <span class="gotas-numero">0</span><span class="sr-only"> gotas</span>
+      </span>
+    </div>
+    <nav class="barra-acciones" aria-label="Acciones del juego">
+      <button type="button" data-accion="mapa">Mapa</button>
+      <button type="button" data-accion="mochila">Mochila</button>
+      <button type="button" data-accion="reiniciar">Reiniciar</button>
+    </nav>
+  </header>
+
+  <!-- Aquí el juego dibuja cada pantalla -->
+  <main id="app"></main>
+
+  <!-- Mochila: claves y evidencias reunidas -->
+  <dialog id="mochila" aria-labelledby="mochila-titulo">
+    <div class="mochila-cabecera">
+      <h2 id="mochila-titulo">Mochila del guardián</h2>
+      <button type="button" class="boton fantasma pequeno" data-cerrar>Cerrar</button>
+    </div>
+    <ul class="mochila-lista"></ul>
+  </dialog>
+
+  <!-- Guía: Killa o Rumi acompañan cada reto -->
+  <aside class="guia" id="guia" hidden>
+    <button type="button" class="guia-retrato" aria-label="Mostrar el mensaje del guía"><img alt=""></button>
+    <div class="guia-burbuja" role="status" aria-live="polite">
+      <p class="guia-nombre"></p>
+      <p class="guia-texto"></p>
+      <button type="button" class="guia-cerrar" aria-label="Ocultar el mensaje">×</button>
+    </div>
+  </aside>
+
+  <!-- Confirmación para reiniciar la partida -->
+  <dialog id="confirmar" aria-labelledby="confirmar-titulo">
+    <form method="dialog" class="confirmar">
+      <h2 id="confirmar-titulo">¿Reiniciar la partida?</h2>
+      <p>Se borrará todo el progreso guardado: misiones, evidencias y decisión.</p>
+      <div class="acciones">
+        <button class="boton secundario" value="no">Cancelar</button>
+        <button class="boton primario" value="si">Sí, reiniciar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/missions.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

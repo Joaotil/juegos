@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280">
+  <!-- Rumi, agricultor de las parcelas altas. Para usar otra imagen,
+       guárdala en assets/characters y cambia la ruta en js/missions.js (PERSONAJES). -->
+  <defs>
+    <linearGradient id="pielR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b07a50"/>
+      <stop offset="1" stop-color="#946140"/>
+    </linearGradient>
+    <linearGradient id="ponchoR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#835a39"/>
+      <stop offset="1" stop-color="#5f3f27"/>
+    </linearGradient>
+    <linearGradient id="sombreroR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2d6bc"/>
+      <stop offset="1" stop-color="#cbbd9e"/>
+    </linearGradient>
+  </defs>
+  <!-- cuello -->
+  <path fill="#86573a" d="M102 160 L138 160 L141 200 L99 200Z"/>
+  <!-- camisa -->
+  <path fill="#efe7d8" d="M90 200 L120 222 L150 200 L152 214 L88 214Z"/>
+  <!-- poncho con franjas -->
+  <path fill="url(#ponchoR)" d="M10 280 C16 232 48 204 94 198 L120 226 L146 198 C192 204 224 232 230 280Z"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M60 280 C62 250 70 228 86 210" stroke="#c9a24a" stroke-width="4"/>
+    <path d="M72 280 C74 252 80 232 94 214" stroke="#2f4a3a" stroke-width="3"/>
+    <path d="M180 280 C178 250 170 228 154 210" stroke="#c9a24a" stroke-width="4"/>
+    <path d="M168 280 C166 252 160 232 146 214" stroke="#2f4a3a" stroke-width="3"/>
+    <path d="M30 262 C60 248 80 246 100 250" stroke="#a84c37" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <path d="M210 262 C180 248 160 246 140 250" stroke="#a84c37" stroke-width="2.5" stroke-dasharray="6 5"/>
+  </g>
+  <!-- orejas -->
+  <ellipse cx="78" cy="124" rx="7" ry="11" fill="#9a6644"/>
+  <ellipse cx="162" cy="124" rx="7" ry="11" fill="#9a6644"/>
+  <!-- rostro -->
+  <path fill="url(#pielR)" d="M78 116 C78 86 96 70 120 70 C144 70 162 86 162 116 C162 148 148 174 120 174 C92 174 78 148 78 116Z"/>
+  <!-- cabello canoso lateral -->
+  <path fill="#bdb4a6" d="M78 116 C76 100 80 90 86 84 L90 112 C86 116 82 120 78 116Z"/>
+  <path fill="#bdb4a6" d="M162 116 C164 100 160 90 154 84 L150 112 C154 116 158 120 162 116Z"/>
+  <!-- arrugas de la frente -->
+  <path d="M104 92 Q120 88 136 92" stroke="#7a4e33" stroke-width="1.4" fill="none" opacity="0.5"/>
+  <path d="M106 99 Q120 95 134 99" stroke="#7a4e33" stroke-width="1.4" fill="none" opacity="0.45"/>
+  <!-- cejas -->
+  <path d="M94 110 Q103 104 113 108" stroke="#d2cabd" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <path d="M127 108 Q137 104 146 110" stroke="#d2cabd" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+  <!-- ojos -->
+  <path d="M96 121 Q104 116 112 121 Q104 124 96 121Z" fill="#f4ecdd"/>
+  <path d="M128 121 Q136 116 144 121 Q136 124 128 121Z" fill="#f4ecdd"/>
+  <circle cx="104" cy="120.5" r="3.2" fill="#2b1c14"/>
+  <circle cx="136" cy="120.5" r="3.2" fill="#2b1c14"/>
+  <path d="M95 120 Q104 115 113 120" stroke="#3a2618" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M127 120 Q136 115 145 120" stroke="#3a2618" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- patas de gallo y ojeras -->
+  <path d="M91 118 l-5 -2 M91 122 l-5 1 M149 118 l5 -2 M149 122 l5 1" stroke="#7a4e33" stroke-width="1.3" opacity="0.55" stroke-linecap="round"/>
+  <path d="M98 127 Q104 130 110 127 M130 127 Q136 130 142 127" stroke="#7a4e33" stroke-width="1.2" fill="none" opacity="0.4"/>
+  <!-- nariz -->
+  <path d="M121 122 Q119 137 113 142 Q120 146 128 142" stroke="#714630" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <!-- surcos nasogenianos -->
+  <path d="M106 142 Q104 152 108 160 M134 142 Q136 152 132 160" stroke="#7a4e33" stroke-width="1.4" fill="none" opacity="0.45"/>
+  <!-- bigote canoso -->
+  <path fill="#cfc6b8" d="M104 151 C110 145 118 147 120 150 C122 147 130 145 136 151 C132 156 124 155 120 153 C116 155 108 156 104 151Z"/>
+  <!-- boca -->
+  <path d="M112 159 Q120 162 128 159" stroke="#6e3a2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <!-- sombrero de paño claro -->
+  <ellipse cx="120" cy="80" rx="80" ry="15" fill="#c2b392"/>
+  <ellipse cx="120" cy="78" rx="80" ry="13" fill="url(#sombreroR)"/>
+  <path fill="url(#sombreroR)" d="M84 79 C84 52 96 34 120 34 C144 34 156 52 156 79Z"/>
+  <path d="M108 38 Q120 48 132 38" stroke="#b3a585" stroke-width="2" fill="none"/>
+  <path fill="#2f4a3a" d="M84.4 68 C98 73 142 73 155.6 68 L156 78 C142 83 98 83 84 78Z"/>
+  <path d="M86 75 C100 79 140 79 154 75" stroke="#c9a24a" stroke-width="1.5" fill="none"/>
+</svg>

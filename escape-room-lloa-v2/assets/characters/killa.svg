@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280">
+  <!-- Killa, joven comentarista de Lloa. Para usar otra imagen,
+       guárdala en assets/characters y cambia la ruta en js/missions.js (PERSONAJES). -->
+  <defs>
+    <linearGradient id="pielK" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8936a"/>
+      <stop offset="1" stop-color="#ad7750"/>
+    </linearGradient>
+    <linearGradient id="chalinaK" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a84c37"/>
+      <stop offset="1" stop-color="#843526"/>
+    </linearGradient>
+    <linearGradient id="sombreroK" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4c4039"/>
+      <stop offset="1" stop-color="#352b26"/>
+    </linearGradient>
+  </defs>
+  <!-- cabello posterior -->
+  <path fill="#1d1714" d="M74 112 C70 74 94 56 120 56 C148 56 172 74 168 114 L174 196 C162 202 152 194 150 182 L90 182 C88 194 78 202 66 196Z"/>
+  <!-- cuello -->
+  <path fill="#a36f49" d="M104 158 L136 158 L139 198 L101 198Z"/>
+  <path fill="#000" opacity="0.12" d="M104 170 C112 178 128 178 136 170 L136 160 L104 160Z"/>
+  <!-- blusa bordada -->
+  <path fill="#f4ede1" d="M84 198 C100 188 140 188 156 198 L162 216 L78 216Z"/>
+  <!-- chalina -->
+  <path fill="url(#chalinaK)" d="M16 280 C20 236 50 206 92 198 C104 214 136 214 148 198 C190 206 220 236 224 280Z"/>
+  <path d="M40 252 C80 236 160 236 200 252" stroke="#c9a24a" stroke-width="5" fill="none"/>
+  <path d="M46 265 C86 250 154 250 194 265" stroke="#2f4a3a" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+  <path d="M34 240 C74 224 166 224 206 240" stroke="#e8d7b0" stroke-width="2" fill="none" opacity="0.6"/>
+  <!-- collares dorados -->
+  <path d="M96 202 C108 216 132 216 144 202" stroke="#d9b75b" stroke-width="4.5" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+  <path d="M92 207 C106 225 134 225 148 207" stroke="#d9b75b" stroke-width="4.5" fill="none" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+  <!-- trenzas -->
+  <path fill="#1d1714" d="M78 148 C72 178 74 214 82 242 C88 246 94 242 94 236 C88 212 88 182 92 154Z"/>
+  <path fill="#1d1714" d="M162 148 C168 178 166 214 158 242 C152 246 146 242 146 236 C152 212 152 182 148 154Z"/>
+  <g stroke="#3a2e28" stroke-width="1.6" fill="none" stroke-linecap="round">
+    <path d="M79 170 l12 -4 M79 186 l12 -4 M80 202 l11 -4 M82 218 l10 -3"/>
+    <path d="M161 170 l-12 -4 M161 186 l-12 -4 M160 202 l-11 -4 M158 218 l-10 -3"/>
+  </g>
+  <circle cx="88" cy="240" r="4" fill="#a84c37"/>
+  <circle cx="152" cy="240" r="4" fill="#a84c37"/>
+  <!-- orejas y aretes -->
+  <ellipse cx="81" cy="126" rx="6" ry="10" fill="#b27c53"/>
+  <ellipse cx="159" cy="126" rx="6" ry="10" fill="#b27c53"/>
+  <circle cx="81" cy="141" r="3.4" fill="#d9b75b"/>
+  <circle cx="159" cy="141" r="3.4" fill="#d9b75b"/>
+  <!-- rostro -->
+  <path fill="url(#pielK)" d="M80 118 C80 88 98 72 120 72 C142 72 160 88 160 118 C160 148 146 172 120 172 C94 172 80 148 80 118Z"/>
+  <!-- cabello frontal con raya al medio -->
+  <path fill="#1d1714" d="M80 116 C79 88 98 72 120 72 C142 72 161 88 160 116 C152 100 138 92 124 93 L120 84 L116 93 C102 92 88 100 80 116Z"/>
+  <!-- cejas -->
+  <path d="M96 110 Q104 105 113 109" stroke="#2a1e18" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M127 109 Q136 105 144 110" stroke="#2a1e18" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- ojos -->
+  <path d="M97 122 Q105 116 113 122 Q105 126 97 122Z" fill="#fbf5ea"/>
+  <path d="M127 122 Q135 116 143 122 Q135 126 127 122Z" fill="#fbf5ea"/>
+  <circle cx="105" cy="121.5" r="3.6" fill="#2b1c14"/>
+  <circle cx="135" cy="121.5" r="3.6" fill="#2b1c14"/>
+  <circle cx="106.2" cy="120.3" r="1" fill="#fff"/>
+  <circle cx="136.2" cy="120.3" r="1" fill="#fff"/>
+  <path d="M96 121 Q105 114 114 121" stroke="#2a1e18" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M126 121 Q135 114 144 121" stroke="#2a1e18" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <!-- nariz -->
+  <path d="M121 124 Q118 137 114 141 Q120 144 127 141" stroke="#8c5a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- mejillas -->
+  <ellipse cx="100" cy="142" rx="9" ry="5" fill="#c4704f" opacity="0.22"/>
+  <ellipse cx="140" cy="142" rx="9" ry="5" fill="#c4704f" opacity="0.22"/>
+  <!-- boca -->
+  <path d="M110 153 Q120 158 130 153" stroke="#86422f" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M113 156 Q120 161 127 156" stroke="#a65a44" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+  <!-- sombrero de paño -->
+  <ellipse cx="120" cy="80" rx="76" ry="14" fill="#2c231f"/>
+  <path fill="url(#sombreroK)" d="M86 80 C86 54 97 38 120 38 C143 38 154 54 154 80Z"/>
+  <path d="M110 42 Q120 50 130 42" stroke="#2a211d" stroke-width="2" fill="none"/>
+  <path fill="#a84c37" d="M86.5 70 C100 75 140 75 153.5 70 L154 79 C140 84 100 84 86 79Z"/>
+  <path d="M90 76 C104 80 136 80 150 76" stroke="#d9b75b" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+</svg>
