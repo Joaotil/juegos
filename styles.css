@@ -499,6 +499,25 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--oro); cursor:
 .mini-opciones input, .usadas-lista input { margin-top: .3em; accent-color: var(--oliva); width: 18px; height: 18px; flex: none; }
 .preguntas-ingles .campo { max-width: 260px; }
 
+/* Experimento real: galería, pasos y fórmulas */
+.galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.galeria figure { margin: 0; }
+.foto { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: none; aspect-ratio: 3 / 4; box-shadow: var(--sombra); }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .foto:hover img { transform: scale(1.04); } }
+.galeria figcaption { margin-top: 6px; font-size: .82rem; color: var(--texto-suave); line-height: 1.3; }
+.lab .galeria { grid-template-columns: repeat(2, minmax(0, 160px)); }
+.foto-grande { margin: 0; text-align: center; }
+.foto-grande img { max-width: 100%; max-height: calc(100dvh - 160px); border-radius: 12px; }
+.foto-grande figcaption { margin-top: 8px; color: var(--texto-suave); }
+.experimento h4 { margin: 16px 0 8px; font-family: var(--titulo); font-size: 1.15rem; color: var(--tierra-osc); }
+.exp-pasos { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.exp-formulas { display: grid; gap: 8px; }
+.exp-formulas div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 10px 14px; border-radius: 12px; background: rgba(212, 162, 60, .14); border: 1px dashed var(--oro); }
+.exp-formulas b { font-family: var(--titulo); font-size: 1.3rem; color: var(--tierra-osc); white-space: nowrap; }
+.exp-formulas span { color: var(--texto-suave); font-size: .92rem; }
+.exp-observacion { margin: 0; padding: 12px 14px; border-left: 4px solid var(--ok); background: rgba(79, 127, 50, .08); border-radius: 0 12px 12px 0; }
+
 /* Rompecabezas de canales */
 .tuberias { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 76px)); justify-content: center; gap: 6px 0; }
 .tub-rejilla { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; gap: 4px; }

@@ -238,6 +238,31 @@ const MISIONES = [
         ],
       },
       {
+        tipo: 'experimento', titulo: 'Así hicimos el experimento', quien: 'kinich',
+        intro: 'Antes de jugar, mira cómo comprobamos la segunda ley de Newton con nuestras propias manos.',
+        fotos: [
+          ['experimento-1.jpg', 'Preparamos la carga: recipientes llenos de agua sobre una patineta.'],
+          ['experimento-2.jpg', 'Un compañero se sienta en la patineta y sostiene los recipientes.'],
+          ['experimento-3.jpg', 'Atamos una cuerda a la patineta y la jalamos con un dinamómetro digital.'],
+          ['experimento-4.jpg', 'El dinamómetro marca la fuerza al jalar; repetimos el ensayo añadiendo más recipientes.'],
+        ],
+        pasos: [
+          'Llenamos varios recipientes con agua. Cada litro de agua tiene una masa aproximada de 1 kg.',
+          'Colocamos los recipientes sobre la patineta y calculamos la masa total que íbamos a mover.',
+          'Atamos una cuerda a la patineta y la jalamos con el dinamómetro, leyendo la fuerza al iniciar el movimiento.',
+          'Repetimos el ensayo añadiendo más recipientes (más masa) y anotamos cada resultado.',
+        ],
+        formulas: [
+          ['F = m · a', 'Fuerza (N) = masa (kg) × aceleración (m/s²)'],
+          ['a = F ÷ m', 'La aceleración se obtiene dividiendo la fuerza entre la masa.'],
+          ['F (N) = lectura (kg) × 9,8', 'Si el dinamómetro marca en kilogramos, se multiplica por 9,8 m/s² para obtener newtons.'],
+        ],
+        observacion: 'Cada vez que añadíamos más recipientes, la masa aumentaba y hacía falta más fuerza para mover la patineta. Con la misma fuerza, más masa significa menos aceleración: justo lo que dice la segunda ley de Newton.',
+        /* Mediciones reales del informe: agréguenlas aquí como [masa (kg), fuerza (N), aceleración (m/s²)].
+           Mientras la lista esté vacía, la tabla no se muestra. */
+        ensayos: [],
+      },
+      {
         tipo: 'memoria', titulo: 'Memoria de Newton',
         instruccion: 'Encuentra cada magnitud con su unidad y la ley con su fórmula.',
         parejas: [
@@ -252,6 +277,7 @@ const MISIONES = [
         tipo: 'laboratorio', titulo: 'El carrito del agua',
         instruccion: 'Carga el carrito con recipientes de agua y jala la manija del dinamómetro. Cada recipiente lleva 5 litros de agua (5 kg). Cada jalón queda anotado en la tabla.',
         carrito: 10, recipiente: 5, maxRecipientes: 6, fmax: 150, fpaso: 10,
+        fotos: [['experimento-3.jpg', 'Así jalamos la patineta con el dinamómetro.'], ['experimento-1.jpg', 'La carga: recipientes con agua.']],
         rondas: [
           { masa: 20, fuerza: 100, texto: 'Ronda 1: carga el carrito hasta 20 kg y jala con la fuerza justa para que acelere a 5 m/s².', exito: '¡Exacto! 20 kg × 5 m/s² = 100 N.' },
           { masa: 40, fuerza: 100, predecir: 2.5, texto: 'Ronda 2: carga el carrito hasta 40 kg. Antes de jalar con 100 N, escribe tu predicción de la aceleración. Luego jala para comprobarla.' },
@@ -678,21 +704,13 @@ const Sonido = {
   },
 };
 
-/* Voz del navegador (narración de la intro y audio de inglés si no hay grabación) */
-const VOCES_QUILLA = ['paulina', 'sabina', 'helena', 'laura', 'mónica', 'monica', 'dalia', 'elvira', 'google español'];
-window.speechSynthesis?.getVoices(); // Chrome carga las voces en segundo plano: se piden antes de la primera narración
+/* Voz del navegador (audio de inglés si no hay grabación) */
 function hablar(texto, idioma = 'es-ES', velocidad = 1, alTerminar) {
   if (!('speechSynthesis' in window)) { alTerminar?.(); return false; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(texto);
   u.lang = idioma; u.rate = velocidad;
-  const voces = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(idioma.slice(0, 2)));
-  let voz = voces[0];
-  if (idioma.startsWith('es')) {
-    // Voz de Mama Quilla: una voz femenina conocida o, si no hay, otra distinta de la primera; tono más alto y pausado
-    voz = voces.find(v => VOCES_QUILLA.some(n => v.name.toLowerCase().includes(n))) || voces[1] || voces[0];
-    u.pitch = 1.2; u.rate = velocidad * 0.92;
-  }
+  const voz = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').startsWith(idioma.slice(0, 2)));
   if (voz) u.voice = voz;
   u.onend = u.onerror = () => alTerminar?.();
   speechSynthesis.speak(u);
@@ -934,10 +952,9 @@ PANTALLAS.intro = main => {
     frase.classList.remove('entra'); void frase.offsetWidth; frase.classList.add('entra');
     frase.textContent = panel.texto;
     nodo.querySelectorAll('.cine-puntos span').forEach((s, k) => s.classList.toggle('activo', k === i));
-    // La narradora "habla" mientras se lee la frase (con voz si está activa)
+    // La narradora se anima mientras se lee la frase (sin voz)
     hablando(true);
-    const callar = () => hablando(false);
-    if (!(S.sonido && hablar(panel.texto, 'es-ES', 0.95, callar))) silencio = setTimeout(callar, Math.min(panel.texto.length * 45, 6000));
+    silencio = setTimeout(() => hablando(false), Math.min(panel.texto.length * 45, 6000));
   };
   const seguir = () => { Sonido.clic(); if (++i < INTRO.length) mostrar(); else ir('personajes'); };
   $('#cine-seguir', nodo).addEventListener('click', seguir);
@@ -1607,6 +1624,35 @@ RETOS.medidor = (reto, ctx) => {
 };
 const fmt = n => String(Math.round(n * 100) / 100).replace('.', ',');
 
+/* Galería de fotos del experimento real: al tocar una foto se ve en grande */
+function galeria(fotos) {
+  const g = html(`<div class="galeria">${fotos.map(([src, pie]) => `<figure><button type="button" class="foto" aria-label="Ampliar foto: ${pie}"><img src="assets/images/${src}" alt="${pie}" loading="lazy"></button><figcaption>${pie}</figcaption></figure>`).join('')}</div>`);
+  g.querySelectorAll('.foto').forEach((b, k) => b.addEventListener('click', () => {
+    abrirModal(html(`<figure class="foto-grande"><img src="assets/images/${fotos[k][0]}" alt="${fotos[k][1]}"><figcaption>${fotos[k][1]}</figcaption></figure>`));
+  }));
+  return g;
+}
+
+/* Así hicimos el experimento: fotos, pasos, fórmulas y resultados reales */
+RETOS.experimento = (reto, ctx) => {
+  const caja = html(`<div class="experimento">
+    ${preguntaHTML({ quien: reto.quien, pregunta: reto.intro })}
+    <h4>1. Cómo lo hicimos</h4>
+    <ol class="exp-pasos">${reto.pasos.map(t => `<li>${t}</li>`).join('')}</ol>
+    <h4>2. Las fórmulas</h4>
+    <div class="exp-formulas">${reto.formulas.map(([f, t]) => `<div><b>${f}</b><span>${t}</span></div>`).join('')}</div>
+    ${reto.ensayos.length ? `<h4>3. Nuestros resultados</h4><div class="tabla-envoltura"><table class="lab-tabla"><thead><tr><th>Ensayo</th><th>Masa (kg)</th><th>Fuerza (N)</th><th>Aceleración (m/s²)</th></tr></thead>
+      <tbody>${reto.ensayos.map(([m, F, a], k) => `<tr><td>${k + 1}</td><td>${fmt(m)}</td><td>${fmt(F)}</td><td>${fmt(a)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    <h4>${reto.ensayos.length ? 4 : 3}. Qué observamos</h4>
+    <p class="exp-observacion">${reto.observacion}</p>
+  </div>`);
+  caja.insertBefore(galeria(reto.fotos), caja.querySelector('h4'));
+  ctx.cuerpo.append(caja);
+  const b = html(`<button class="btn btn-oro">${icono('check')} ¡Entendido!</button>`);
+  b.addEventListener('click', () => ctx.resuelto());
+  ctx.acciones.prepend(b);
+};
+
 /* Rompecabezas de canales: girar tramos hasta que el agua llegue a los andenes */
 RETOS.tuberias = (reto, ctx) => {
   const N = reto.tam, LADOS = 'NESO', MOV = [[-1, 0], [0, 1], [1, 0], [0, -1]];
@@ -1759,6 +1805,7 @@ RETOS.laboratorio = (reto, ctx) => {
       <tbody><tr class="vacia"><td colspan="4">Jala el dinamómetro para registrar tu primer ensayo.</td></tr></tbody>
     </table></div>
   </div>`);
+  if (reto.fotos) caja.prepend(galeria(reto.fotos));
   ctx.cuerpo.append(caja);
   const pista = $('.lab-pista', caja), carro = $('.lab-carro', caja), manija = $('.lab-manija', caja), resorte = $('.lab-resorte', caja);
   const pintar = () => {
@@ -2158,6 +2205,7 @@ function solucionHTML(reto) {
     case 'acertijo': return lista([`Andenes (también se acepta: ${reto.respuestas.filter(r => r !== 'andenes').join(', ')})`]);
     case 'numero': return lista(reto.campos.map(c => `${c.etiqueta}: <b>${fmt(c.respuesta)} ${c.unidad}</b>`));
     case 'medidor': return lista(reto.controles.map(c => `${c.etiqueta}: entre <b>${fmt(c.objetivo[0])} y ${fmt(c.objetivo[1])}${c.unidad ? ' ' + c.unidad : ''}</b>`));
+    case 'experimento': return lista(['Apartado informativo: se completa al pulsar «¡Entendido!».']);
     case 'tuberias': return lista(['Gira los tramos hasta formar el recorrido: baja, gira a la derecha, baja, regresa a la izquierda, baja y sale por la derecha hacia los andenes.']);
     case 'memoria': return lista(reto.parejas.map(([a, b]) => `${a} ↔ ${b}`));
     case 'dosis': return lista([`Detén el control en la dosis ${reto.justa}: ahí la cosecha llega a su máximo sin desperdicio.`]);
