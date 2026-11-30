@@ -45,6 +45,8 @@ const PERSONAJES = {
 /* ---------- DIÁLOGO DE APERTURA (guion del Grupo 2) ---------- */
 const DIALOGOS = {
   apertura: [
+    { quien: 'killa', texto: '¡Hola, guardianes! Me llamo Killa y soy comentarista en la radio comunitaria de Lloa: cuento lo que pasa en nuestras parcelas.' },
+    { quien: 'rumi', texto: 'Y yo soy Rumi. Siembro quinua en las parcelas altas desde que era niño, como mis padres y mis abuelos.' },
     { quien: 'killa', texto: 'Soy Killa y necesito su ayuda. En Lloa, el agua es el hilo que sostiene nuestra quinua… y ese hilo se está rompiendo.' },
     { quien: 'killa', texto: 'El canal principal está bloqueado: tierra, piedras y maleza cerraron su paso. Nuestras parcelas altas tienen poca agua para regar la quinua; los cultivos sufren y hay que actuar pronto.' },
     { quien: 'killa', texto: 'Si repartimos el agua sin analizar evidencias, unas familias recibirán suficiente y otras casi nada. Antes de decidir, debemos comparar alternativas.' },
@@ -55,7 +57,22 @@ const DIALOGOS = {
   ],
 };
 
-/* ---------- LAS CINCO MISIONES ---------- */
+/* ---------- REACCIONES DEL GUÍA ----------
+   El guía de cada reto (Killa o Rumi) elige al azar una de estas frases
+   cuando el equipo acierta o se equivoca. */
+const REACCIONES = {
+  acierto: {
+    killa: ['¡Eso es! Lo voy a contar en la radio de la comunidad.', '¡Excelente! Una gota más para Lloa.', '¡Lo lograron! Sigamos así.'],
+    rumi: ['Así se hace, guardianes. Mis abuelos estarían orgullosos.', 'Bien pensado. La montaña premia la paciencia.', 'Correcto. Ya van entendiendo cómo se mueve el agua.'],
+  },
+  error: {
+    killa: ['Casi… revisen otra vez, ustedes pueden.', 'No pasa nada: equivocarse también enseña.', 'Algo no cuadra. Si lo necesitan, pídanme una pista.'],
+    rumi: ['Despacio, guardianes. Miren con calma.', 'Todavía no. Vuelvan a intentarlo.', 'Ese camino no es. Prueben de otra forma.'],
+  },
+};
+
+/* ---------- LAS CINCO MISIONES ----------
+   En cada reto, «guia» indica quién acompaña el juego y qué dice al empezar. */
 const MISIONES = [
   /* ===================== MISIÓN 1 · HISTORIA ===================== */
   {
@@ -71,6 +88,7 @@ const MISIONES = [
     retos: [
       {
         titulo: 'El canal de la montaña',
+        guia: { quien: 'rumi', texto: 'Este canal inca mide 749 metros y no usa bombas. Descubran qué lo hacía funcionar y prueben la pendiente en el simulador.' },
         narrativa: 'Rumi extiende sobre la mesa una ficha sobre Machu Picchu, una ciudadela inca construida en una ladera empinada y muy lluviosa.',
         datos: {
           titulo: 'Archivo · Sistema hidráulico de Machu Picchu (siglo XV)',
@@ -136,6 +154,7 @@ const MISIONES = [
       },
       {
         titulo: 'El trabajo de todos',
+        guia: { quien: 'rumi', texto: 'Hoy hay minka. Toquen cada obstáculo para sacarlo del canal: cada uno esconde un saber de nuestros abuelos.' },
         narrativa: 'Rumi los invita a una minka para despejar un tramo del canal. Los canales andinos no se sostenían solo con piedras: detrás había una manera de organizarse.',
         datos: {
           titulo: 'Archivo · Ingeniería y comunidad inca',
@@ -189,6 +208,7 @@ const MISIONES = [
       },
       {
         titulo: 'De los incas a Lloa',
+        guia: { quien: 'killa', texto: 'Encontré estudios hechos aquí mismo, en Lloa y en Tumbaco. Comparen lo antiguo con lo de hoy.' },
         narrativa: 'Killa encontró un estudio hecho aquí mismo, en el barrio San José del Cinto de Lloa, y otro sobre el sistema de riego Tumbaco.',
         datos: {
           titulo: 'Archivo · Riego en Pichincha',
@@ -267,6 +287,7 @@ const MISIONES = [
     retos: [
       {
         titulo: 'Una planta de altura',
+        guia: { quien: 'killa', texto: 'La quinua tiene su lugar en la montaña. Muevan la planta por la ladera y siémbrenla donde se cultiva tradicionalmente.' },
         narrativa: 'Killa reunió dos estudios sobre la quinua ecuatoriana. Uno de ellos está en inglés.',
         datos: {
           titulo: 'Archivo · La quinua en Ecuador',
@@ -305,6 +326,7 @@ const MISIONES = [
       },
       {
         titulo: 'Mutaciones y selección',
+        guia: { quien: 'rumi', texto: 'Algunas quinuas cambian por dentro y otras por lo que pasa afuera. Ayúdenme a separarlas.' },
         narrativa: 'En la infografía del equipo, la quinua aparece rodeada de cambios: unos nacen dentro de la planta y otros vienen de afuera.',
         datos: {
           titulo: 'Archivo · Diversidad genética de la quinua',
@@ -348,6 +370,7 @@ const MISIONES = [
       },
       {
         titulo: 'El árbol de la quinua',
+        guia: { quien: 'rumi', texto: 'Toda planta tiene familia. Ordenen la de la quinua, desde el reino hasta la especie.' },
         narrativa: 'Rumi sostiene una panoja seca. «Toda planta tiene familia», dice. ¿Pueden reconstruir la de la quinua?',
         preguntas: [
           {
@@ -373,6 +396,7 @@ const MISIONES = [
       },
       {
         titulo: 'El agua que pide un grano',
+        guia: { quien: 'killa', texto: '¿Cuánta agua pide un kilo de quinua? Hagan las cuentas con el estudio de Puno.' },
         narrativa: 'Resistir la sequía no es lo mismo que no necesitar agua. Un estudio del altiplano midió cuánta agua de riego consume la quinua.',
         datos: {
           titulo: 'Archivo · Huella hídrica de la quinua',
@@ -452,6 +476,7 @@ const MISIONES = [
     retos: [
       {
         titulo: 'Del litro al kilo',
+        guia: { quien: 'rumi', texto: 'Antes de cargar, piensen: ¿cuánto pesa el agua de un galón?' },
         narrativa: 'Antes de medir fuerzas, hay que saber cuánta masa se está moviendo.',
         datos: {
           titulo: 'Archivo · Práctica de laboratorio',
@@ -488,6 +513,7 @@ const MISIONES = [
       },
       {
         titulo: 'La patineta del laboratorio',
+        guia: { quien: 'killa', texto: '¡Al laboratorio! Elijan la carga, jalen la patineta y miren lo que marca el dinamómetro.' },
         narrativa: 'Repitan la práctica del Grupo 2: carguen la patineta con 1, 2, 3 y 4 galones, jálenla y registren la fuerza en la bitácora.',
         datos: {
           titulo: 'Archivo · Indicaciones del laboratorio',
@@ -529,6 +555,7 @@ const MISIONES = [
       },
       {
         titulo: 'Leer los resultados',
+        guia: { quien: 'rumi', texto: 'Piensen en mi familia subiendo galones cada día. ¿Qué nos dicen sus resultados?' },
         narrativa: 'Los números ya están. Ahora hay que entender qué le dicen a la comunidad.',
         preguntas: [
           {
@@ -600,6 +627,7 @@ const MISIONES = [
     retos: [
       {
         titulo: 'El tanque de Rumi',
+        guia: { quien: 'rumi', texto: 'Este es mi reservorio. Usen la llave y el grifo para dejar el agua justa.' },
         narrativa: 'El reservorio de Rumi es rectangular y tiene una capacidad de 12 000 litros.',
         preguntas: [
           {
@@ -650,6 +678,7 @@ const MISIONES = [
       },
       {
         titulo: 'Lluvia y días',
+        guia: { quien: 'killa', texto: 'Llegaron las lluvias. Calculemos cuánta agua entra y cuánta se gasta.' },
         narrativa: 'La temporada de lluvias llegó. Killa anota cuánta agua se recoge y cuánta se gasta cada día.',
         preguntas: [
           {
@@ -674,6 +703,7 @@ const MISIONES = [
       },
       {
         titulo: 'Repartir la tierra',
+        guia: { quien: 'rumi', texto: 'Mi terreno se reparte entre tres familias. Muevan las cercas para que sea justo.' },
         narrativa: 'Para organizar los turnos de riego, primero hay que dividir bien el terreno.',
         datos: {
           titulo: 'Archivo · Geometría de las parcelas',
@@ -719,6 +749,7 @@ const MISIONES = [
       },
       {
         titulo: 'Gota a gota',
+        guia: { quien: 'killa', texto: 'Con pocos litros, cómo regamos importa tanto como cuánta agua tenemos.' },
         narrativa: 'Con pocos litros disponibles, cómo se aplica el agua importa tanto como cuánta hay.',
         datos: {
           titulo: 'Archivo · Métodos de riego',
@@ -787,6 +818,7 @@ const MISIONES = [
     retos: [
       {
         titulo: 'La matriz del consejo',
+        guia: { quien: 'rumi', texto: 'El consejo borró los totales de la matriz. Súmenlos y descubran qué idea ganó.' },
         narrativa: 'Cada idea se calificó del 1 al 3 en cuatro criterios.',
         datos: {
           titulo: 'Archivo · Matriz de necesidades viables',
@@ -848,6 +880,7 @@ const MISIONES = [
       },
       {
         titulo: 'Las preguntas del consejo',
+        guia: { quien: 'killa', texto: 'Respondan las preguntas del consejo y fíjense en la letra de cada respuesta. ¡La van a necesitar!' },
         narrativa: 'En la tapa de la caja hay cinco preguntas. Anoten la letra de cada respuesta correcta: la necesitarán.',
         preguntas: [
           {
@@ -909,6 +942,7 @@ const MISIONES = [
       },
       {
         titulo: 'El candado de la comunidad',
+        guia: { quien: 'rumi', texto: 'Las respuestas del consejo, en orden, abren la caja. Giren las ruedas del candado.' },
         narrativa: 'La caja tiene un candado de cuatro dígitos. En la tapa dice: «Las respuestas del consejo, en orden, abren el camino».',
         preguntas: [
           {
@@ -954,6 +988,7 @@ const MISION_INGLES = {
   retos: [
     {
       titulo: 'Listen carefully',
+      guia: { quien: 'killa', texto: 'La grabación está en inglés. Escúchenla con atención; pueden repetirla las veces que quieran.' },
       narrativa: 'Una grabadora vieja, envuelta en un poncho. Rumi presiona el botón.',
       audio: {
         archivo: '',

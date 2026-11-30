@@ -13,6 +13,18 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <!-- Escenario vivo de fondo: paisaje de Lloa, nubes, cóndores y luz del día -->
+  <div class="escenario" id="escenario" data-momento="amanecer" aria-hidden="true">
+    <img class="paisaje seco" src="assets/backgrounds/lloa.svg" alt="">
+    <img class="paisaje con-agua" src="assets/backgrounds/lloa-agua.svg" alt="">
+    <div class="nubes"><span></span><span></span><span></span></div>
+    <svg class="condor" viewBox="0 0 120 40"><path d="M60 22C50 13 32 7 2 9c20 4 32 9 42 15 6 3 11 3 16 1 5 2 10 2 16-1 10-6 22-11 42-15-30-2-48 4-58 13z"/></svg>
+    <svg class="condor" viewBox="0 0 120 40"><path d="M60 22C50 13 32 7 2 9c20 4 32 9 42 15 6 3 11 3 16 1 5 2 10 2 16-1 10-6 22-11 42-15-30-2-48 4-58 13z"/></svg>
+    <div class="escenario-bruma"></div>
+    <div class="escenario-alba"></div>
+    <div class="escenario-ocaso"></div>
+  </div>
+
   <!-- Barra superior: progreso, mapa, mochila y reinicio -->
   <header class="barra" id="barra" hidden>
     <button type="button" class="barra-marca" data-accion="mapa">Misión Lloa</button>
@@ -44,6 +56,16 @@
     </div>
     <ul class="mochila-lista"></ul>
   </dialog>
+
+  <!-- Guía: Killa o Rumi acompañan cada reto -->
+  <aside class="guia" id="guia" hidden>
+    <button type="button" class="guia-retrato" aria-label="Mostrar el mensaje del guía"><img alt=""></button>
+    <div class="guia-burbuja" role="status" aria-live="polite">
+      <p class="guia-nombre"></p>
+      <p class="guia-texto"></p>
+      <button type="button" class="guia-cerrar" aria-label="Ocultar el mensaje">×</button>
+    </div>
+  </aside>
 
   <!-- Confirmación para reiniciar la partida -->
   <dialog id="confirmar" aria-labelledby="confirmar-titulo">

@@ -137,6 +137,8 @@ function primerRetoPendiente(etapa) {
 
 function cambiarPantalla(nodo) {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
+  guia.hidden = true;
+  clearTimeout(guiaTemporizador);
   app.replaceChildren(nodo);
   window.scrollTo({ top: 0 });
   actualizarBarra();
@@ -151,6 +153,60 @@ function burbuja(linea) {
       <div class="burbuja-texto"><p class="burbuja-nombre">${p.nombre}</p><p>${linea.texto}</p></div>
     </div>`;
 }
+
+/* ---------- 2b. ESCENARIO VIVO Y GUÍA ---------- */
+const escenario = document.getElementById('escenario');
+const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// La luz del paisaje avanza con la aventura: del amanecer al atardecer.
+const MOMENTOS = ['manana', 'manana', 'mediodia', 'mediodia', 'tarde', 'tarde', 'atardecer'];
+function ambientar(momento, conAgua = false) {
+  escenario.dataset.momento = momento;
+  escenario.dataset.agua = conAgua ? 'si' : 'no';
+}
+
+// Paralaje suave del paisaje al mover el mouse (solo con mouse y sin movimiento reducido).
+if (!reducirMovimiento && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let pendiente = false;
+  addEventListener('pointermove', e => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => {
+      escenario.style.setProperty('--px', (e.clientX / innerWidth - 0.5).toFixed(3));
+      escenario.style.setProperty('--py', (e.clientY / innerHeight - 0.5).toFixed(3));
+      pendiente = false;
+    });
+  }, { passive: true });
+}
+
+// Guía flotante: el personaje del reto explica, reacciona y da pistas.
+const guia = document.getElementById('guia');
+let guiaActual = 'rumi';
+let guiaTemporizador = null;
+function guiaDecir(quien, texto) {
+  guiaActual = quien;
+  const p = PERSONAJES[quien];
+  guia.hidden = false;
+  guia.dataset.quien = quien;
+  guia.querySelector('img').src = p.imagen;
+  guia.querySelector('.guia-nombre').textContent = p.nombre;
+  guia.querySelector('.guia-texto').textContent = texto;
+  guia.classList.add('abierta');
+  guia.classList.remove('hablando');
+  void guia.offsetWidth;
+  guia.classList.add('hablando');
+  clearTimeout(guiaTemporizador);
+  guiaTemporizador = setTimeout(() => guia.classList.remove('abierta'), Math.max(6000, texto.split(' ').length * 420));
+}
+const azar = lista => lista[Math.floor(Math.random() * lista.length)];
+function guiaReaccionar(tipo) {
+  if (!guia.hidden) guiaDecir(guiaActual, azar(REACCIONES[tipo][guiaActual]));
+}
+guia.querySelector('.guia-retrato').addEventListener('click', () => {
+  clearTimeout(guiaTemporizador);
+  guia.classList.toggle('abierta');
+});
+guia.querySelector('.guia-cerrar').addEventListener('click', () => guia.classList.remove('abierta'));
 
 /* Iconos de línea para cada etapa (24×24). */
 const ICONOS = {
@@ -204,11 +260,9 @@ mochila.addEventListener('click', e => { if (e.target === mochila || e.target.cl
 /* 4.1 Inicio */
 function mostrarInicio() {
   const hayPartida = !!estado.inicio;
+  ambientar('amanecer');
   const nodo = crear(`<section class="pantalla inicio">
-      <div class="inicio-fondo">
-        <img src="assets/backgrounds/lloa.svg" alt="">
-        <div class="nubes" aria-hidden="true"><span></span><span></span><span></span></div>
-      </div>
+      <div class="inicio-velo" aria-hidden="true"></div>
       <div class="inicio-contenido">
         <p class="sobretitulo">Escape room educativo · Lloa, Pichincha</p>
         <h1>Misión Lloa <span>Yaku Kamachikkuna</span></h1>
@@ -230,27 +284,30 @@ function mostrarInicio() {
   cambiarPantalla(nodo);
 }
 
-/* 4.2 Diálogo con Killa o Rumi */
+/* 4.2 Diálogo: Killa y Rumi en escena; quien habla pasa al frente */
 function mostrarDialogo(lineas, alTerminar, textoFinal = 'Continuar') {
   let i = 0;
-  const nodo = crear(`<section class="pantalla dialogo">
-      <div class="dialogo-escena">
-        <img class="dialogo-retrato" alt="">
-        <div class="dialogo-caja">
-          <h2 class="dialogo-nombre"></h2>
-          <p class="dialogo-rol"></p>
-          <p class="dialogo-texto" aria-live="polite"></p>
-          <div class="dialogo-pie">
-            <span class="dialogo-contador"></span>
-            <div class="acciones">
-              <button class="boton fantasma" data-saltar>Saltar</button>
-              <button class="boton primario" data-siguiente></button>
-            </div>
+  const elenco = Object.keys(PERSONAJES).filter(q => lineas.some(l => l.quien === q));
+  const nodo = crear(`<section class="pantalla dialogo" data-elenco="${elenco.length}">
+      <div class="escena-personajes">
+        ${elenco.map(q => `<figure class="personaje" data-quien="${q}">
+            <img src="${PERSONAJES[q].imagen}" alt="${PERSONAJES[q].nombre}">
+            <figcaption>${PERSONAJES[q].nombre}<small>${PERSONAJES[q].rol}</small></figcaption>
+          </figure>`).join('')}
+      </div>
+      <div class="dialogo-caja">
+        <h2 class="dialogo-nombre"></h2>
+        <p class="dialogo-rol"></p>
+        <p class="dialogo-texto" aria-live="polite"></p>
+        <div class="dialogo-pie">
+          <span class="dialogo-contador"></span>
+          <div class="acciones">
+            <button class="boton fantasma" data-saltar>Saltar</button>
+            <button class="boton primario" data-siguiente></button>
           </div>
         </div>
       </div>
     </section>`);
-  const retrato = nodo.querySelector('.dialogo-retrato');
   const texto = nodo.querySelector('.dialogo-texto');
   const siguiente = nodo.querySelector('[data-siguiente]');
 
@@ -258,8 +315,8 @@ function mostrarDialogo(lineas, alTerminar, textoFinal = 'Continuar') {
     const linea = lineas[i];
     const p = PERSONAJES[linea.quien];
     nodo.dataset.quien = linea.quien;
-    retrato.src = p.imagen;
-    retrato.alt = `Retrato de ${p.nombre}`;
+    nodo.dataset.lado = elenco.indexOf(linea.quien) === 0 ? 'izquierda' : 'derecha';
+    nodo.querySelectorAll('.personaje').forEach(f => f.classList.toggle('habla', f.dataset.quien === linea.quien));
     nodo.querySelector('.dialogo-nombre').textContent = p.nombre;
     nodo.querySelector('.dialogo-rol').textContent = p.rol;
     // Aparición gradual: cada palabra entra con un pequeño retraso.
@@ -297,14 +354,12 @@ function mostrarMapa() {
       </li>`;
   }).join('');
   const decisionAbierta = decisionDesbloqueada();
-  const nodo = crear(`<section class="pantalla mapa">
-      <div class="mapa-banner">
-        <img src="assets/backgrounds/lloa.svg" alt="Parcelas de quinua en terrazas, el volcán al fondo y el canal principal bloqueado por piedras.">
-        <div class="mapa-banner-texto">
-          <p class="sobretitulo">Mapa de la misión</p>
-          <h2>El camino del agua</h2>
-        </div>
-      </div>
+  ambientar('manana');
+  const nodo = crear(`<section class="pantalla mapa hoja">
+      <header class="mapa-cabecera">
+        <p class="sobretitulo">Mapa de la misión</p>
+        <h2>El camino del agua</h2>
+      </header>
       ${burbuja({ quien: siguiente === -1 ? 'killa' : 'rumi', texto: siguiente === -1
         ? (estado.decision ? 'La comunidad ya conoce su propuesta. Pueden revisar el final cuando quieran.' : 'Tienen todas las evidencias. La comunidad espera su decisión.')
         : siguiente === 0 ? 'Cada misión desbloquea la siguiente. Empiecen por la historia del agua.' : `Siguiente parada: ${ETAPAS[siguiente].area}. Revisen la mochila si necesitan recordar sus evidencias.` })}
@@ -362,7 +417,8 @@ function mostrarEtapa(etapa) {
   const pestañas = etapa.retos.map((rt, j) => `<button type="button" data-reto="${j}" ${j > limite ? 'disabled' : ''} ${j === r ? 'aria-current="step"' : ''} class="${retoCompleto(etapa, j) ? 'hecho' : ''}">
       <span>Reto ${j + 1}</span></button>`).join('');
 
-  const nodo = crear(`<section class="pantalla etapa" style="--color-etapa:${etapa.color}">
+  ambientar(MOMENTOS[etapa.numero]);
+  const nodo = crear(`<section class="pantalla etapa hoja" style="--color-etapa:${etapa.color}">
       <header class="etapa-cabecera">
         <p class="sobretitulo">${etapa.numero <= 5 ? `Misión ${etapa.numero}` : 'Reto final'} · ${etapa.area}</p>
         <h2>${etapa.titulo}</h2>
@@ -437,12 +493,16 @@ function mostrarEtapa(etapa) {
     }
   });
   cambiarPantalla(nodo);
+  // El guía del reto se presenta y explica el juego.
+  const lineaGuia = reto.guia || { quien: 'rumi', texto: reto.narrativa };
+  setTimeout(() => guiaDecir(lineaGuia.quien, lineaGuia.texto), reducirMovimiento ? 0 : 450);
 }
 
 /* 4.5 Recompensa al completar una misión */
 function mostrarRecompensa(etapa) {
   const i = ETAPAS.indexOf(etapa);
   const proxima = ETAPAS[i + 1];
+  ambientar(MOMENTOS[etapa.numero]);
   const nodo = crear(`<section class="pantalla recompensa" style="--color-etapa:${etapa.color}">
       <div class="recompensa-tarjeta">
         <div class="sello" aria-hidden="true">
@@ -476,7 +536,8 @@ function mostrarDecision() {
   if (!decisionDesbloqueada()) { mostrarMapa(); return; }
   const b = estado.borrador;
   const evidencias = ETAPAS.map(e => e.evidencia);
-  const nodo = crear(`<section class="pantalla decision">
+  ambientar('atardecer');
+  const nodo = crear(`<section class="pantalla decision hoja">
       <header class="decision-cabecera">
         <p class="sobretitulo">Decisión final</p>
         <h2>El futuro del canal</h2>
@@ -556,12 +617,10 @@ function mostrarFinal() {
   const alt = DECISION.alternativas.find(a => a.id === d.alternativa);
   const usadas = ETAPAS.filter(e => d.evidencias.includes(e.evidencia.id)).map(e => e.evidencia.titulo);
   const minutos = estado.inicio && estado.fin ? Math.max(1, Math.round((estado.fin - estado.inicio) / 60000)) : null;
+  // Si la comunidad rehabilita el canal (A o C), el agua vuelve a correr en el paisaje.
+  ambientar('atardecer', alt.id !== 'B');
   const nodo = crear(`<section class="pantalla final">
-      <div class="final-banner">
-        <img src="assets/backgrounds/lloa.svg" alt="">
-        <div class="nubes" aria-hidden="true"><span></span><span></span></div>
-      </div>
-      <div class="final-contenido">
+      <div class="final-contenido hoja">
         <p class="sobretitulo">Misión cumplida</p>
         <h2>El futuro del canal</h2>
         <p class="final-resolucion">${alt.resolucion}</p>
@@ -1107,12 +1166,14 @@ function crearPregunta(p, id, alResolver) {
       nueva.append(crear(`<span class="gotas-ganadas" aria-hidden="true">${ICONO_GOTA}+${ganadas}</span>`));
       tarjeta.replaceWith(nueva);
       actualizarBarra();
+      guiaReaccionar('acierto');
       alResolver();
     },
     fallar(texto) {
       estado.errores++;
       estado.fallidas[id] = true;
       guardarEstado();
+      guiaReaccionar('error');
       mostrar('error', `No es correcto. ${texto || 'Revisen el archivo y vuelvan a intentarlo.'}`);
       tarjeta.classList.remove('sacudir');
       void tarjeta.offsetWidth; // reinicia la animación
@@ -1136,6 +1197,7 @@ function crearPregunta(p, id, alResolver) {
         estado.pistasUsadas++;
         guardarEstado();
         verPista();
+        if (!guia.hidden) guiaDecir(guiaActual, `Pista: ${p.pista}`);
       });
       zonaPista.append(boton);
     }
