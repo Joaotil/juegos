@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Misión Lloa: Yaku Kamachikkuna</title>
+  <meta name="description" content="Escape room educativo interdisciplinario ambientado en Lloa, Pichincha: los guardianes de la quinua deben decidir el futuro del canal.">
+  <link rel="icon" href="assets/images/icono.svg" type="image/svg+xml">
+  <!-- Tipografías (si no hay internet, se usan tipografías del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Barra superior: progreso, mapa, mochila y reinicio -->
+  <header class="barra" id="barra" hidden>
+    <button type="button" class="barra-marca" data-accion="mapa">Misión Lloa</button>
+    <div class="barra-progreso">
+      <div class="progreso" role="progressbar" aria-label="Misiones completadas" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+        <span class="progreso-relleno"></span>
+      </div>
+      <span class="progreso-texto">0/7</span>
+    </div>
+    <nav class="barra-acciones" aria-label="Acciones del juego">
+      <button type="button" data-accion="mapa">Mapa</button>
+      <button type="button" data-accion="mochila">Mochila</button>
+      <button type="button" data-accion="reiniciar">Reiniciar</button>
+    </nav>
+  </header>
+
+  <!-- Aquí el juego dibuja cada pantalla -->
+  <main id="app"></main>
+
+  <!-- Mochila: claves y evidencias reunidas -->
+  <dialog id="mochila" aria-labelledby="mochila-titulo">
+    <div class="mochila-cabecera">
+      <h2 id="mochila-titulo">Mochila del guardián</h2>
+      <button type="button" class="boton fantasma pequeno" data-cerrar>Cerrar</button>
+    </div>
+    <ul class="mochila-lista"></ul>
+  </dialog>
+
+  <script src="js/missions.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
