@@ -163,6 +163,7 @@ const MISSIONS = [
   /* ---------------- 3 · FÍSICA ---------------- */
   {
     id: 3, label: 'Física', title: 'La fuerza del agua', char: 'mateo', icon: 'bolt',
+    journey: true, // muestra el botón «Nuestra travesía» y usa las fotos como fondo
     goal: 'Conduce el agua por los canales y aplica la segunda ley de Newton a su transporte.',
     intro: [
       ['mateo', 'Soy el encargado de distribuir el agua. Llevarla de un lugar a otro requiere canales bien conectados… y fuerza.', 'water'],
@@ -385,6 +386,40 @@ const MISSIONS = [
     evidence: ['E10']
   }
 ];
+
+
+/* «Nuestra travesía»: la práctica real de Física (informe del 17/11/2026).
+   Para cambiar las fotos, reemplaza los archivos en assets/images/ o edita «photos». */
+const JOURNEY = {
+  intro: 'En la práctica de Física, Doménica Méndez, Julián Páez y Santiago Martínez (2do BGU «B») llevaron un bidón de agua sobre un carrito y midieron con un dinamómetro la fuerza necesaria para moverlo. Así comprobaron la segunda ley de Newton con algo tan nuestro como transportar agua.',
+  photos: [
+    { src: 'assets/images/fisica-1.jpg', alt: 'Un estudiante hala con una cuerda el carrito que lleva el bidón de agua', caption: 'Halamos el carrito con el bidón de agua.' },
+    { src: 'assets/images/fisica-2.jpg', alt: 'Dinamómetro electrónico portátil sostenido en la mano', caption: 'El dinamómetro electrónico registró cada lectura.' },
+    { src: 'assets/images/fisica-3.jpg', alt: 'El carrito con el bidón avanza junto a los estudiantes', caption: 'Recorrimos una superficie plana con el carrito cargado.' },
+    { src: 'assets/images/fisica-4.jpg', alt: 'Un estudiante coloca el bidón de agua sobre la caja del carrito', caption: 'Colocamos y aseguramos el recipiente antes de cada ensayo.' }
+  ],
+  steps: [
+    'Colocamos el carrito sobre una superficie plana y comprobamos que pudiera desplazarse.',
+    'Ubicamos los recipientes con agua sobre el carrito, procurando mantenerlos estables.',
+    'Sujetamos el dinamómetro al carrito para medir la fuerza en la dirección del movimiento.',
+    'Aplicamos la fuerza de manera gradual y registramos la lectura del dinamómetro.',
+    'Repetimos cuatro ensayos cambiando la masa de agua transportada.',
+    'Organizamos los datos en una tabla para relacionarlos con F = m · a.'
+  ],
+  // ordenados de menor a mayor masa (datos del informe)
+  trials: [
+    { n: 4, m: 4, f: 1.66, a: 0.415 },
+    { n: 1, m: 6, f: 2.94, a: 0.49 },
+    { n: 3, m: 6.6, f: 3.67, a: 0.56 },
+    { n: 2, m: 7, f: 5.48, a: 0.78 }
+  ],
+  findings: [
+    'Cada vez que aumentábamos el agua sobre el carrito, el dinamómetro marcaba una medida diferente y mayor: de 1,66 N con 4 kg hasta 5,48 N con 7 kg.',
+    'Al calcular a = F ÷ m obtuvimos 0,415; 0,49; 0,56 y 0,78 m/s². El 9,8 m/s² que se anotó en la tabla era la gravedad, no la aceleración del carrito: por eso hay que revisar siempre los datos.',
+    'Las medidas también variaban por el rozamiento de las ruedas, la superficie irregular, el movimiento del agua dentro del recipiente y la lectura del dinamómetro.'
+  ],
+  lesson: 'Conclusión: para mover más agua se necesita más fuerza. Por eso, en Valle Verde, transportar el agua cuesta esfuerzo, y almacenarla cerca de las familias y las chacras es tan importante.'
+};
 
 /* Palabras clave que se valoran en la justificación de la decisión final */
 const JUSTIFY_KEYS = [

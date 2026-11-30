@@ -42,6 +42,7 @@ const ICONS = {
   reset: '<path d="M4 4v6h6"/><path d="M5 15a8 8 0 1 0 2-8.5L4 10"/>',
   temple: '<path d="M3 21h18M5 21V11M9.5 21V11M14.5 21V11M19 21V11M2 11l10-7 10 7z"/>',
   bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   radio: '<rect x="3" y="9" width="18" height="12" rx="2"/><path d="m7 9 10-6"/><circle cx="15" cy="15" r="3"/><path d="M6 13h3M6 17h3"/>'
 };
 const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -234,7 +235,8 @@ function showRoute(i, scroll) {
       <div><p class="eyebrow">${mLabel(m)} · ${c.name}</p><h2>${m.title}</h2></div></div>
     <p class="rc-goal">${m.goal}</p>
     <p class="rc-status is-${st}">${st === 'done' ? `${icon('check')} Completado · ${Game.state.scores[m.id]} puntos` : st === 'open' ? `${icon('drop')} ${m.steps.length} actividades te esperan` : `${icon('lock')} El agua todavía no llega hasta aquí.`}</p>
-    ${st === 'open' ? `<button class="btn primary lg" data-act="enter" data-id="${m.id}">${icon('next')}<span>Entrar</span></button>` : ''}`;
+    ${st === 'open' ? `<button class="btn primary lg" data-act="enter" data-id="${m.id}">${icon('next')}<span>Entrar</span></button>` : ''}
+    ${m.journey ? `<button class="btn sand journey-btn" data-act="journey">${icon('camera')}<span>Nuestra travesía</span></button>` : ''}`;
   if (scroll && innerWidth < 900) card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
 }
 
@@ -247,15 +249,18 @@ function screenMission(id) {
   const m = MISSIONS.find(x => x.id === id);
   if (Game.status(id) !== 'open') return;
   ctx = { m, step: 0, decision: null };
-  render(`${hud()}<section class="screen mission">
+  const photos = m.journey ? JOURNEY.photos : null;
+  render(`${hud()}<section class="screen mission${photos ? ' has-photos' : ''}">
+    ${photos ? `<div class="photo-backdrop" aria-hidden="true" style="background-image:url(${photos[0].src})"></div>` : ''}
     <div class="m-top">
       <button class="btn ghost sm" data-act="map">${icon('back')} Mapa</button>
       <div class="m-title"><p class="eyebrow">Estación ${MISSIONS.indexOf(m) + 1} de ${MISSIONS.length} · ${m.label}</p><h2>${m.title}</h2></div>
+      ${m.journey ? `<button class="btn primary sm journey-btn" data-act="journey">${icon('camera')}<span>Nuestra travesía</span></button>` : ''}
       <ol class="dots" aria-label="Actividades">${m.steps.map(() => '<li></li>').join('')}</ol>
     </div>
     <div class="m-grid">
       <aside class="m-scene">
-        <div class="bg">${landscape()}</div>
+        <div class="bg">${photos ? `<div class="photo-show">${photos.map((ph, i) => `<img src="${ph.src}" alt="" style="--i:${i}">`).join('')}</div>` : landscape()}</div>
         <div class="speaker" id="spk"></div>
         <div class="bubble" id="bubble"><p class="who" id="spk-name"></p><p class="said" id="spk-text" aria-hidden="true"></p><p class="sr-only" aria-live="polite"></p><div id="bubble-act"></div></div>
       </aside>
@@ -719,6 +724,27 @@ function openEvidence() {
       : `<article class="ev locked"><div class="ev-top"><span class="ev-ic">${icon('lock')}</span><div><h4>Evidencia oculta</h4><p class="ev-desc">Se obtiene en la estación de ${mByID(EVIDENCE[id].mission).label}.</p></div></div></article>`).join('')}</div>`);
 }
 
+function openJourney() {
+  const J = JOURNEY, maxF = Math.max(...J.trials.map(t => t.f));
+  const d = openSheet('Nuestra travesía <small>Física · práctica real</small>', `
+    <p class="jr-intro">${J.intro}</p>
+    <div class="jr-gallery" tabindex="0" aria-label="Fotos de la práctica">${J.photos.map(ph => `<figure><img src="${ph.src}" alt="${ph.alt}" loading="lazy"><figcaption>${ph.caption}</figcaption></figure>`).join('')}</div>
+    <h3 class="jr-h">${icon('check')} Lo que hicimos</h3>
+    <ol class="jr-steps">${J.steps.map(t => `<li>${t}</li>`).join('')}</ol>
+    <h3 class="jr-h">${icon('bolt')} Más agua, más fuerza</h3>
+    <p class="jr-sub">Fuerza medida con el dinamómetro en cada ensayo, de menor a mayor masa de agua:</p>
+    <div class="jr-chart" role="table" aria-label="Fuerza medida según la masa">
+      ${J.trials.map(t => `<div class="jr-row" role="row">
+        <span class="jr-m" role="cell">${fmt(t.m)} kg<small>Ensayo ${t.n}</small></span>
+        <span class="jr-bar" role="cell"><i style="--w:${t.f / maxF}"></i><b>${fmt(t.f)} N</b></span>
+        <span class="jr-a" role="cell">a = ${fmt(t.a)} m/s²</span></div>`).join('')}
+    </div>
+    <h3 class="jr-h">${icon('search')} Lo que descubrimos</h3>
+    <ul class="jr-find">${J.findings.map(t => `<li>${t}</li>`).join('')}</ul>
+    <p class="jr-lesson">${J.lesson}</p>`);
+  d.classList.add('journey-sheet');
+}
+
 function openMenu() {
   const st = Game.state;
   const tile = (m, ic, label, sub, tone) => `<button class="tile ${tone}" data-m="${m}">${icon(ic)}<span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</button>`;
@@ -788,6 +814,7 @@ document.addEventListener('click', e => {
     if (a === 'story') screenDialogue(STORY_INTRO, () => { Game.state.seenIntro = true; Game.save(); screenMap(); }, 'Introducción');
     if (a === 'map') goMap();
     if (a === 'enter') screenMission(+b.dataset.id);
+    if (a === 'journey') openJourney();
     if (a === 'evidence') openEvidence();
     if (a === 'menu') openMenu();
     if (a === 'sound') { Sound.toggle(); refreshHud(); }
