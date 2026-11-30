@@ -57,12 +57,18 @@ function guardarEstado() {
 
 let estado = cargarEstado();
 
+// Usa un <dialog> propio en lugar de confirm(), que algunos navegadores bloquean dentro de iframes.
 function reiniciarPartida() {
-  if (!confirm('¿Reiniciar la partida? Se borrará todo el progreso guardado.')) return;
-  try { localStorage.removeItem(CLAVE_GUARDADO); } catch { /* nada que borrar */ }
-  estado = estadoInicial();
-  ui.orden = {};
-  mostrarInicio();
+  const dialogo = document.getElementById('confirmar');
+  dialogo.returnValue = '';
+  dialogo.addEventListener('close', () => {
+    if (dialogo.returnValue !== 'si') return;
+    try { localStorage.removeItem(CLAVE_GUARDADO); } catch { /* nada que borrar */ }
+    estado = estadoInicial();
+    ui.orden = {};
+    mostrarInicio();
+  }, { once: true });
+  dialogo.showModal();
 }
 
 /* ---------- 2. UTILIDADES ---------- */

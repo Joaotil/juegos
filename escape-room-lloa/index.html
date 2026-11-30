@@ -41,6 +41,18 @@
     <ul class="mochila-lista"></ul>
   </dialog>
 
+  <!-- Confirmación para reiniciar la partida -->
+  <dialog id="confirmar" aria-labelledby="confirmar-titulo">
+    <form method="dialog" class="confirmar">
+      <h2 id="confirmar-titulo">¿Reiniciar la partida?</h2>
+      <p>Se borrará todo el progreso guardado: misiones, evidencias y decisión.</p>
+      <div class="acciones">
+        <button class="boton secundario" value="no">Cancelar</button>
+        <button class="boton primario" value="si">Sí, reiniciar</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="js/missions.js"></script>
   <script src="js/game.js"></script>
 </body>
