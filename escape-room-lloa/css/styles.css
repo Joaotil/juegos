@@ -731,6 +731,334 @@ input:disabled { background: var(--exito-fondo); border-color: rgb(63 110 69 / 0
   .reto-estado { margin: 0; text-align: center; }
 }
 
+/* ---------- 7b. MINIJUEGOS INTERACTIVOS ---------- */
+.sim-controles { display: grid; gap: 0.85rem; margin-top: 1rem; }
+.deslizador { display: grid; gap: 0.3rem; font-weight: 600; color: var(--tinta-suave); }
+.deslizador output { color: var(--tinta); font-variant-numeric: tabular-nums; }
+input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; background: transparent; cursor: pointer; touch-action: pan-y; }
+input[type='range']::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: var(--beige); }
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px; height: 26px; margin-top: -9px;
+  border-radius: 50%;
+  background: var(--color-etapa, var(--bosque));
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+input[type='range']::-moz-range-track { height: 8px; border-radius: 99px; background: var(--beige); }
+input[type='range']::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--color-etapa, var(--bosque)); border: 3px solid #fff; }
+input[type='range']:disabled { cursor: default; opacity: 0.75; }
+input[type='range']:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
+/* Minka: despejar el canal */
+.canal-escena {
+  position: relative;
+  height: 130px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #c3cfa4 0%, #91a873 100%);
+}
+.canal-etiqueta, .sim-etiqueta {
+  position: absolute;
+  left: 3%;
+  top: 12%;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--tinta-suave);
+}
+.canal-lecho {
+  position: absolute;
+  left: 3%; right: 3%; top: 54%;
+  height: 28px;
+  transform: translateY(-50%);
+  border-radius: 14px;
+  background: #7b6650;
+  box-shadow: inset 0 0 0 4px #9a8e7c;
+  overflow: hidden;
+}
+.canal-agua, .sim-agua {
+  position: absolute;
+  inset: 4px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #6f8ea3, #9dbacb);
+}
+.canal-agua { transform-origin: left; transform: scaleX(0.16); transition: transform 800ms var(--ease-out); }
+.canal-agua::after, .sim-agua::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: -24px; right: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 16px, rgb(255 255 255 / 0.5) 16px 24px);
+  animation: corriente 1.4s linear infinite;
+}
+@keyframes corriente { to { transform: translateX(24px); } }
+.obstaculo {
+  position: absolute;
+  left: var(--x);
+  top: 54%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transform: translate(-50%, -50%) rotate(var(--giro, 0deg));
+  transition: transform 280ms var(--ease-out), opacity 280ms ease;
+}
+.obstaculo.saliendo { opacity: 0; transform: translate(-50%, -170%) rotate(-28deg) scale(0.9); }
+@media (hover: hover) and (pointer: fine) {
+  .obstaculo:hover:not(:disabled) { transform: translate(-50%, -60%) rotate(var(--giro, 0deg)) scale(1.06); }
+}
+.obstaculo.piedra { width: 54px; height: 42px; border-radius: 48% 52% 44% 56% / 55% 50% 50% 45%; background: radial-gradient(circle at 35% 30%, #bdb4a5, #7d7466 72%); box-shadow: 0 4px 0 rgb(0 0 0 / 0.18); }
+.obstaculo.rama { width: 90px; height: 13px; border-radius: 7px; background: linear-gradient(#6b4a2e, #4a3626); --giro: -16deg; box-shadow: 0 3px 0 rgb(0 0 0 / 0.15); }
+.obstaculo.lodo { width: 74px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #a2815e, #6e5236 75%); }
+.obstaculo.maleza {
+  width: 58px; height: 46px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 62%, #6f8f45 0 30%, transparent 31%),
+    radial-gradient(circle at 72% 58%, #5c7a3a 0 32%, transparent 33%),
+    radial-gradient(circle at 50% 34%, #84a556 0 30%, transparent 31%);
+}
+.limpiar-contador { margin: 0.75rem 0 0.5rem; font-weight: 600; color: var(--tinta-suave); }
+.saberes { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+.saberes:empty { display: none; }
+.saberes li {
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  background: #fff;
+  border-left: 3px solid var(--oro);
+  font-size: 0.96rem;
+  animation: tarjeta-entrar 360ms var(--ease-out) both;
+}
+
+/* Simulador de pendiente */
+.sim-escena {
+  position: relative;
+  height: 220px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f1e2c4 0%, #dfe6cf 55%, #a8b98a 100%);
+}
+.sim-canal {
+  position: absolute;
+  left: 8%;
+  top: 26%;
+  width: 68%;
+  height: 18px;
+  border-radius: 9px;
+  background: #8b8172;
+  transform-origin: 0 50%;
+  transform: rotate(var(--inclinacion, 0deg));
+}
+.sim-agua { inset: 4px; border-radius: 6px; }
+.sim-agua::before { animation-duration: var(--velocidad, 2s); }
+.sim-destino {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translate(100%, -50%) rotate(calc(-1 * var(--inclinacion, 0deg)));
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0.15rem 0.55rem;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--tinta-suave);
+}
+.sim-charco {
+  position: absolute;
+  left: 6%;
+  top: calc(26% + 14px);
+  width: 24%;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(127 159 178 / 0.75);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 300ms ease, transform 300ms var(--ease-out);
+}
+.sim-escena.estancada .sim-charco { opacity: 1; transform: none; }
+.sim-escena.erosion .sim-agua { background: linear-gradient(90deg, #8a6a4c, #a5866a); }
+.sim-escena.erosion .sim-canal { background: repeating-linear-gradient(100deg, #8b8172 0 20px, #5e5345 20px 23px); }
+
+/* Sembrar en la altitud correcta */
+.montana { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem; height: 250px; }
+.escala {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-size: 0.74rem; font-weight: 600; color: var(--tinta-suave);
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+.escala li { line-height: 1; }
+.montana-area { position: relative; border-bottom: 2px solid var(--arena); }
+.montana-forma {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  background: linear-gradient(180deg, #f3efe6 0 11%, #a3aca2 11% 28%, #849a6c 28% 58%, #5f7b4f 58%);
+}
+.planta-marcador {
+  position: absolute;
+  left: calc(var(--f, 0) * 50%);
+  bottom: calc(var(--f, 0) * 100%);
+  width: 34px;
+  height: 52px;
+  transform: translate(-50%, 4px);
+  transform-origin: 50% 100%;
+  transition: filter 300ms ease, transform 300ms var(--ease-out);
+}
+.planta-marcador svg { width: 100%; height: 100%; }
+.sim-altitud.marchita .planta-marcador { filter: grayscale(0.85) sepia(0.4); transform: translate(-50%, 4px) rotate(-14deg); }
+.sim-altitud.sembrada .planta-marcador { transform: translate(-50%, 4px) scale(1.25); }
+
+/* Laboratorio virtual */
+.lab-escena {
+  position: relative;
+  height: 160px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f7efe0, #eee1c8);
+}
+.lab-piso { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: repeating-linear-gradient(90deg, #cdb895 0 40px, #c3ad88 40px 80px); }
+.lab-movil { position: absolute; left: 3%; bottom: 26px; width: clamp(240px, 56%, 380px); height: 120px; display: flex; align-items: flex-end; }
+.lab-patineta { position: relative; flex: none; width: 128px; height: 100%; }
+.lab-carga { position: absolute; left: 8px; right: 8px; bottom: 20px; display: flex; gap: 3px; align-items: flex-end; justify-content: center; }
+.galon {
+  position: relative;
+  width: 25px;
+  height: 38px;
+  border-radius: 6px 6px 4px 4px;
+  background: linear-gradient(90deg, #a9c3d2, #6f8ea3);
+  border: 2px solid #eaf2f6;
+  animation: tarjeta-entrar 240ms var(--ease-out) both;
+}
+.galon::before { content: ''; position: absolute; top: -8px; left: 6px; width: 9px; height: 6px; border: 2px solid #eaf2f6; border-bottom: 0; border-radius: 4px 4px 0 0; }
+.lab-tabla { position: absolute; left: 0; right: 0; bottom: 11px; height: 9px; border-radius: 5px; background: #3a2e28; }
+.lab-rueda { position: absolute; bottom: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--oro); box-shadow: inset 0 0 0 3px #a8842f; }
+.lab-rueda:nth-child(3) { left: 14px; }
+.lab-rueda:nth-child(4) { right: 14px; }
+.lab-cuerda { flex: 1; height: 2px; margin-bottom: 18px; background: var(--tierra); }
+.lab-dinamometro {
+  flex: none;
+  display: grid;
+  margin-bottom: 4px;
+  padding: 0.35rem 0.65rem;
+  border-radius: 10px;
+  background: var(--bosque);
+  color: var(--crema);
+  text-align: center;
+  line-height: 1.2;
+}
+.lab-dinamometro small { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
+.lab-lectura { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4.6em; }
+.lab-controles { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1rem 0; }
+.lab-controles .segmentado { flex-wrap: wrap; }
+.laboratorio .tabla-contenedor { margin: 1rem 0 0; }
+.bitacora caption { caption-side: top; text-align: left; font-weight: 700; padding: 0.55rem 0.6rem 0.2rem; color: var(--tinta-suave); }
+.bitacora .vacio { color: var(--tinta-suave); font-style: italic; }
+.bitacora tbody tr { animation: tarjeta-entrar 300ms var(--ease-out) both; }
+
+/* Tanque */
+.sim-tanque { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 1.25rem; align-items: center; }
+.tanque {
+  position: relative;
+  height: 200px;
+  border: 3px solid #8b8172;
+  border-top-width: 0;
+  border-radius: 0 0 18px 18px;
+  overflow: hidden;
+  background: repeating-linear-gradient(180deg, #fff 0 calc(25% - 1px), rgb(122 82 52 / 0.18) calc(25% - 1px) 25%);
+}
+.tanque-agua {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #9dbacb, #6f8ea3);
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 350ms var(--ease-out);
+}
+.tanque-tope, .tanque-base {
+  position: absolute;
+  right: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0 0.3rem;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.85);
+  color: var(--tinta-suave);
+}
+.tanque-tope { top: 5px; }
+.tanque-base { bottom: 5px; }
+.sim-tanque .acciones .boton.primario { margin-left: auto; }
+@media (max-width: 560px) {
+  .sim-tanque { grid-template-columns: 1fr; }
+  .tanque { width: 130px; height: 160px; justify-self: center; }
+  .sim-tanque .acciones .boton { flex: 1 1 auto; }
+}
+
+/* Dividir el terreno */
+.terreno-marco { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem 0.6rem; align-items: center; }
+.terreno {
+  display: flex;
+  aspect-ratio: 3 / 1;
+  border: 2px solid #6e5a43;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.parcela {
+  flex-basis: 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(135deg, #c9a24a 0 10px, #bf963f 10px 20px);
+}
+.parcela:nth-child(2) { background: repeating-linear-gradient(135deg, #a65f39 0 10px, #9a5532 10px 20px); }
+.parcela:nth-child(3) { background: repeating-linear-gradient(135deg, #8e9a4b 0 10px, #828e43 10px 20px); }
+.parcela + .parcela { border-left: 4px solid #4e3422; }
+.parcela span { font-size: 0.85rem; font-weight: 700; padding: 0.05rem 0.4rem; border-radius: 6px; background: rgb(255 255 255 / 0.88); white-space: nowrap; }
+.terreno-medida { font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); }
+.terreno-medida.largo { grid-column: 2; text-align: center; }
+
+/* Ruedas del candado */
+.dial { display: grid; gap: 0.3rem; justify-items: center; }
+.dial-flecha {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 1.8rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--beige);
+  color: var(--tinta);
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out), background-color 200ms ease;
+}
+.dial-flecha:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) { .dial-flecha:hover { background: var(--arena); } }
+.dial-flecha svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.digitos input.gira { animation: girar 180ms var(--ease-out); }
+@keyframes girar { from { transform: translateY(-6px); opacity: 0.4; } }
+
+/* Gotas de agua (puntos) */
+.gotas { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 700; color: var(--agua); font-variant-numeric: tabular-nums; }
+.gotas svg, .gotas-ganadas svg, .recompensa-gotas svg { width: 16px; height: 16px; fill: var(--agua); }
+.pregunta { position: relative; }
+.gotas-ganadas {
+  position: absolute;
+  top: 0.85rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-weight: 700;
+  color: var(--agua);
+  pointer-events: none;
+  animation: gotas-subir 1.6s var(--ease-out) both;
+}
+@keyframes gotas-subir { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
+.recompensa-gotas { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; color: var(--tinta-suave); }
+.recompensa-gotas strong { color: var(--agua); }
+
 /* ---------- 8. RECOMPENSA ---------- */
 .recompensa { max-width: 700px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
 .recompensa-tarjeta {
@@ -919,6 +1247,10 @@ textarea { width: 100%; resize: vertical; line-height: 1.55; min-height: 7.5rem;
   .sacudir, .reto-pie.listo [data-continuar] { animation: none; }
   .sello svg { animation-name: fundido; }
   .progreso-relleno { transition: none; }
+  .canal-agua::after, .sim-agua::before { animation: none; }
+  .obstaculo, .canal-agua, .tanque-agua { transition-property: opacity; }
+  .gotas-ganadas, .saberes li, .galon, .bitacora tbody tr { animation-name: fundido; }
+  .digitos input.gira { animation: none; }
 }
 @keyframes fundido { from { opacity: 0; } }
 

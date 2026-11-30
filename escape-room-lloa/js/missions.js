@@ -14,6 +14,15 @@
    - 'clasificar' → clasificar en categorías. elementos: [['texto', númeroDeCategoría], ...]
    - 'codigo'     → candado de dígitos. respuesta: '2131'
 
+   Minijuegos interactivos:
+   - 'limpiar'     → tocar obstáculos del canal; cada uno revela un saber. obstaculos: [{ forma, titulo, texto }]
+                     formas: 'piedra', 'rama', 'lodo', 'maleza'
+   - 'pendiente'   → simulador de la pendiente de un canal. rango: [mínimo, máximo] correcto
+   - 'altitud'     → mover la planta por la ladera. rango: [mínimo, máximo] en msnm
+   - 'laboratorio' → jalar la patineta con distintas cargas. ensayos: [{ galones, fuerza }]
+   - 'tanque'      → llenar o vaciar un tanque. capacidad, inicial, paso, respuesta
+   - 'dividir'     → mover cercas para dividir un terreno. largo, ancho, inicial: [posiciones]
+
    Campos comunes: enunciado, pista (se muestra al pedir ayuda), explicacion (al acertar).
    IMPORTANTE: si cambias el número o el orden de las preguntas,
    pulsa «Reiniciar» en el juego para empezar con el progreso limpio.
@@ -42,6 +51,7 @@ const DIALOGOS = {
     { quien: 'killa', texto: '¿Nos ayudan a tomar una decisión justa? Desde hoy ustedes son los guardianes de la quinua. Rumi nos espera con la primera misión.' },
     { quien: 'rumi', texto: 'Bienvenidos, guardianes. Mis abuelos decían que el agua recuerda el camino por donde la llevaron nuestros antepasados. Empecemos por ahí.' },
     { quien: 'rumi', texto: 'Superen cinco misiones y descifren un último mensaje. Con esas evidencias, la comunidad decidirá si rehabilitar el canal, repartir el agua por turnos… o combinar ambas ideas.' },
+    { quien: 'killa', texto: 'Cada reto resuelto suma gotas de agua: 3 si lo logran al primer intento y 1 si lo logran después. ¡Veamos cuántas reúnen!' },
   ],
 };
 
@@ -87,6 +97,21 @@ const MISIONES = [
             explicacion: 'La diferencia de altura entre la fuente y el destino es el “motor” del sistema.',
           },
           {
+            tipo: 'pendiente',
+            enunciado: 'Simulador: ajusten la pendiente del canal de piedra para que el agua llegue a las 16 fuentes sin dañar el canal. Luego abran el paso del agua.',
+            min: 0,
+            max: 8,
+            paso: 0.1,
+            inicial: 0.3,
+            rango: [1.0, 4.8],
+            mensajes: {
+              bajo: 'Con tan poca pendiente el agua casi no avanza: se estanca y se desborda antes de llegar.',
+              alto: 'Con tanta pendiente el agua corre demasiado rápido y arrastra la piedra y la arcilla del canal.',
+            },
+            pista: 'Busquen en el archivo la pendiente promedio que usaron los incas.',
+            explicacion: 'Entre 1,0 % y 4,8 % el agua avanza de forma constante: ni se estanca ni destruye el canal.',
+          },
+          {
             tipo: 'numero',
             enunciado: 'Con una pendiente de 1,0 %, el agua desciende 1 m por cada 100 m de recorrido. ¿Cuántos metros desciende a lo largo de los 749 m del canal?',
             respuesta: 7.49,
@@ -111,7 +136,7 @@ const MISIONES = [
       },
       {
         titulo: 'El trabajo de todos',
-        narrativa: 'Los canales incas no se sostenían solo con piedras: detrás había una manera de organizarse.',
+        narrativa: 'Rumi los invita a una minka para despejar un tramo del canal. Los canales andinos no se sostenían solo con piedras: detrás había una manera de organizarse.',
         datos: {
           titulo: 'Archivo · Ingeniería y comunidad inca',
           lineas: [
@@ -123,6 +148,19 @@ const MISIONES = [
           fuente: 'Chacaltana-Cortez y Cogorno (2024); Gómez Sánchez Soto (2025); Vilcapoma (2025). Ficha de Alison Ramírez.',
         },
         preguntas: [
+          {
+            tipo: 'limpiar',
+            enunciado: 'Minka: retiren los obstáculos que bloquean este tramo del canal. Cada uno esconde un saber andino.',
+            obstaculos: [
+              { forma: 'piedra', titulo: 'Ayni', texto: 'ayuda mutua entre familias: hoy te ayudo, mañana me ayudas.' },
+              { forma: 'rama', titulo: 'Minka', texto: 'trabajo comunitario para obras de todos, como limpiar un canal.' },
+              { forma: 'lodo', titulo: 'Andenes', texto: 'terrazas construidas en las laderas para cultivar en la montaña y evitar la erosión.' },
+              { forma: 'maleza', titulo: 'Colcas', texto: 'depósitos donde se almacenaban productos agrícolas para épocas de escasez.' },
+              { forma: 'piedra', titulo: 'Chuño', texto: 'papa deshidratada con el frío, una técnica para conservar alimentos.' },
+            ],
+            pista: 'Toquen cada obstáculo del canal para retirarlo.',
+            explicacion: '¡Tramo despejado! El agua vuelve a correr gracias al trabajo de todos.',
+          },
           {
             tipo: 'relacion',
             enunciado: 'Relacionen cada término andino con su significado.',
@@ -241,16 +279,15 @@ const MISIONES = [
         },
         preguntas: [
           {
-            tipo: 'opcion',
-            enunciado: 'Según Hinojosa et al. (2021), ¿en qué franja de altitud se cultiva tradicionalmente la quinua en Ecuador?',
-            opciones: [
-              { texto: 'Entre 0 y 1000 msnm.', porque: 'Esa franja corresponde a zonas bajas; la quinua es un cultivo andino de altura.' },
-              { texto: 'Entre 1000 y 2000 msnm.', porque: 'Relean la cita: “m a.s.l.” significa metros sobre el nivel del mar.' },
-              { texto: 'Entre 2400 y 3400 msnm.', correcta: true },
-              { texto: 'Solo a 3200 msnm.', porque: '3200 msnm es la altura del estudio de Chimborazo, no el rango completo.' },
-            ],
-            pista: 'La cita está en inglés: “m a.s.l.” = metros sobre el nivel del mar.',
-            explicacion: 'La quinua es un cultivo tradicional de los Andes ecuatorianos, en zonas de altura.',
+            tipo: 'altitud',
+            enunciado: 'Siembren la quinua: muevan la planta por la ladera hasta una altitud donde se cultiva tradicionalmente en Ecuador y presionen «Sembrar aquí».',
+            min: 0,
+            max: 5000,
+            paso: 100,
+            inicial: 800,
+            rango: [2400, 3400],
+            pista: 'La cita en inglés del archivo dice «m a.s.l.»: metros sobre el nivel del mar.',
+            explicacion: 'Correcto: entre 2400 y 3400 msnm está la franja tradicional de la quinua en Ecuador (Hinojosa et al., 2021).',
           },
           {
             tipo: 'opcion',
@@ -451,25 +488,33 @@ const MISIONES = [
       },
       {
         titulo: 'La patineta del laboratorio',
-        narrativa: 'El equipo jaló la patineta con 1, 2, 3 y 4 galones y registró la fuerza. Completen la columna de aceleración.',
+        narrativa: 'Repitan la práctica del Grupo 2: carguen la patineta con 1, 2, 3 y 4 galones, jálenla y registren la fuerza en la bitácora.',
         datos: {
-          titulo: 'Archivo · Datos medidos',
-          lineas: ['Segunda ley de Newton: F = m · a, por lo tanto a = F / m.'],
-          tabla: {
-            cabeceras: ['Ensayo', 'Masa', 'Fuerza'],
-            filas: [
-              ['1', '6 kg', '5,3 N'],
-              ['2', '12 kg', '6,7 N'],
-              ['3', '18 kg', '9,4 N'],
-              ['4', '24 kg', '11,63 N'],
-            ],
-          },
-          fuente: 'Registro de datos del informe de Física del Grupo 2.',
+          titulo: 'Archivo · Indicaciones del laboratorio',
+          lineas: [
+            'Cada galón contiene 6 L de agua, es decir, 6 kg.',
+            'La balanza de mano, usada como dinamómetro, mide la fuerza al jalar la patineta.',
+            'Segunda ley de Newton: F = m · a, por lo tanto a = F / m.',
+          ],
+          fuente: 'Procedimiento y registro de datos del informe de Física del Grupo 2.',
         },
         preguntas: [
           {
+            tipo: 'laboratorio',
+            enunciado: 'Laboratorio virtual: elijan la carga, jalen la patineta y registren los cuatro ensayos.',
+            masaGalon: 6,
+            ensayos: [
+              { galones: 1, fuerza: 5.3 },
+              { galones: 2, fuerza: 6.7 },
+              { galones: 3, fuerza: 9.4 },
+              { galones: 4, fuerza: 11.63 },
+            ],
+            pista: 'Prueben las cuatro cargas: cada ensayo se anota solo en la bitácora.',
+            explicacion: 'Bitácora completa: con más masa, la fuerza medida aumentó.',
+          },
+          {
             tipo: 'numeros',
-            enunciado: 'Calculen la aceleración de cada ensayo, con dos decimales.',
+            enunciado: 'Con los datos de su bitácora, calculen la aceleración de cada ensayo, con dos decimales.',
             unidad: 'm/s²',
             campos: [
               { etiqueta: 'Ensayo 1', respuesta: 0.883, tolerancia: 0.011, mostrar: '0,88' },
@@ -582,20 +627,22 @@ const MISIONES = [
             explicacion: '1 m³ = 1000 dm³ = 1000 L.',
           },
           {
-            tipo: 'numero',
-            enunciado: 'Si el reservorio almacena 12 000 litros de agua y se utilizan 3 000 litros, ¿cuánta agua queda?',
+            tipo: 'tanque',
+            enunciado: 'El reservorio almacena 12 000 litros de agua y se utilizan 3 000 litros. Abran la llave y dejen en el tanque el agua que queda.',
+            capacidad: 12000,
+            inicial: 12000,
+            paso: 500,
             respuesta: 9000,
-            tolerancia: 0,
-            unidad: 'L',
             pista: 'Al agua almacenada réstenle la que se utilizó.',
             explicacion: '12 000 − 3 000 = 9 000 L.',
           },
           {
-            tipo: 'numero',
-            enunciado: 'Si el reservorio de 12 000 litros está lleno al 50 %, ¿cuántos litros de agua contiene?',
+            tipo: 'tanque',
+            enunciado: 'Ahora el reservorio de 12 000 litros está lleno al 50 %. Vacíen el tanque y vuelvan a llenarlo hasta ese nivel.',
+            capacidad: 12000,
+            inicial: 0,
+            paso: 500,
             respuesta: 6000,
-            tolerancia: 0,
-            unidad: 'L',
             pista: 'El 50 % es la mitad de la capacidad total.',
             explicacion: '12 000 × 0,5 = 6 000 L.',
           },
@@ -638,6 +685,15 @@ const MISIONES = [
           fuente: 'Documento de Matemáticas del Grupo 2.',
         },
         preguntas: [
+          {
+            tipo: 'dividir',
+            enunciado: 'El terreno de Rumi mide 30 m de largo y 10 m de ancho (300 m²). Muevan las cercas para dividirlo en 3 parcelas iguales.',
+            largo: 30,
+            ancho: 10,
+            inicial: [7, 22],
+            pista: 'Todas las parcelas tienen el mismo ancho, así que basta con que tengan el mismo largo.',
+            explicacion: 'Tres parcelas de 10 m × 10 m: cada una podrá recibir el mismo turno de riego.',
+          },
           {
             tipo: 'numero',
             enunciado: 'Si un agricultor tiene 300 m² de terreno y desea dividirlo en 3 parcelas iguales, ¿cuántos metros cuadrados tendrá cada una?',
@@ -746,19 +802,30 @@ const MISIONES = [
               ['Es viable con recursos y organización disponibles', '2', '3', '3'],
               ['Mantiene un costo accesible', '2', '2', '3'],
               ['Favorece la equidad y la sostenibilidad', '3', '3', '3'],
-              ['Total', '8', '10', '12'],
             ],
           },
           fuente: 'ABP Producto intermedio, Emprendimiento y Gestión. Derik Sinche, Jhon Ambato y Alison Ramírez.',
         },
         preguntas: [
           {
+            tipo: 'numeros',
+            enunciado: 'El consejo borró la fila del total. Sumen los puntos de cada idea en los cuatro criterios.',
+            unidad: 'pts',
+            campos: [
+              { etiqueta: 'Idea A', respuesta: 8, tolerancia: 0, mostrar: '8' },
+              { etiqueta: 'Idea B', respuesta: 10, tolerancia: 0, mostrar: '10' },
+              { etiqueta: 'Idea C', respuesta: 12, tolerancia: 0, mostrar: '12' },
+            ],
+            pista: 'Sumen la columna de cada idea, de arriba hacia abajo.',
+            explicacion: 'Idea A: 8 · Idea B: 10 · Idea C: 12 puntos.',
+          },
+          {
             tipo: 'opcion',
             enunciado: 'Según la matriz, ¿qué idea es la más viable y en qué criterio se separa más de la idea A?',
             opciones: [
               { texto: 'La idea B, porque es la única que favorece la equidad.', porque: 'Las tres ideas obtuvieron 3 en equidad y sostenibilidad.' },
               { texto: 'La idea C (12 puntos): responde mucho mejor a la necesidad inmediata (3 frente a 1).', correcta: true },
-              { texto: 'La idea A, porque obtuvo el puntaje más alto.', porque: 'Revisen la fila del total: la idea A obtuvo 8 puntos.' },
+              { texto: 'La idea A, porque obtuvo el puntaje más alto.', porque: 'Revisen sus sumas: la idea A obtuvo 8 puntos.' },
               { texto: 'La idea C, porque es la más costosa.', porque: 'En «costo accesible», la idea C obtuvo la puntuación más alta: es la más accesible.' },
             ],
             pista: 'Primero busquen el total más alto; luego comparen fila por fila con la idea A.',

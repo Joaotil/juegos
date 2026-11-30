@@ -41,7 +41,7 @@ Todo está en `js/missions.js`. Cada misión tiene `retos`, y cada reto tiene `p
 },
 ```
 
-Los otros tipos (`numero`, `numeros`, `orden`, `relacion`, `clasificar` y `codigo`) se explican al principio de `missions.js`.
+Los otros tipos (`numero`, `numeros`, `orden`, `relacion`, `clasificar`, `codigo`) y los minijuegos (`limpiar`, `pendiente`, `altitud`, `laboratorio`, `tanque`, `dividir`) se explican al principio de `missions.js`.
 
 Después de editar, si tienen Node.js instalado, pueden revisar el contenido con:
 

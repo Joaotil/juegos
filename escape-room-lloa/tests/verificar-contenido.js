@@ -50,18 +50,38 @@ for (const e of etapas) {
       case 'codigo':
         if (!/^\d+$/.test(p.respuesta)) errores.push(`${donde}: el código debe tener solo dígitos`);
         break;
+      case 'limpiar':
+        if (!p.obstaculos.length || !p.obstaculos.every(o => ['piedra', 'rama', 'lodo', 'maleza'].includes(o.forma) && o.titulo && o.texto)) errores.push(`${donde}: obstáculos incompletos`);
+        break;
+      case 'pendiente':
+      case 'altitud':
+        if (!(p.rango[0] >= p.min && p.rango[1] <= p.max && p.rango[0] < p.rango[1])) errores.push(`${donde}: rango fuera de los límites`);
+        if (p.inicial >= p.rango[0] && p.inicial <= p.rango[1]) errores.push(`${donde}: el valor inicial ya es correcto`);
+        break;
+      case 'laboratorio':
+        if (!p.ensayos.every(e => e.galones > 0 && e.fuerza > 0)) errores.push(`${donde}: ensayos incompletos`);
+        break;
+      case 'tanque':
+        if (p.respuesta % p.paso || p.respuesta > p.capacidad || p.inicial === p.respuesta) errores.push(`${donde}: respuesta inalcanzable o igual al valor inicial`);
+        break;
+      case 'dividir': {
+        const ideal = p.largo / (p.inicial.length + 1);
+        if (!Number.isInteger(ideal)) errores.push(`${donde}: el largo no se divide en partes enteras`);
+        break;
+      }
       default:
         errores.push(`${donde}: tipo desconocido «${p.tipo}»`);
     }
   }));
 }
 
-// Comprobación del cálculo de Física: a = F / m con los datos del informe.
-const fisica = MISIONES.find(m => m.id === 'fisica');
-const filas = fisica.retos[1].datos.tabla.filas;
-fisica.retos[1].preguntas[0].campos.forEach((c, k) => {
-  const [, masa, fuerza] = filas[k].map(x => parseFloat(x.replace(',', '.')));
-  if (Math.abs(fuerza / masa - c.respuesta) > 0.001) errores.push(`Física ensayo ${k + 1}: ${fuerza}/${masa} ≠ ${c.respuesta}`);
+// Comprobación del cálculo de Física: a = F / m con los datos del laboratorio.
+const preguntasFisica = MISIONES.find(m => m.id === 'fisica').retos[1].preguntas;
+const lab = preguntasFisica.find(p => p.tipo === 'laboratorio');
+preguntasFisica.find(p => p.tipo === 'numeros').campos.forEach((c, k) => {
+  const { galones, fuerza } = lab.ensayos[k];
+  const a = fuerza / (galones * lab.masaGalon);
+  if (Math.abs(a - c.respuesta) > 0.001) errores.push(`Física ensayo ${k + 1}: ${fuerza}/${galones * lab.masaGalon} ≠ ${c.respuesta}`);
 });
 
 if (!DECISION.alternativas.every(a => a.resolucion)) errores.push('Decisión: cada alternativa necesita una resolución');

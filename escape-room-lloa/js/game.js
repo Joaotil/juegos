@@ -23,7 +23,9 @@ const ETAPAS = [...MISIONES, MISION_INGLES];   // 5 misiones + reto de inglés
 const TOTAL_PASOS = ETAPAS.length + 1;           // + decisión final
 
 const app = document.getElementById('app');
-const ui = { orden: {} };                        // estado temporal que no se guarda
+const ui = { orden: {}, limpiar: {}, lab: {}, cortes: {} };   // estado temporal que no se guarda
+const TOTAL_PREGUNTAS = ETAPAS.reduce((n, e) => n + e.retos.reduce((m, r) => m + r.preguntas.length, 0), 0);
+const GOTAS_MAXIMAS = TOTAL_PREGUNTAS * 3;
 
 function estadoInicial() {
   return {
@@ -37,6 +39,8 @@ function estadoInicial() {
     audioEscuchado: false,
     pistasUsadas: 0,
     errores: 0,
+    gotas: 0,             // puntos: 3 por acierto al primer intento, 1 después
+    fallidas: {},         // preguntas con al menos un intento fallido
     borrador: { alternativa: null, evidencias: [], texto: '' },
     decision: null,
   };
@@ -65,7 +69,7 @@ function reiniciarPartida() {
     if (dialogo.returnValue !== 'si') return;
     try { localStorage.removeItem(CLAVE_GUARDADO); } catch { /* nada que borrar */ }
     estado = estadoInicial();
-    ui.orden = {};
+    Object.keys(ui).forEach(k => { ui[k] = {}; });
     mostrarInicio();
   }, { once: true });
   dialogo.showModal();
@@ -91,8 +95,10 @@ function leerNumero(texto) {
   return t === '' || Number.isNaN(n) ? null : n;
 }
 
+// Formato de los documentos del proyecto: miles con espacio y decimales con coma (12 000; 0,88).
+// Se usa 'fr-FR' porque produce exactamente ese formato.
 function formatearNumero(n) {
-  return Number(n).toLocaleString('es-EC', { maximumFractionDigits: 4 });
+  return Number(n).toLocaleString('fr-FR', { maximumFractionDigits: 4 }).replace(/ | /g, ' ');
 }
 
 function contarPalabras(texto) {
@@ -168,7 +174,10 @@ function actualizarBarra() {
   barra.querySelector('.progreso-relleno').style.transform = `scaleX(${hechos / TOTAL_PASOS})`;
   barra.querySelector('.progreso-texto').textContent = `${hechos}/${TOTAL_PASOS}`;
   barra.querySelector('.progreso').setAttribute('aria-valuenow', hechos);
+  barra.querySelector('.gotas-numero').textContent = estado.gotas;
 }
+
+const ICONO_GOTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5s7 7.7 7 12.8a7 7 0 0 1-14 0C5 10.2 12 2.5 12 2.5z"/></svg>';
 
 barra.addEventListener('click', e => {
   const accion = e.target.closest('[data-accion]')?.dataset.accion;
@@ -444,6 +453,7 @@ function mostrarRecompensa(etapa) {
         <h2>${etapa.recompensa.tipo}</h2>
         <p class="recompensa-valor">${etapa.recompensa.valor}</p>
         <p class="recompensa-texto">${etapa.recompensa.texto}</p>
+        <p class="recompensa-gotas">${ICONO_GOTA}<span>Llevan <strong>${estado.gotas}</strong> gotas de agua reunidas</span></p>
         <div class="evidencia-nueva">
           <p class="etiqueta">Nueva evidencia en la mochila</p>
           <h3>${etapa.evidencia.titulo}</h3>
@@ -564,6 +574,7 @@ function mostrarFinal() {
             <div><dt>Justificación</dt><dd class="justificacion">${escapar(d.texto)}</dd></div>
           </dl>
           <ul class="estadisticas">
+            <li><strong>${estado.gotas}</strong> de ${GOTAS_MAXIMAS} gotas</li>
             <li><strong>${ETAPAS.length}</strong> misiones superadas</li>
             <li><strong>${estado.pistasUsadas}</strong> pistas usadas</li>
             <li><strong>${estado.errores}</strong> intentos fallidos</li>
@@ -756,6 +767,274 @@ const TIPOS = {
     cuerpo.append(caja);
   },
 
+  /* ---------- Minijuegos interactivos ---------- */
+
+  // Minka: tocar cada obstáculo para retirarlo; el agua avanza hasta el siguiente.
+  limpiar(p, cuerpo, ctx) {
+    const total = p.obstaculos.length;
+    const posicion = k => 20 + k * (60 / Math.max(total - 1, 1));
+    const quitados = ctx.resuelta ? p.obstaculos.map((_, k) => k) : (ui.limpiar[ctx.id] ||= []);
+    const juego = crear(`<div class="limpiar">
+        <div class="canal-escena">
+          <span class="canal-etiqueta">Manantial</span>
+          <div class="canal-lecho"><span class="canal-agua"></span></div>
+          ${p.obstaculos.map((o, k) => `<button type="button" class="obstaculo ${o.forma}" data-k="${k}" style="--x:${posicion(k)}%" aria-label="Retirar obstáculo ${k + 1} de ${total}" ${quitados.includes(k) ? 'hidden' : ''}></button>`).join('')}
+        </div>
+        <p class="limpiar-contador" aria-live="polite"></p>
+        <ul class="saberes">${quitados.map(k => `<li><strong>${p.obstaculos[k].titulo}:</strong> ${p.obstaculos[k].texto}</li>`).join('')}</ul>
+      </div>`);
+    const agua = juego.querySelector('.canal-agua');
+    const contador = juego.querySelector('.limpiar-contador');
+    const saberes = juego.querySelector('.saberes');
+
+    function pintar() {
+      const restantes = p.obstaculos.map((_, k) => k).filter(k => !quitados.includes(k));
+      agua.style.transform = `scaleX(${restantes.length ? posicion(Math.min(...restantes)) / 100 - 0.04 : 1})`;
+      contador.textContent = restantes.length ? `Obstáculos retirados: ${quitados.length} de ${total}` : 'Canal despejado: el agua vuelve a correr.';
+    }
+    juego.querySelectorAll('.obstaculo').forEach(b => b.addEventListener('click', () => {
+      const k = Number(b.dataset.k);
+      b.disabled = true;
+      b.classList.add('saliendo');
+      setTimeout(() => {
+        b.hidden = true;
+        quitados.push(k);
+        saberes.append(crear(`<li><strong>${p.obstaculos[k].titulo}:</strong> ${p.obstaculos[k].texto}</li>`));
+        pintar();
+        if (quitados.length === total) { delete ui.limpiar[ctx.id]; setTimeout(ctx.acertar, 900); }
+      }, 280);
+    }));
+    pintar();
+    cuerpo.append(juego);
+  },
+
+  // Simulador: la pendiente cambia la velocidad del agua en el canal.
+  pendiente(p, cuerpo, ctx) {
+    const [minimo, maximo] = p.rango;
+    const sim = crear(`<div class="sim-pendiente">
+        <div class="sim-escena">
+          <span class="sim-etiqueta">Manantial</span>
+          <div class="sim-canal"><span class="sim-agua"></span><span class="sim-destino">16 fuentes</span></div>
+          <span class="sim-charco"></span>
+        </div>
+        <div class="sim-controles">
+          <label class="deslizador"><span>Pendiente del canal: <output></output></span>
+            <input type="range" min="${p.min}" max="${p.max}" step="${p.paso}"></label>
+          ${ctx.resuelta ? '' : '<div class="acciones"><button type="button" class="boton primario" data-abrir>Abrir el canal</button></div>'}
+        </div>
+      </div>`);
+    const escena = sim.querySelector('.sim-escena');
+    const input = sim.querySelector('input');
+    const salida = sim.querySelector('output');
+    input.value = ctx.resuelta ? (minimo + maximo) / 2 : p.inicial;
+    input.disabled = ctx.resuelta;
+    function pintar() {
+      const v = Number(input.value);
+      salida.textContent = `${v.toLocaleString('es-EC', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+      escena.style.setProperty('--inclinacion', `${v * 1.6}deg`);
+      escena.style.setProperty('--velocidad', `${Math.min(14, 3 / Math.max(v, 0.2))}s`);
+      escena.classList.toggle('estancada', v < minimo);
+      escena.classList.toggle('erosion', v > maximo);
+    }
+    input.addEventListener('input', pintar);
+    sim.querySelector('[data-abrir]')?.addEventListener('click', () => {
+      const v = Number(input.value);
+      if (v >= minimo && v <= maximo) return ctx.acertar();
+      ctx.fallar(v < minimo ? p.mensajes.bajo : p.mensajes.alto);
+    });
+    pintar();
+    cuerpo.append(sim);
+  },
+
+  // Sembrar la quinua a la altitud correcta.
+  altitud(p, cuerpo, ctx) {
+    const [minimo, maximo] = p.rango;
+    const marcas = [5000, 4000, 3000, 2000, 1000, 0].filter(m => m <= p.max);
+    const sim = crear(`<div class="sim-altitud ${ctx.resuelta ? 'sembrada' : ''}">
+        <div class="montana">
+          <ol class="escala" aria-hidden="true">${marcas.map(m => `<li>${formatearNumero(m)} m</li>`).join('')}</ol>
+          <div class="montana-area">
+            <span class="montana-forma"></span>
+            <span class="planta-marcador" aria-hidden="true">
+              <svg viewBox="0 0 40 60"><path d="M20 60V22" stroke="#5c5226" stroke-width="2.6" fill="none"/><path d="M20 46c-8-4-11-10-12-16 7 2 11 8 12 16zM20 38c8-4 11-10 12-16-7 2-11 8-12 16z" fill="#6f7d3c"/><g fill="#c9a24a"><circle cx="20" cy="20" r="6"/><circle cx="14.5" cy="13" r="5"/><circle cx="25.5" cy="13" r="5"/><circle cx="20" cy="7" r="5"/><circle cx="20" cy="2.5" r="2.5"/></g></svg>
+            </span>
+          </div>
+        </div>
+        <div class="sim-controles">
+          <label class="deslizador"><span>Altitud: <output></output> msnm</span>
+            <input type="range" min="${p.min}" max="${p.max}" step="${p.paso}"></label>
+          ${ctx.resuelta ? '' : '<div class="acciones"><button type="button" class="boton primario" data-sembrar>Sembrar aquí</button></div>'}
+        </div>
+      </div>`);
+    const input = sim.querySelector('input');
+    input.value = ctx.resuelta ? (minimo + maximo) / 2 : p.inicial;
+    input.disabled = ctx.resuelta;
+    function pintar() {
+      const v = Number(input.value);
+      sim.querySelector('output').textContent = formatearNumero(v);
+      sim.style.setProperty('--f', v / p.max);
+      sim.classList.remove('marchita');
+    }
+    input.addEventListener('input', pintar);
+    sim.querySelector('[data-sembrar]')?.addEventListener('click', () => {
+      const v = Number(input.value);
+      if (v >= minimo && v <= maximo) return ctx.acertar();
+      sim.classList.add('marchita');
+      ctx.fallar(`A ${formatearNumero(v)} msnm la quinua queda fuera de la franja donde se cultiva tradicionalmente en Ecuador. Prueben más ${v < minimo ? 'arriba' : 'abajo'}.`);
+    });
+    pintar();
+    cuerpo.append(sim);
+  },
+
+  // Laboratorio virtual: jalar la patineta con 1 a 4 galones y anotar la fuerza.
+  laboratorio(p, cuerpo, ctx) {
+    const hechos = ctx.resuelta ? p.ensayos.map((_, k) => k) : (ui.lab[ctx.id] ||= []);
+    const siguiente = () => Math.max(0, p.ensayos.findIndex((_, k) => !hechos.includes(k)));
+    let elegido = siguiente();
+    const lab = crear(`<div class="laboratorio">
+        <div class="lab-escena">
+          <div class="lab-movil">
+            <div class="lab-patineta"><div class="lab-carga"></div><span class="lab-tabla"></span><span class="lab-rueda"></span><span class="lab-rueda"></span></div>
+            <span class="lab-cuerda"></span>
+            <div class="lab-dinamometro"><small>Dinamómetro</small><span class="lab-lectura">0,0 N</span></div>
+          </div>
+          <span class="lab-piso"></span>
+        </div>
+        ${ctx.resuelta ? '' : `<div class="lab-controles">
+          <span class="segmentado" role="group" aria-label="Carga de la patineta">${p.ensayos.map((e, k) => `<button type="button" data-k="${k}">${e.galones} ${e.galones === 1 ? 'galón' : 'galones'}</button>`).join('')}</span>
+          <button type="button" class="boton primario" data-jalar>Jalar la patineta</button>
+        </div>`}
+        <div class="tabla-contenedor"><table class="bitacora">
+          <caption>Bitácora del laboratorio</caption>
+          <thead><tr><th scope="col">Ensayo</th><th scope="col">Carga</th><th scope="col">Masa</th><th scope="col">Fuerza</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>`);
+    const escena = lab.querySelector('.lab-escena');
+    const movil = lab.querySelector('.lab-movil');
+    const lectura = lab.querySelector('.lab-lectura');
+    const jalar = lab.querySelector('[data-jalar]');
+
+    function pintar() {
+      const e = p.ensayos[elegido];
+      lab.querySelector('.lab-carga').innerHTML = '<span class="galon"></span>'.repeat(e.galones);
+      lab.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.k) === elegido));
+      lab.querySelector('tbody').innerHTML = [...hechos].sort((a, b) => a - b).map(k => {
+        const x = p.ensayos[k];
+        return `<tr><td>${k + 1}</td><td>${x.galones} ${x.galones === 1 ? 'galón' : 'galones'}</td><td>${x.galones * p.masaGalon} kg</td><td>${formatearNumero(x.fuerza)} N</td></tr>`;
+      }).join('') || '<tr><td colspan="4" class="vacio">Aún no hay ensayos registrados.</td></tr>';
+    }
+    lab.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
+      elegido = Number(b.dataset.k);
+      lectura.textContent = '0,0 N';
+      pintar();
+    }));
+    jalar?.addEventListener('click', async () => {
+      const e = p.ensayos[elegido];
+      const aceleracion = e.fuerza / (e.galones * p.masaGalon);
+      jalar.disabled = true;
+      lectura.textContent = `${formatearNumero(e.fuerza)} N`;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const distancia = Math.max(40, escena.clientWidth - movil.offsetWidth - escena.clientWidth * 0.06);
+        // Movimiento desde el reposo con aceleración constante: posición ∝ t² (curva cuadrática).
+        await movil.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${distancia}px)` }],
+          { duration: 1100 * Math.sqrt(0.88 / aceleracion), easing: 'cubic-bezier(0.333, 0, 0.667, 0.333)', fill: 'forwards' }).finished;
+        await new Promise(r => setTimeout(r, 450));
+        await movil.animate([{ transform: `translateX(${distancia}px)` }, { transform: 'translateX(0)' }],
+          { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' }).finished;
+      }
+      if (!hechos.includes(elegido)) hechos.push(elegido);
+      jalar.disabled = false;
+      if (hechos.length === p.ensayos.length) {
+        pintar();
+        delete ui.lab[ctx.id];
+        setTimeout(ctx.acertar, 500);
+        return;
+      }
+      elegido = siguiente();
+      pintar();
+    });
+    pintar();
+    cuerpo.append(lab);
+  },
+
+  // Tanque: llenar o vaciar hasta el volumen correcto.
+  tanque(p, cuerpo, ctx) {
+    const sim = crear(`<div class="sim-tanque">
+        <div class="tanque" aria-hidden="true">
+          <span class="tanque-agua"></span>
+          <span class="tanque-tope">${formatearNumero(p.capacidad)} L</span>
+          <span class="tanque-base">0 L</span>
+        </div>
+        <div class="sim-controles">
+          <label class="deslizador"><span>Agua en el tanque: <output></output> L</span>
+            <input type="range" min="0" max="${p.capacidad}" step="${p.paso}"></label>
+          ${ctx.resuelta ? '' : `<div class="acciones">
+            <button type="button" class="boton secundario pequeno" data-paso="-1">Abrir la llave (−${formatearNumero(p.paso)} L)</button>
+            <button type="button" class="boton secundario pequeno" data-paso="1">Llenar (+${formatearNumero(p.paso)} L)</button>
+            <button type="button" class="boton primario" data-comprobar>Comprobar nivel</button>
+          </div>`}
+        </div>
+      </div>`);
+    const input = sim.querySelector('input');
+    input.value = ctx.resuelta ? p.respuesta : p.inicial;
+    input.disabled = ctx.resuelta;
+    function pintar() {
+      const v = Number(input.value);
+      sim.querySelector('output').textContent = formatearNumero(v);
+      sim.querySelector('.tanque-agua').style.transform = `scaleY(${v / p.capacidad})`;
+    }
+    input.addEventListener('input', pintar);
+    sim.querySelectorAll('[data-paso]').forEach(b => b.addEventListener('click', () => {
+      input.value = Math.min(p.capacidad, Math.max(0, Number(input.value) + Number(b.dataset.paso) * p.paso));
+      pintar();
+    }));
+    sim.querySelector('[data-comprobar]')?.addEventListener('click', () => {
+      const v = Number(input.value);
+      if (v === p.respuesta) return ctx.acertar();
+      ctx.fallar(v > p.respuesta ? 'Hay más agua de la que corresponde. Revisen el cálculo.' : 'Falta agua en el tanque. Revisen el cálculo.');
+    });
+    pintar();
+    cuerpo.append(sim);
+  },
+
+  // Dividir el terreno moviendo las cercas.
+  dividir(p, cuerpo, ctx) {
+    const partes = p.inicial.length + 1;
+    const ideal = p.largo / partes;
+    const cortes = ctx.resuelta ? p.inicial.map((_, k) => ideal * (k + 1)) : (ui.cortes[ctx.id] ||= [...p.inicial]);
+    const sim = crear(`<div class="sim-dividir">
+        <div class="terreno-marco">
+          <span class="terreno-medida ancho">${p.ancho} m</span>
+          <div class="terreno"></div>
+          <span class="terreno-medida largo">${p.largo} m</span>
+        </div>
+        <div class="sim-controles">
+          ${cortes.map((_, k) => `<label class="deslizador"><span>Cerca ${k + 1}: a <output></output> m del borde</span>
+            <input type="range" min="1" max="${p.largo - 1}" step="1" ${ctx.resuelta ? 'disabled' : ''}></label>`).join('')}
+          ${ctx.resuelta ? '' : '<div class="acciones"><button type="button" class="boton primario" data-comprobar>Colocar las cercas</button></div>'}
+        </div>
+      </div>`);
+    const inputs = [...sim.querySelectorAll('input')];
+    const largos = () => [0, ...cortes, p.largo].slice(1).map((b, k, arr) => b - (k ? arr[k - 1] : 0));
+    function pintar() {
+      sim.querySelector('.terreno').innerHTML = largos().map(l => `<span class="parcela" style="flex-grow:${l}"><span>${formatearNumero(l)} m</span></span>`).join('');
+      inputs.forEach((input, k) => { input.value = cortes[k]; input.parentElement.querySelector('output').textContent = cortes[k]; });
+    }
+    inputs.forEach((input, k) => input.addEventListener('input', () => {
+      const minimo = (cortes[k - 1] ?? 0) + 1;
+      const maximo = (cortes[k + 1] ?? p.largo) - 1;
+      cortes[k] = Math.min(maximo, Math.max(minimo, Number(input.value)));
+      pintar();
+    }));
+    sim.querySelector('[data-comprobar]')?.addEventListener('click', () => {
+      if (largos().every(l => l === ideal)) { delete ui.cortes[ctx.id]; return ctx.acertar(); }
+      ctx.fallar('Las parcelas no tienen la misma área. Comparen sus largos: el ancho es igual para todas.');
+    });
+    pintar();
+    cuerpo.append(sim);
+  },
+
   codigo(p, cuerpo, ctx) {
     const n = p.respuesta.length;
     const form = crear(`<form class="codigo" novalidate>
@@ -763,7 +1042,11 @@ const TIPOS = {
           <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="arco" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </div>
         <div class="digitos">
-          ${Array.from({ length: n }, (_, k) => `<input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito ${k + 1}" autocomplete="off">`).join('')}
+          ${Array.from({ length: n }, (_, k) => `<span class="dial">
+              <button type="button" class="dial-flecha" data-d="1" aria-label="Subir dígito ${k + 1}" ${ctx.resuelta ? 'hidden' : ''}><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito ${k + 1}" autocomplete="off" placeholder="0">
+              <button type="button" class="dial-flecha" data-d="-1" aria-label="Bajar dígito ${k + 1}" ${ctx.resuelta ? 'hidden' : ''}><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+            </span>`).join('')}
         </div>
         ${ctx.resuelta ? '' : '<button class="boton primario" type="submit">Abrir candado</button>'}
       </form>`);
@@ -777,6 +1060,14 @@ const TIPOS = {
       input.addEventListener('keydown', e => {
         if (e.key === 'Backspace' && !input.value && inputs[k - 1]) inputs[k - 1].focus();
       });
+      input.addEventListener('focus', () => input.select()); // escribir reemplaza el dígito actual
+      // Ruedas del candado: cada flecha gira el dígito de 0 a 9.
+      input.parentElement.querySelectorAll('.dial-flecha').forEach(b => b.addEventListener('click', () => {
+        input.value = String(((Number(input.value) || 0) + Number(b.dataset.d) + 10) % 10);
+        input.classList.remove('gira');
+        void input.offsetWidth;
+        input.classList.add('gira');
+      }));
     });
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -806,15 +1097,21 @@ function crearPregunta(p, id, alResolver) {
     id,
     resuelta,
     acertar() {
+      if (estado.resueltas[id] || !tarjeta.isConnected) return;
+      const ganadas = estado.fallidas[id] ? 1 : 3;
       estado.resueltas[id] = true;
+      estado.gotas += ganadas;
       guardarEstado();
       const nueva = crearPregunta(p, id, alResolver);
       nueva.classList.add('recien-resuelta');
+      nueva.append(crear(`<span class="gotas-ganadas" aria-hidden="true">${ICONO_GOTA}+${ganadas}</span>`));
       tarjeta.replaceWith(nueva);
+      actualizarBarra();
       alResolver();
     },
     fallar(texto) {
       estado.errores++;
+      estado.fallidas[id] = true;
       guardarEstado();
       mostrar('error', `No es correcto. ${texto || 'Revisen el archivo y vuelvan a intentarlo.'}`);
       tarjeta.classList.remove('sacudir');
