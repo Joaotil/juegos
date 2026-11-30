@@ -673,18 +673,26 @@ const Sonido = {
   },
   alternar() {
     S.sonido = !S.sonido; guardar();
-    if (S.sonido) { this.iniciar(); this.ctx?.resume(); } else { speechSynthesis?.cancel(); }
+    if (S.sonido) { this.iniciar(); this.ctx?.resume(); } else { window.speechSynthesis?.cancel(); }
     actualizarHud();
   },
 };
 
 /* Voz del navegador (narración de la intro y audio de inglés si no hay grabación) */
+const VOCES_QUILLA = ['paulina', 'sabina', 'helena', 'laura', 'mónica', 'monica', 'dalia', 'elvira', 'google español'];
+window.speechSynthesis?.getVoices(); // Chrome carga las voces en segundo plano: se piden antes de la primera narración
 function hablar(texto, idioma = 'es-ES', velocidad = 1, alTerminar) {
   if (!('speechSynthesis' in window)) { alTerminar?.(); return false; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(texto);
   u.lang = idioma; u.rate = velocidad;
-  const voz = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').startsWith(idioma.slice(0, 2)));
+  const voces = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(idioma.slice(0, 2)));
+  let voz = voces[0];
+  if (idioma.startsWith('es')) {
+    // Voz de Mama Quilla: una voz femenina conocida o, si no hay, otra distinta de la primera; tono más alto y pausado
+    voz = voces.find(v => VOCES_QUILLA.some(n => v.name.toLowerCase().includes(n))) || voces[1] || voces[0];
+    u.pitch = 1.2; u.rate = velocidad * 0.92;
+  }
   if (voz) u.voice = voz;
   u.onend = u.onerror = () => alTerminar?.();
   speechSynthesis.speak(u);
@@ -713,7 +721,7 @@ let transicionando = false;
 async function ir(pantalla, { guardarEstado = true } = {}) {
   if (transicionando) return;
   transicionando = true;
-  speechSynthesis?.cancel();
+  window.speechSynthesis?.cancel();
   mostrarNarradora(false);
   const cortina = $('#cortina');
   cortina.classList.add('activa');
@@ -1967,7 +1975,7 @@ RETOS.escucha = (reto, ctx) => {
   if (!('speechSynthesis' in window)) trans.hidden = false;
   play.addEventListener('click', () => {
     Sonido.iniciar();
-    if (sonando) { audio?.pause(); speechSynthesis?.cancel(); estado(false); return; }
+    if (sonando) { audio?.pause(); window.speechSynthesis?.cancel(); estado(false); return; }
     estado(true); oyo = true;
     if (audio && audio.readyState > 0) { audio.playbackRate = velocidad; audio.currentTime = 0; audio.play().catch(() => estado(false)); }
     else if (!hablar(reto.guion, 'en-US', velocidad, () => estado(false))) { estado(false); trans.hidden = false; aviso('Tu navegador no puede reproducir el audio: usa la transcripción.', 'error', 'ayuda'); }
@@ -1988,7 +1996,7 @@ RETOS.escucha = (reto, ctx) => {
       li.classList.toggle('mal', !ok); li.classList.toggle('ok', ok);
       if (!ok) malos++;
     });
-    if (!malos) { audio?.pause(); speechSynthesis?.cancel(); ctx.resuelto(); return; }
+    if (!malos) { audio?.pause(); window.speechSynthesis?.cancel(); ctx.resuelto(); return; }
     ctx.mal(oyo ? `${malos} respuesta${malos > 1 ? 's' : ''} por revisar. Escucha otra vez.` : 'Primero escucha el mensaje.');
     if (ctx.fallos >= 2 || !('speechSynthesis' in window)) trans.hidden = !$('.transcripcion', caja).hidden;
   });
@@ -2284,6 +2292,6 @@ console.assert(!aceptaNumero('', 0) && !aceptaNumero('13', 13.5) && aceptaNumero
 
 if (MODO_DEMO) document.body.append(html('<div class="marca-demo" aria-hidden="true">Versión de demostración</div>'));
 if (MODO_REVISION) { document.body.classList.add('revision'); $('.hud-marca span').textContent = 'Misión Lloa · Revisión'; }
-document.addEventListener('visibilitychange', () => { if (document.hidden) speechSynthesis?.cancel(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) window.speechSynthesis?.cancel(); });
 document.addEventListener('pointerdown', () => Sonido.iniciar(), { once: true });
 ir('inicio', { guardarEstado: false });
