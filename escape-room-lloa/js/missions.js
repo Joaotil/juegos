@@ -78,6 +78,7 @@ const MISIONES = [
   {
     id: 'historia',
     medalla: 'Canal de riego',
+    audioMedalla: 'assets/audio/08-historia-medalla.mp3', // voz del narrador al ganar la medalla
     numero: 1,
     area: 'Historia',
     titulo: 'El legado del agua',
@@ -281,6 +282,7 @@ const MISIONES = [
   {
     id: 'biologia',
     medalla: 'Quinua y ADN',
+    audioMedalla: 'assets/audio/10-biologia-medalla.mp3', // voz del narrador al ganar la medalla
     numero: 2,
     area: 'Biología',
     titulo: 'La vida en los Andes',
@@ -676,6 +678,7 @@ const MISIONES = [
   {
     id: 'matematicas',
     medalla: 'Reservorio de agua',
+    audioMedalla: 'assets/audio/12-matematicas-medalla.mp3', // voz del narrador al ganar la medalla
     numero: 4,
     area: 'Matemáticas',
     titulo: 'El tiempo del agua',
@@ -868,6 +871,7 @@ const MISIONES = [
   {
     id: 'emprendimiento',
     medalla: 'Tres hojas de soluciones',
+    audioMedalla: 'assets/audio/14-emprendimiento-medalla.mp3', // voz del narrador al ganar la medalla
     numero: 5,
     area: 'Emprendimiento y Gestión',
     titulo: 'Una solución para la comunidad',
@@ -1039,6 +1043,7 @@ const MISIONES = [
 const MISION_INGLES = {
   id: 'ingles',
   medalla: 'Radio de los Andes',
+  audioMedalla: 'assets/audio/17-ingles-medalla.mp3', // voz del narrador al ganar la medalla
   numero: 6,
   area: 'Inglés',
   titulo: 'El mensaje de los Andes',
