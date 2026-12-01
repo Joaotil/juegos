@@ -208,17 +208,31 @@ guia.querySelector('.guia-retrato').addEventListener('click', () => {
 });
 guia.querySelector('.guia-cerrar').addEventListener('click', () => guia.classList.remove('abierta'));
 
-/* Iconos de línea para cada etapa (24×24). */
+/* Logos de línea para cada misión (24×24). También son las medallas. */
 const ICONOS = {
-  historia: '<path d="M3 20h18M5 20v-3h4v-3h4v-3h4V8h2"/><path d="M15 4c1.5 1.2 1.5 2.8 0 4"/>',
-  biologia: '<path d="M12 21V9"/><circle cx="12" cy="6" r="2.5"/><circle cx="8.5" cy="9" r="2"/><circle cx="15.5" cy="9" r="2"/><circle cx="12" cy="11.5" r="2"/><path d="M12 16c-2.5 0-4-1-5-3M12 18c2.5 0 4-1 5-3"/>',
-  fisica: '<path d="M4 16h11"/><path d="m12 12 4 4-4 4"/><path d="M18 8c0 1.7-1.3 3-3 3s-3-1.3-3-3c0-2 3-5 3-5s3 3 3 5z"/>',
-  matematicas: '<rect x="4" y="6" width="16" height="13" rx="2"/><path d="M4 12h16M9 6V3M15 6V3"/><path d="M8 15.5h2M14 15.5h2"/>',
-  emprendimiento: '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.5"/>',
-  ingles: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
-  decision: '<path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/>',
+  // Canal de riego entre dos bordes de tierra, con agua
+  historia: '<path d="M2 20h20"/><path d="M4 20 8.5 5M20 20 15.5 5M8.5 5h7"/><path d="M6.6 16c1.8-1 3.6-1 5.4 0s3.6 1 5.4 0"/><path d="M7.9 11c1.4-.8 2.7-.8 4.1 0s2.7.8 4.1 0"/>',
+  // Quinua y ADN cruzados
+  biologia: '<g transform="rotate(-38 12 12)"><path d="M9.6 2.5c0 3 4.8 4.5 4.8 9.5s-4.8 6.5-4.8 9.5"/><path d="M14.4 2.5c0 3-4.8 4.5-4.8 9.5s4.8 6.5 4.8 9.5"/><path d="M10.2 6.4h3.6M10.2 17.6h3.6"/></g><g transform="rotate(38 12 12)"><path d="M12 22V10.5"/><circle cx="12" cy="7.6" r="1.8"/><circle cx="10.1" cy="10.2" r="1.4"/><circle cx="13.9" cy="10.2" r="1.4"/><circle cx="12" cy="4.6" r="1.2"/></g>',
+  // Galón sobre una patineta
+  fisica: '<path d="M2.5 15.5c.5 1 1 1.5 2 1.5h15c1 0 1.5-.5 2-1.5"/><circle cx="7" cy="19.6" r="1.4"/><circle cx="17" cy="19.6" r="1.4"/><rect x="8" y="7" width="8" height="8" rx="1.5"/><path d="M10.5 7V4.5h3V7M16 9h1.5v3H16"/>',
+  // Reservorio de agua
+  matematicas: '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-12"/><path d="M5 12c2.3 1.2 4.7 1.2 7 0s4.7-1.2 7 0"/>',
+  // Tres hojas: las tres soluciones del consejo
+  emprendimiento: '<path d="M12 21v-9"/><path d="M12 12c-2.6-1.6-2.6-5.4 0-8.5 2.6 3.1 2.6 6.9 0 8.5z"/><path d="M12 16c-3.2.6-6.3-1-7.3-4.3 3.2-.8 6.3.6 7.3 4.3zM12 16c3.2.6 6.3-1 7.3-4.3-3.2-.8-6.3.6-7.3 4.3z"/>',
+  // Radio
+  ingles: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="m7 8 10-5"/><circle cx="8.5" cy="14" r="3"/><path d="M15 12h3M15 15h3M15 18h3"/>',
+  // Cofre del tesoro: la decisión final
+  decision: '<path d="M4 11h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 11V9a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M4 14h16"/><rect x="10.5" y="12" width="3" height="4" rx=".8"/>',
+  // Objetos del experimento de Física
+  dinamometro: '<path d="M12 2v3"/><rect x="8" y="5" width="8" height="11" rx="2"/><path d="M10 9h4M10 12h4"/><path d="M12 16v3a2 2 0 1 1-2 2"/>',
+  cuerda: '<path d="M3 10c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/><path d="M3 15c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>',
+  patineta: '<path d="M2.5 11.5c.5 1 1 1.5 2 1.5h15c1 0 1.5-.5 2-1.5"/><circle cx="7" cy="16.5" r="1.8"/><circle cx="17" cy="16.5" r="1.8"/>',
+  galon: '<rect x="6" y="7" width="12" height="14" rx="2"/><rect x="9.5" y="3.5" width="4" height="3.5" rx="1"/><path d="M15 7V5h3v4M6 13h12"/>',
 };
 const icono = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONOS[id]}</svg>`;
+// Medalla: el logo de la misión dentro de un disco dorado con cinta.
+const medalla = (etapa, clase = '') => `<span class="medalla ${clase}" style="--color-etapa:${etapa.color}" aria-hidden="true"><span class="medalla-cinta"></span><span class="medalla-disco">${icono(etapa.id)}</span></span>`;
 
 /* ---------- 3. BARRA SUPERIOR Y MOCHILA ---------- */
 const barra = document.getElementById('barra');
@@ -244,6 +258,9 @@ barra.addEventListener('click', e => {
 
 function abrirMochila() {
   const hechas = ETAPAS.filter(etapaCompletada);
+  mochila.querySelector('.mochila-medallas').innerHTML = ETAPAS.map(e => etapaCompletada(e)
+    ? `<li>${medalla(e)}<span>${e.medalla}</span></li>`
+    : `<li class="pendiente">${medalla(e)}<span>${e.area}</span></li>`).join('');
   mochila.querySelector('.mochila-lista').innerHTML = hechas.length
     ? hechas.map(e => `<li style="--color-etapa:${e.color}">
         <p class="mochila-area">${e.area} · ${e.recompensa.tipo}</p>
@@ -334,48 +351,110 @@ function mostrarDialogo(lineas, alTerminar, textoFinal = 'Continuar') {
   siguiente.focus();
 }
 
-/* 4.3 Mapa de misiones */
+/* 4.3 Mapa del tesoro: un sendero que sube hasta las parcelas altas de Lloa.
+   Puntos en % del mapa (x, y): inicio, las 6 etapas y el tesoro (decisión final). */
+const PUNTOS_MAPA = [[50, 95], [26, 83], [72, 71], [28, 59], [72, 47], [28, 35], [70, 23], [38, 9]];
+const ANCHO_MAPA = 400;
+const ALTO_MAPA = 900;
+const aMapa = ([x, y]) => [x * ANCHO_MAPA / 100, y * ALTO_MAPA / 100];
+function tramoMapa(a, b) {
+  const [x1, y1] = aMapa(a);
+  const [x2, y2] = aMapa(b);
+  const ym = (y1 + y2) / 2;
+  return `M${x1} ${y1}C${x1} ${ym} ${x2} ${ym} ${x2} ${y2}`;
+}
+
+// Decoración del mapa por zonas: abajo tierra seca; arriba, parcelas de quinua.
+const deco = {
+  roca: (x, y, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${14 * s}" ry="${9 * s}" fill="#a39888"/><ellipse cx="${x - 4 * s}" cy="${y - 3 * s}" rx="${6 * s}" ry="${3 * s}" fill="#bdb3a3"/>`,
+  grieta: (x, y) => `<path d="M${x} ${y}l12 6-4 8 14 5M${x + 8} ${y + 3}l-6 9" stroke="#a5865c" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  pasto: (x, y) => `<path d="M${x} ${y}l-5-12M${x} ${y}V${y - 15}M${x} ${y}l5-11" stroke="#7c8d45" stroke-width="2.4" stroke-linecap="round"/>`,
+  arbusto: (x, y, s = 1) => `<circle cx="${x - 8 * s}" cy="${y}" r="${9 * s}" fill="#5c7a3a"/><circle cx="${x + 7 * s}" cy="${y + 1}" r="${8 * s}" fill="#6f8f45"/><circle cx="${x}" cy="${y - 7 * s}" r="${10 * s}" fill="#7fa052"/>`,
+  arbol: (x, y, s = 1) => `<rect x="${x - 2.5 * s}" y="${y - 6 * s}" width="${5 * s}" height="${18 * s}" fill="#6b4a2e"/><ellipse cx="${x}" cy="${y - 18 * s}" rx="${13 * s}" ry="${20 * s}" fill="#3f6a3e"/><ellipse cx="${x - 4 * s}" cy="${y - 24 * s}" rx="${6 * s}" ry="${9 * s}" fill="#4f7d4a"/>`,
+  flor: (x, y, c) => `<path d="M${x} ${y}v-12" stroke="#5c7a3a" stroke-width="2"/><circle cx="${x}" cy="${y - 14}" r="4.5" fill="${c}"/><circle cx="${x}" cy="${y - 14}" r="1.8" fill="#f3d36b"/>`,
+  quinua: (x, y, c) => `<path d="M${x} ${y}v-24" stroke="#5c5226" stroke-width="2.2"/><g fill="${c}"><circle cx="${x}" cy="${y - 25}" r="5"/><circle cx="${x - 4}" cy="${y - 31}" r="4"/><circle cx="${x + 4}" cy="${y - 31}" r="4"/><circle cx="${x}" cy="${y - 37}" r="4"/></g>`,
+  terrazas: (x, y, w, colores) => colores.map((c, k) => `<rect x="${x + k * 6}" y="${y + k * 13}" width="${w - k * 12}" height="11" rx="5" fill="${c}"/>`).join(''),
+};
+const ZONAS_MAPA = [
+  deco.grieta(60, 845) + deco.grieta(300, 865) + deco.roca(95, 820) + deco.roca(330, 830, 1.2) + deco.roca(262, 885, 0.8) + deco.grieta(120, 880),
+  deco.pasto(40, 770) + deco.pasto(355, 735) + deco.pasto(335, 795) + deco.arbusto(365, 770, 0.8) + deco.roca(40, 800, 0.7),
+  deco.arbusto(40, 650) + deco.arbusto(78, 690, 0.8) + deco.arbol(365, 620) + deco.pasto(345, 680) + deco.flor(30, 700, '#e8b9c9'),
+  deco.arbol(360, 545, 1.1) + deco.arbol(325, 585, 0.8) + deco.arbusto(40, 560) + deco.flor(70, 600, '#f2c14e') + deco.flor(55, 515, '#e8b9c9'),
+  deco.flor(35, 420, '#e8b9c9') + deco.flor(60, 450, '#f2c14e') + deco.flor(42, 478, '#d97b5a') + deco.arbol(45, 395, 0.9) + deco.arbusto(370, 470, 0.9) + deco.flor(355, 430, '#f2c14e'),
+  deco.quinua(290, 340, '#c9a24a') + deco.quinua(315, 350, '#a5432f') + deco.quinua(340, 338, '#d8b45a') + deco.quinua(365, 352, '#b8743c') + deco.flor(30, 290, '#e8b9c9') + deco.arbusto(45, 330, 0.8),
+  deco.terrazas(14, 175, 140, ['#c9a24a', '#a65f39', '#8e9a4b', '#d3b160', '#984a32']) + deco.quinua(372, 255, '#c9a24a') + deco.quinua(352, 262, '#a5432f') + deco.flor(380, 205, '#f2c14e'),
+  `<path d="M120 135 200 28l80 107z" fill="#9aa6a3"/><path d="M200 28l-24 32 12-4 12 10 12-10 12 4z" fill="#f4f0e7"/><circle cx="345" cy="48" r="20" fill="#f6d77a"/><circle cx="345" cy="48" r="30" fill="#f6d77a" opacity=".25"/>`
+    + deco.terrazas(6, 95, 130, ['#c9a24a', '#a65f39', '#8e9a4b', '#d3b160']) + deco.terrazas(264, 95, 130, ['#d3b160', '#984a32', '#c9a24a', '#7f8f45'])
+    + deco.quinua(40, 172, '#c9a24a') + deco.quinua(62, 168, '#a5432f') + deco.quinua(338, 172, '#d8b45a') + deco.quinua(360, 168, '#b8743c'),
+];
+
 function mostrarMapa() {
+  const hechos = estado.completadas.length;
   const siguiente = ETAPAS.findIndex(e => !etapaCompletada(e));
-  const paradas = ETAPAS.map((etapa, i) => {
+  const decisionAbierta = decisionDesbloqueada();
+  // Nivel de avance: cuántas zonas del mapa ya florecieron.
+  const nivel = hechos + (estado.decision ? 1 : 0);
+  const estadoZona = z => (z <= nivel ? 'viva' : z === nivel + 1 ? 'cerca' : 'lejos');
+  const tramos = PUNTOS_MAPA.slice(1).map((p, k) => {
+    const estadoTramo = k < nivel ? 'agua' : k === nivel ? 'siguiente' : 'pendiente';
+    const d = tramoMapa(PUNTOS_MAPA[k], p);
+    return `<path class="camino-sendero" d="${d}"/>${estadoTramo === 'agua' ? `<path class="camino-agua" d="${d}"/><path class="camino-brillo" d="${d}"/>` : estadoTramo === 'siguiente' ? `<path class="camino-siguiente" d="${d}"/>` : ''}`;
+  }).join('');
+
+  const puntos = ETAPAS.map((etapa, i) => {
     const hecha = etapaCompletada(etapa);
     const abierta = etapaDesbloqueada(i);
-    const estadoTxt = hecha ? 'Completada' : abierta ? 'Disponible' : 'Bloqueada';
-    return `<li>
-        <button class="parada ${hecha ? 'hecha' : ''} ${i === siguiente ? 'siguiente' : ''}" data-etapa="${i}" ${abierta ? '' : 'disabled'} style="--color-etapa:${etapa.color}">
-          <span class="parada-icono">${icono(etapa.id)}</span>
-          <span class="parada-texto">
-            <span class="parada-area">${etapa.numero <= 5 ? `Misión ${etapa.numero}` : 'Reto final'} · ${etapa.area}</span>
-            <span class="parada-titulo">${etapa.titulo}</span>
-            ${hecha ? `<span class="parada-clave">${etapa.recompensa.tipo}: <strong>${etapa.recompensa.valor}</strong></span>` : ''}
+    const [x, y] = PUNTOS_MAPA[i + 1];
+    const estadoTxt = hecha ? `Medalla: ${etapa.medalla}` : abierta ? 'Disponible' : 'Bloqueada';
+    return `<li class="punto ${x > 50 ? 'izquierda' : ''} ${hecha ? 'hecho' : ''} ${i === siguiente ? 'siguiente' : ''}" style="left:${x}%;top:${y}%;--color-etapa:${etapa.color}">
+        <button type="button" class="punto-boton" data-etapa="${i}" ${abierta ? '' : 'disabled'}>
+          ${hecha ? medalla(etapa, 'mini') : `<span class="punto-icono">${icono(etapa.id)}</span>`}
+          <span class="punto-etiqueta">
+            <span class="punto-area"><span class="punto-num">${etapa.numero <= 5 ? `Misión ${etapa.numero}` : 'Reto final'} · </span>${etapa.area}</span>
+            <span class="punto-titulo">${etapa.titulo}</span>
+            <span class="punto-estado">${estadoTxt}</span>
           </span>
-          <span class="parada-estado">${estadoTxt}</span>
         </button>
       </li>`;
   }).join('');
-  const decisionAbierta = decisionDesbloqueada();
+  const [tx, ty] = PUNTOS_MAPA[7];
+  const [ix, iy] = PUNTOS_MAPA[0];
+
   ambientar('manana');
   const nodo = crear(`<section class="pantalla mapa hoja">
       <header class="mapa-cabecera">
-        <p class="sobretitulo">Mapa de la misión</p>
-        <h2>El camino del agua</h2>
+        <p class="sobretitulo">Mapa del tesoro</p>
+        <h2>Hacia las parcelas altas de Lloa</h2>
       </header>
       ${burbuja({ quien: siguiente === -1 ? 'killa' : 'rumi', texto: siguiente === -1
-        ? (estado.decision ? 'La comunidad ya conoce su propuesta. Pueden revisar el final cuando quieran.' : 'Tienen todas las evidencias. La comunidad espera su decisión.')
-        : siguiente === 0 ? 'Cada misión desbloquea la siguiente. Empiecen por la historia del agua.' : `Siguiente parada: ${ETAPAS[siguiente].area}. Revisen la mochila si necesitan recordar sus evidencias.` })}
-      <ol class="sendero">
-        ${paradas}
-        <li>
-          <button class="parada final ${decisionAbierta && !estado.decision ? 'siguiente' : ''} ${estado.decision ? 'hecha' : ''}" data-decision ${decisionAbierta ? '' : 'disabled'} style="--color-etapa:#c9a24a">
-            <span class="parada-icono">${icono('decision')}</span>
-            <span class="parada-texto">
-              <span class="parada-area">Decisión final</span>
-              <span class="parada-titulo">El futuro del canal</span>
-            </span>
-            <span class="parada-estado">${estado.decision ? 'Completada' : decisionAbierta ? 'Disponible' : 'Bloqueada'}</span>
-          </button>
-        </li>
-      </ol>
+        ? (estado.decision ? '¡Llegaron al tesoro! Las parcelas altas ya tienen su propuesta. Pueden revisar el final cuando quieran.' : 'Tienen las seis medallas. El tesoro de las parcelas altas los espera: la decisión final.')
+        : siguiente === 0 ? 'Sigan el sendero desde el canal bloqueado. Cada medalla acerca el agua a las parcelas altas.' : `Siguiente parada: ${ETAPAS[siguiente].area}. Miren cómo el agua ya avanza por el sendero.` })}
+      <div class="mapa-tesoro">
+        <svg class="mapa-dibujo" viewBox="0 0 ${ANCHO_MAPA} ${ALTO_MAPA}" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tierraMapa" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#dcc69b"/><stop offset="0.45" stop-color="#cfd09a"/><stop offset="0.8" stop-color="#b3cc86"/><stop offset="1" stop-color="#f1e7c9"/>
+            </linearGradient>
+          </defs>
+          <rect width="${ANCHO_MAPA}" height="${ALTO_MAPA}" fill="url(#tierraMapa)"/>
+          ${ZONAS_MAPA.map((z, k) => `<g class="zona ${k === 0 ? 'viva' : estadoZona(k)}">${z}</g>`).join('')}
+          ${tramos}
+        </svg>
+        <ol class="mapa-puntos">
+          <li class="punto inicio" style="left:${ix}%;top:${iy}%"><span class="punto-inicio">Inicio · canal bloqueado</span></li>
+          ${puntos}
+          <li class="punto tesoro ${decisionAbierta ? 'abierto' : ''} ${decisionAbierta && !estado.decision ? 'siguiente' : ''} ${estado.decision ? 'hecho' : ''}" style="left:${tx}%;top:${ty}%;--color-etapa:#c9a24a">
+            <button type="button" class="punto-boton" data-decision ${decisionAbierta ? '' : 'disabled'}>
+              <span class="punto-icono">${icono('decision')}</span>
+              <span class="punto-etiqueta">
+                <span class="punto-area">El tesoro · Parcelas altas</span>
+                <span class="punto-titulo">El futuro del canal</span>
+                <span class="punto-estado">${estado.decision ? 'Propuesta presentada' : decisionAbierta ? 'Disponible' : `${hechos} de ${ETAPAS.length} medallas`}</span>
+              </span>
+            </button>
+          </li>
+        </ol>
+      </div>
     </section>`);
   nodo.querySelectorAll('[data-etapa]').forEach(b => b.addEventListener('click', () => abrirEtapa(ETAPAS[b.dataset.etapa])));
   nodo.querySelector('[data-decision]').addEventListener('click', () => (estado.decision ? mostrarFinal() : mostrarDecision()));
@@ -410,6 +489,29 @@ function crearArchivo(datos) {
     </aside>`;
 }
 
+// Apartado del experimento: fotos y pasos a la izquierda; objetos y fórmulas a la derecha.
+function crearExperimento(x) {
+  return `<div class="experimento">
+      <div class="exp-columna">
+        <h4 class="exp-titulo">Cómo lo hicimos</h4>
+        <div class="exp-fotos">${x.fotos.map(f => `<figure><img src="${f.src}" alt="${f.alt}" loading="lazy"><figcaption>${f.pie}</figcaption></figure>`).join('')}</div>
+        <ol class="exp-pasos">${x.pasos.map(p => `<li>${p}</li>`).join('')}</ol>
+      </div>
+      <div class="exp-columna">
+        <h4 class="exp-titulo">Para qué sirvió cada objeto</h4>
+        <ul class="exp-objetos">${x.objetos.map(o => `<li><span class="exp-icono">${icono(o.icono)}</span><span><strong>${o.nombre}</strong>${o.texto}</span></li>`).join('')}</ul>
+        <h4 class="exp-titulo">Las fórmulas</h4>
+        <div class="exp-formulas">${x.formulas.map(f => `<p><span class="exp-formula">${f.formula}</span>${f.texto}</p>`).join('')}</div>
+        <div class="tabla-contenedor"><table>
+          <thead><tr>${x.tabla.cabeceras.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+          <tbody>${x.tabla.filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>
+        <p class="exp-idea">${x.idea}</p>
+      </div>
+      <p class="archivo-fuente exp-fuente">Fuente: ${x.fuente}</p>
+    </div>`;
+}
+
 function mostrarEtapa(etapa) {
   const r = estado.retoActual;
   const reto = etapa.retos[r];
@@ -425,11 +527,12 @@ function mostrarEtapa(etapa) {
         <p class="etapa-objetivo">${etapa.objetivo}</p>
         <nav class="retos-nav" aria-label="Retos de la misión">${pestañas}</nav>
       </header>
-      <div class="reto ${reto.datos || reto.audio ? '' : 'sin-archivo'}">
+      <div class="reto ${reto.datos || reto.audio ? '' : 'sin-archivo'} ${reto.experimento ? 'con-experimento' : ''}">
         <div class="reto-lateral">
           <h3>Reto ${r + 1} · ${reto.titulo}</h3>
           ${reto.narrativa ? `<p class="narrativa">${reto.narrativa}</p>` : ''}
           ${reto.datos ? crearArchivo(reto.datos) : ''}
+          ${reto.experimento ? crearExperimento(reto.experimento) : ''}
           <div class="audio-lugar"></div>
         </div>
         <div class="preguntas"></div>
@@ -507,11 +610,11 @@ function mostrarRecompensa(etapa) {
       <div class="recompensa-tarjeta">
         <div class="sello" aria-hidden="true">
           <span class="onda"></span><span class="onda"></span>
-          <svg viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="m9 14 2 2 4-4"/></svg>
+          ${medalla(etapa, 'grande')}
         </div>
         <p class="sobretitulo">${etapa.numero <= 5 ? `Misión ${etapa.numero} completada` : 'Reto final superado'}</p>
-        <h2>${etapa.recompensa.tipo}</h2>
-        <p class="recompensa-valor">${etapa.recompensa.valor}</p>
+        <h2>Medalla: ${etapa.medalla}</h2>
+        <p class="recompensa-clave">${etapa.recompensa.tipo}: <strong class="recompensa-valor">${etapa.recompensa.valor}</strong></p>
         <p class="recompensa-texto">${etapa.recompensa.texto}</p>
         <p class="recompensa-gotas">${ICONO_GOTA}<span>Llevan <strong>${estado.gotas}</strong> gotas de agua reunidas</span></p>
         <div class="evidencia-nueva">

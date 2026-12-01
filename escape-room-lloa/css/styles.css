@@ -1392,3 +1392,195 @@ textarea { width: 100%; resize: vertical; line-height: 1.55; min-height: 7.5rem;
   .final-contenido { margin-top: 0; }
   .resumen { box-shadow: none; border-color: #999; }
 }
+
+/* ---------- 12. MAPA DEL TESORO ---------- */
+.mapa-tesoro {
+  position: relative;
+  width: min(100%, 500px);
+  aspect-ratio: 400 / 900;
+  margin: 1.25rem auto 0;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 3px rgb(122 82 52 / 0.35), inset 0 0 50px rgb(122 82 52 / 0.28), var(--sombra);
+}
+.mapa-dibujo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zona { transition: filter 900ms ease, opacity 900ms ease; }
+.zona.cerca { filter: grayscale(0.45); opacity: 0.8; }
+.zona.lejos { filter: grayscale(0.9) sepia(0.25); opacity: 0.45; }
+.camino-sendero { fill: none; stroke: #8a6a45; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 12; opacity: 0.6; }
+.camino-agua { fill: none; stroke: #6f8ea3; stroke-width: 10; stroke-linecap: round; }
+.camino-brillo { fill: none; stroke: #e6f0f4; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 8 22; opacity: 0.85; animation: fluir-mapa 2.4s linear infinite; }
+.camino-siguiente { fill: none; stroke: var(--oro); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 11; animation: avanzar-mapa 1.2s linear infinite; }
+@keyframes fluir-mapa { to { stroke-dashoffset: -60; } }
+@keyframes avanzar-mapa { to { stroke-dashoffset: -24; } }
+.mapa-puntos { list-style: none; margin: 0; padding: 0; }
+.punto { position: absolute; width: 0; height: 0; }
+.punto-boton {
+  position: absolute;
+  left: -28px;
+  top: -28px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  width: max-content;
+}
+.punto.izquierda .punto-boton { left: auto; right: -28px; flex-direction: row-reverse; text-align: right; }
+.punto-boton:disabled { cursor: not-allowed; }
+.punto-icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-etapa);
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: var(--sombra-alta);
+  transition: transform 160ms var(--ease-out);
+}
+.punto-icono svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.punto-boton:active:not(:disabled) .punto-icono, .punto-boton:active:not(:disabled) .medalla { transform: scale(0.94); }
+.punto-boton:disabled .punto-icono { background: #b9ad96; color: rgb(255 255 255 / 0.85); box-shadow: none; }
+.punto.siguiente .punto-icono { animation: latido-mapa 2.4s ease-in-out infinite; }
+@keyframes latido-mapa { 0%, 100% { box-shadow: 0 0 0 0 rgb(201 162 74 / 0.6), var(--sombra-alta); } 50% { box-shadow: 0 0 0 10px rgb(201 162 74 / 0), var(--sombra-alta); } }
+.punto-etiqueta {
+  display: grid;
+  max-width: 152px;
+  padding: 0.35rem 0.6rem;
+  border-radius: 12px;
+  background: rgb(255 252 245 / 0.94);
+  box-shadow: var(--sombra);
+  line-height: 1.2;
+}
+.punto-area { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-etapa); }
+.punto-titulo { font-family: var(--fuente-titulo); font-size: 0.95rem; font-weight: 600; color: var(--bosque-oscuro); }
+.punto-estado { font-size: 0.72rem; font-weight: 600; color: var(--tinta-suave); }
+.punto.hecho .punto-estado { color: var(--exito); }
+.punto.siguiente .punto-etiqueta { box-shadow: 0 0 0 2px var(--oro), var(--sombra); }
+.punto-boton:disabled .punto-etiqueta { opacity: 0.75; }
+@media (hover: hover) and (pointer: fine) { .punto-boton:hover:not(:disabled) .punto-icono { transform: scale(1.06); } }
+.punto-inicio {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  padding: 0.3rem 0.7rem;
+  border-radius: 99px;
+  background: #7d7466;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: var(--sombra);
+}
+.punto.tesoro .punto-boton { left: -36px; top: -36px; }
+.punto.tesoro .punto-icono { width: 72px; height: 72px; background: linear-gradient(160deg, #e7c46a, #b8892f); }
+.punto.tesoro .punto-icono svg { width: 36px; height: 36px; }
+.punto.tesoro.abierto .punto-icono { box-shadow: 0 0 0 6px rgb(246 215 122 / 0.45), 0 0 30px rgb(246 215 122 / 0.9); }
+.punto.tesoro .punto-etiqueta { max-width: 190px; }
+@media (max-width: 480px) {
+  .mapa-tesoro { aspect-ratio: 400 / 1020; }
+  .punto-num, .punto.hecho .punto-estado { display: none; }
+}
+@media (max-width: 420px) {
+  .punto-etiqueta { max-width: 118px; padding: 0.3rem 0.45rem; }
+  .punto-titulo { font-size: 0.82rem; }
+  .punto-icono { width: 48px; height: 48px; }
+  .punto-boton { left: -24px; top: -24px; }
+  .punto.izquierda .punto-boton { right: -24px; }
+}
+
+/* ---------- 13. MEDALLAS ---------- */
+.medalla { position: relative; flex: none; display: inline-grid; justify-items: center; width: 64px; transition: transform 160ms var(--ease-out); }
+.medalla-cinta { position: relative; width: 44%; height: 22px; margin-bottom: -6px; z-index: 0; }
+.medalla-cinta::before, .medalla-cinta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-etapa) 0 40%, var(--oro) 40% 60%, var(--color-etapa) 60%);
+}
+.medalla-cinta::before { left: 0; transform: skewX(18deg); }
+.medalla-cinta::after { right: 0; transform: skewX(-18deg); }
+.medalla-disco {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 11%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fbeab0, #d9b24f 45%, #a97f2a 100%);
+  box-shadow: inset 0 -3px 6px rgb(110 75 20 / 0.35), 0 4px 10px rgb(80 55 20 / 0.3);
+}
+.medalla-disco svg {
+  width: 100%;
+  height: 100%;
+  padding: 18%;
+  border-radius: 50%;
+  background: var(--color-etapa);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.35);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.medalla.mini { width: 56px; }
+.medalla.mini .medalla-cinta { display: none; }
+.medalla.grande { width: 112px; }
+.medalla.grande .medalla-cinta { height: 34px; }
+.sello { width: 112px; height: auto; }
+.sello .medalla { animation: sello-entrar 700ms var(--ease-out) 120ms both; }
+.sello .onda { top: auto; bottom: 0; height: 112px; }
+.recompensa-clave { color: var(--tinta-suave); margin: 0.25rem 0 0.75rem; }
+.recompensa-clave .recompensa-valor { font-size: clamp(1.1rem, 3vw, 1.4rem); padding: 0.15rem 0.7rem; margin: 0 0 0 0.3rem; }
+
+/* Medallas en la mochila */
+.mochila-medallas {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 1.4rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem 0.5rem;
+}
+.mochila-medallas li { display: grid; justify-items: center; gap: 0.3rem; text-align: center; font-size: 0.8rem; font-weight: 600; line-height: 1.2; }
+.mochila-medallas li.pendiente .medalla { filter: grayscale(1); opacity: 0.35; }
+.mochila-medallas li.pendiente span:last-child { color: var(--tinta-suave); font-weight: 500; }
+
+/* ---------- 14. APARTADO DEL EXPERIMENTO ---------- */
+.reto.con-experimento { max-width: none; }
+.experimento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 2rem; margin-top: 0.5rem; }
+.exp-titulo { font-family: var(--fuente-titulo); font-size: 1.15rem; font-weight: 600; color: var(--bosque-oscuro); margin: 0 0 0.7rem; }
+.exp-columna > .exp-titulo:not(:first-child) { margin-top: 1.25rem; }
+.exp-fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.exp-fotos figure { margin: 0; }
+.exp-fotos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; box-shadow: var(--sombra); }
+.exp-fotos figcaption { font-size: 0.85rem; color: var(--tinta-suave); margin-top: 0.4rem; line-height: 1.35; }
+.exp-pasos { margin: 1rem 0 0; padding-left: 1.4rem; display: grid; gap: 0.45rem; }
+.exp-pasos li::marker { font-weight: 700; color: var(--color-etapa); }
+.exp-objetos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.exp-objetos li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.75rem 0.9rem; border-radius: 14px; background: #fff; border: 1px solid var(--borde); font-size: 0.95rem; }
+.exp-objetos strong { display: block; color: var(--bosque-oscuro); }
+.exp-icono { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--color-etapa); color: #fff; }
+.exp-icono svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.exp-formulas { display: grid; gap: 0.5rem; margin-bottom: 0.9rem; }
+.exp-formulas p { margin: 0; padding: 0.6rem 0.9rem; border-radius: 12px; background: linear-gradient(180deg, #fbf5e7, #f3e7cf); font-size: 0.93rem; }
+.exp-formula { display: block; font-family: var(--fuente-titulo); font-size: 1.3rem; font-weight: 600; color: var(--color-etapa); }
+.exp-idea { margin: 0.9rem 0 0; padding: 0.8rem 1rem; border-radius: 12px; border-left: 4px solid var(--oro); background: rgb(201 162 74 / 0.14); font-weight: 600; }
+.exp-fuente { grid-column: 1 / -1; }
+@media (max-width: 860px) { .experimento { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .camino-brillo, .camino-siguiente, .punto.siguiente .punto-icono { animation: none; }
+  .sello .medalla { animation-name: fundido; }
+}

@@ -24,7 +24,7 @@ for (const e of etapas) {
   ids.add(e.id);
   revisarDialogo(e.dialogoInicio, `${e.id} inicio`);
   revisarDialogo(e.dialogoFinal, `${e.id} final`);
-  if (!e.recompensa || !e.evidencia) errores.push(`${e.id}: falta recompensa o evidencia`);
+  if (!e.recompensa || !e.evidencia || !e.medalla) errores.push(`${e.id}: falta recompensa, evidencia o nombre de medalla`);
   e.retos.forEach((reto, r) => reto.preguntas.forEach((p, j) => {
     const donde = `${e.id} reto ${r + 1} pregunta ${j + 1}`;
     if (!p.enunciado) errores.push(`${donde}: falta enunciado`);
@@ -76,7 +76,7 @@ for (const e of etapas) {
 }
 
 // Comprobación del cálculo de Física: a = F / m con los datos del laboratorio.
-const preguntasFisica = MISIONES.find(m => m.id === 'fisica').retos[1].preguntas;
+const preguntasFisica = MISIONES.find(m => m.id === 'fisica').retos.find(r => r.preguntas.some(p => p.tipo === 'laboratorio')).preguntas;
 const lab = preguntasFisica.find(p => p.tipo === 'laboratorio');
 preguntasFisica.find(p => p.tipo === 'numeros').campos.forEach((c, k) => {
   const { galones, fuerza } = lab.ensayos[k];

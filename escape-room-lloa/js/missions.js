@@ -77,6 +77,7 @@ const MISIONES = [
   /* ===================== MISIÓN 1 · HISTORIA ===================== */
   {
     id: 'historia',
+    medalla: 'Canal de riego',
     numero: 1,
     area: 'Historia',
     titulo: 'El legado del agua',
@@ -276,6 +277,7 @@ const MISIONES = [
   /* ===================== MISIÓN 2 · BIOLOGÍA ===================== */
   {
     id: 'biologia',
+    medalla: 'Quinua y ADN',
     numero: 2,
     area: 'Biología',
     titulo: 'La vida en los Andes',
@@ -465,6 +467,7 @@ const MISIONES = [
   /* ===================== MISIÓN 3 · FÍSICA ===================== */
   {
     id: 'fisica',
+    medalla: 'Galón sobre patineta',
     numero: 3,
     area: 'Física',
     titulo: 'Transportar el agua',
@@ -474,6 +477,59 @@ const MISIONES = [
       { quien: 'rumi', texto: 'En el colegio, el Grupo 2 jaló una patineta cargada con galones de agua y midió la fuerza con una balanza de mano. Sus datos nos dirán cuánto cuesta mover el agua.' },
     ],
     retos: [
+      {
+        titulo: 'El experimento del Grupo 2',
+        guia: { quien: 'killa', texto: 'Así hicimos el experimento en el colegio. Miren las fotos, conozcan para qué sirvió cada objeto y luego respondan la pregunta.' },
+        experimento: {
+          fotos: [
+            { src: 'assets/images/experimento-1.jpg', alt: 'Estudiantes preparan una patineta con un galón de agua encima; una cuerda la une a la balanza de mano.', pie: 'Ensayo 1: un galón (6 kg) sobre la patineta. Los demás galones esperan su turno.' },
+            { src: 'assets/images/experimento-2.jpg', alt: 'Cuatro galones de agua sobre la patineta, jalada con la cuerda hacia la balanza de mano.', pie: 'Ensayo 4: cuatro galones (24 kg). Con más peso, la balanza marca más fuerza.' },
+          ],
+          pasos: [
+            'Llenamos por completo galones de 6 L con agua: cada uno tiene una masa de 6 kg.',
+            'Amarramos la cuerda a la patineta y, del otro lado, al gancho de la balanza de mano, que usamos como dinamómetro.',
+            'Pusimos un galón sobre la patineta y la jalamos siempre desde la misma altura del amarre.',
+            'Anotamos lo que marcó la balanza y lo convertimos de kilogramos a newtons.',
+            'Repetimos el ensayo agregando un galón cada vez: 6, 12, 18 y 24 kg.',
+            'Con a = F / m calculamos la aceleración y organizamos los datos en una tabla.',
+          ],
+          objetos: [
+            { icono: 'dinamometro', nombre: 'Dinamómetro (balanza de mano)', texto: 'Mide la fuerza con la que se jala la patineta. Usamos una balanza de mano de hasta 12 kg como dinamómetro: con más galones, su lectura sube.' },
+            { icono: 'cuerda', nombre: 'Cuerda', texto: 'Une la patineta con el dinamómetro y transmite la fuerza del jalón. Debe ir a la altura del nudo y bien asegurada para no absorber parte de la fuerza.' },
+            { icono: 'patineta', nombre: 'Patineta (skate)', texto: 'Es el «vehículo» que transporta el agua. Sus ruedas dejan que la carga se deslice para medir la fuerza que la pone en movimiento.' },
+            { icono: 'galon', nombre: 'Galones y botellas de agua', texto: 'Son la masa que se transporta. Cada galón de 6 L equivale a 6 kg; al sumarlos uno por uno, cambiamos la masa en cada ensayo.' },
+          ],
+          formulas: [
+            { formula: 'F = m · a', texto: 'Segunda ley de Newton: la fuerza neta es igual a la masa por la aceleración.' },
+            { formula: 'a = F / m', texto: 'Despejando la fórmula obtenemos la aceleración de cada ensayo.' },
+            { formula: '1 L de agua = 1 kg', texto: '6 L × (1000 cm³ / 1 L) × (1 g / 1 cm³) × (1 kg / 1000 g) = 6 kg.' },
+          ],
+          tabla: {
+            cabeceras: ['Galones', 'Masa', 'Fuerza', 'Aceleración'],
+            filas: [
+              ['1', '6 kg', '5,3 N', '0,88 m/s²'],
+              ['2', '12 kg', '6,7 N', '0,56 m/s²'],
+              ['3', '18 kg', '9,4 N', '0,52 m/s²'],
+              ['4', '24 kg', '11,63 N', '0,48 m/s²'],
+            ],
+          },
+          idea: 'Mientras más peso hay sobre la patineta, mayor es la lectura del dinamómetro: de 5,3 N con 6 kg a 11,63 N con 24 kg. La fuerza aumenta, pero la aceleración disminuye, porque la masa crece más rápido que la fuerza.',
+          fuente: 'Informe de Física «Movimiento y aceleración del agua», Grupo 2, 2.º BGU “A” (17/11/2026). Docente: Cristhian Lata.',
+        },
+        preguntas: [
+          {
+            tipo: 'opcion',
+            enunciado: 'Si agregan un quinto galón (30 kg) a la patineta, ¿qué esperan que marque el dinamómetro?',
+            opciones: [
+              { texto: 'Más de 11,63 N, porque hay más masa que mover.', correcta: true },
+              { texto: 'Menos de 5,3 N, porque la patineta ya está en movimiento.', porque: 'Cada galón agregado aumentó la lectura; no hay razón para que baje.' },
+              { texto: 'Lo mismo que con cuatro galones.', porque: 'Revisen la tabla: la lectura cambió en cada ensayo.' },
+            ],
+            pista: 'Miren cómo cambió la lectura de la balanza en cada ensayo.',
+            explicacion: 'Con más peso, la lectura del dinamómetro sigue subiendo.',
+          },
+        ],
+      },
       {
         titulo: 'Del litro al kilo',
         guia: { quien: 'rumi', texto: 'Antes de cargar, piensen: ¿cuánto pesa el agua de un galón?' },
@@ -616,6 +672,7 @@ const MISIONES = [
   /* Las 10 preguntas del cuestionario se reparten en 4 minijuegos. */
   {
     id: 'matematicas',
+    medalla: 'Reservorio de agua',
     numero: 4,
     area: 'Matemáticas',
     titulo: 'El tiempo del agua',
@@ -807,6 +864,7 @@ const MISIONES = [
   /* ===================== MISIÓN 5 · EMPRENDIMIENTO Y GESTIÓN ===================== */
   {
     id: 'emprendimiento',
+    medalla: 'Tres hojas de soluciones',
     numero: 5,
     area: 'Emprendimiento y Gestión',
     titulo: 'Una solución para la comunidad',
@@ -977,6 +1035,7 @@ const MISIONES = [
    Mientras «archivo» esté vacío, el navegador lee el texto en voz alta. */
 const MISION_INGLES = {
   id: 'ingles',
+  medalla: 'Radio de los Andes',
   numero: 6,
   area: 'Inglés',
   titulo: 'El mensaje de los Andes',
