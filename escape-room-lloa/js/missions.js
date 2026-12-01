@@ -682,7 +682,7 @@ const MISIONES = [
     objetivo: 'Calcular volúmenes, tiempos y repartos para organizar los turnos de riego entre las parcelas.',
     color: '#94722a',
     dialogoInicio: [
-      { quien: 'killa', texto: 'Rumi guarda agua en un reservorio junto a su parcela. Antes de repartirla, necesitamos números claros: cuánta cabe, cuánta queda y cuánto dura.' },
+      { quien: 'killa', audio: 'assets/audio/11-matematicas-entrar.mp3', texto: 'Rumi guarda agua en un reservorio junto a su parcela. Antes de repartirla, necesitamos números claros: cuánta cabe, cuánta queda y cuánto dura.' },
     ],
     retos: [
       {
@@ -1045,7 +1045,7 @@ const MISION_INGLES = {
   objetivo: 'Escuchar un mensaje en inglés y responder tres preguntas de comprensión para obtener la última pista.',
   color: '#8a4a3a',
   dialogoInicio: [
-    { quien: 'killa', texto: 'Escúchenlo con atención; pueden repetirlo las veces que necesiten. Las preguntas aparecerán cuando lo reproduzcan.' },
+    { quien: 'killa', audio: 'assets/audio/15-ingles-entrar.mp3', texto: 'Escúchenlo con atención; pueden repetirlo las veces que necesiten. Las preguntas aparecerán cuando lo reproduzcan.' },
   ],
   retos: [
     {
@@ -1115,7 +1115,7 @@ const MISION_INGLES = {
 const DECISION = {
   evidenciasMinimas: 3,   // evidencias que deben seleccionar
   palabrasMinimas: 20,    // longitud mínima de la justificación
-  introduccion: { quien: 'killa', texto: 'Llegó el momento. Comparen las alternativas, elijan las evidencias que las respaldan y expliquen su decisión en pocas líneas.' },
+  introduccion: { quien: 'killa', audio: 'assets/audio/18-decision-killa.mp3', texto: 'Llegó el momento. Comparen las alternativas, elijan las evidencias que las respaldan y expliquen su decisión en pocas líneas.' },
   alternativas: [
     {
       id: 'A',
@@ -1170,7 +1170,7 @@ const DECISION = {
     },
   ],
   cierre: [
-    { quien: 'killa', texto: 'Hemos escuchado su propuesta. Cuidar el agua y la quinua en Lloa exige conocer el pasado y el entorno.' },
+    { quien: 'killa', audio: 'assets/audio/19-cierre-killa.mp3', texto: 'Hemos escuchado su propuesta. Cuidar el agua y la quinua en Lloa exige conocer el pasado y el entorno.' },
     { quien: 'rumi', texto: 'Gracias, guardianes de la quinua. Con sus argumentos, nuestra comunidad podrá dar los siguientes pasos.' },
     { quien: 'killa', texto: 'Toda gota cuenta.' },
   ],
