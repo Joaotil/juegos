@@ -45,12 +45,12 @@ const PERSONAJES = {
 /* ---------- DIÁLOGO DE APERTURA (guion del Grupo 2) ---------- */
 const DIALOGOS = {
   apertura: [
-    { quien: 'killa', texto: '¡Hola, guardianes! Me llamo Killa y soy comentarista en la radio comunitaria de Lloa: cuento lo que pasa en nuestras parcelas.' },
+    { quien: 'killa', audio: 'assets/audio/01-apertura-killa.mp3', texto: '¡Hola, guardianes! Me llamo Killa y soy comentarista en la radio comunitaria de Lloa: cuento lo que pasa en nuestras parcelas.' },
     { quien: 'rumi', audio: 'assets/audio/02-apertura-rumi.mp3', texto: 'Y yo soy Rumi. Siembro quinua en las parcelas altas desde que era niño, como mis padres y mis abuelos.' },
-    { quien: 'killa', texto: 'Necesito su ayuda. En Lloa, el agua es el hilo que sostiene nuestra quinua… y ese hilo se está rompiendo.' },
-    { quien: 'killa', texto: 'El canal principal está bloqueado: tierra, piedras y maleza cerraron su paso. Nuestras parcelas altas tienen poca agua para regar la quinua; los cultivos sufren y hay que actuar pronto.' },
-    { quien: 'killa', texto: 'Si repartimos el agua sin analizar evidencias, unas familias recibirán suficiente y otras casi nada. Antes de decidir, debemos comparar alternativas.' },
-    { quien: 'killa', texto: '¿Nos ayudan a tomar una decisión justa? Desde hoy ustedes son los guardianes de la quinua. Rumi nos espera con la primera misión.' },
+    { quien: 'killa', audio: 'assets/audio/03-apertura-killa.mp3', texto: 'Necesito su ayuda. En Lloa, el agua es el hilo que sostiene nuestra quinua… y ese hilo se está rompiendo.' },
+    { quien: 'killa', audio: 'assets/audio/04-apertura-killa.mp3', texto: 'El canal principal está bloqueado: tierra, piedras y maleza cerraron su paso. Nuestras parcelas altas tienen poca agua para regar la quinua; los cultivos sufren y hay que actuar pronto.' },
+    { quien: 'killa', audio: 'assets/audio/05-apertura-killa.mp3', texto: 'Si repartimos el agua sin analizar evidencias, unas familias recibirán suficiente y otras casi nada. Antes de decidir, debemos comparar alternativas.' },
+    { quien: 'killa', audio: 'assets/audio/06-apertura-killa.mp3', texto: '¿Nos ayudan a tomar una decisión justa? Desde hoy ustedes son los guardianes de la quinua. Rumi nos espera con la primera misión.' },
     { quien: 'rumi', texto: 'Bienvenidos, guardianes. Mis abuelos decían que el agua recuerda el camino por donde la llevaron nuestros antepasados. Empecemos por ahí.' },
     { quien: 'rumi', texto: 'Superen cinco misiones y descifren un último mensaje. Con esas evidencias, la comunidad decidirá si rehabilitar el canal, repartir el agua por turnos… o combinar ambas ideas.' },
     { quien: 'killa', texto: 'Cada reto resuelto suma gotas de agua: 3 si lo logran al primer intento y 1 si lo logran después. ¡Veamos cuántas reúnen!' },
