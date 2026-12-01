@@ -46,7 +46,7 @@ const PERSONAJES = {
 const DIALOGOS = {
   apertura: [
     { quien: 'killa', texto: '¡Hola, guardianes! Me llamo Killa y soy comentarista en la radio comunitaria de Lloa: cuento lo que pasa en nuestras parcelas.' },
-    { quien: 'rumi', texto: 'Y yo soy Rumi. Siembro quinua en las parcelas altas desde que era niño, como mis padres y mis abuelos.' },
+    { quien: 'rumi', audio: 'assets/audio/02-apertura-rumi.mp3', texto: 'Y yo soy Rumi. Siembro quinua en las parcelas altas desde que era niño, como mis padres y mis abuelos.' },
     { quien: 'killa', texto: 'Necesito su ayuda. En Lloa, el agua es el hilo que sostiene nuestra quinua… y ese hilo se está rompiendo.' },
     { quien: 'killa', texto: 'El canal principal está bloqueado: tierra, piedras y maleza cerraron su paso. Nuestras parcelas altas tienen poca agua para regar la quinua; los cultivos sufren y hay que actuar pronto.' },
     { quien: 'killa', texto: 'Si repartimos el agua sin analizar evidencias, unas familias recibirán suficiente y otras casi nada. Antes de decidir, debemos comparar alternativas.' },
@@ -84,7 +84,7 @@ const MISIONES = [
     objetivo: 'Conocer cómo las comunidades andinas transportaban y distribuían el agua para cultivar en zonas altas.',
     color: '#7a5234',
     dialogoInicio: [
-      { quien: 'rumi', texto: 'Antes de mover una sola piedra, miremos atrás. ¿Cómo llevaban el agua a las chacras altas los pueblos andinos, sin bombas ni motores?' },
+      { quien: 'rumi', audio: 'assets/audio/07-historia-entrar.mp3', texto: 'Antes de mover una sola piedra, miremos atrás. ¿Cómo llevaban el agua a las chacras altas los pueblos andinos, sin bombas ni motores?' },
     ],
     retos: [
       {
@@ -287,7 +287,7 @@ const MISIONES = [
     objetivo: 'Comprender cómo la quinua se adapta a las zonas altas y cómo enfrenta la escasez de agua.',
     color: '#5f6f37',
     dialogoInicio: [
-      { quien: 'rumi', texto: 'La quinua es terca como la montaña: crece donde otros cultivos se rinden. Pero ¿cuánto aguanta sin agua? Eso es lo que tenemos que averiguar.' },
+      { quien: 'rumi', audio: 'assets/audio/09-biologia-entrar.mp3', texto: 'La quinua es terca como la montaña: crece donde otros cultivos se rinden. Pero ¿cuánto aguanta sin agua? Eso es lo que tenemos que averiguar.' },
     ],
     retos: [
       {
@@ -874,7 +874,7 @@ const MISIONES = [
     objetivo: 'Evaluar la viabilidad, los recursos, los costos y los beneficios de las alternativas para las familias de Lloa.',
     color: '#2f4a3a',
     dialogoInicio: [
-      { quien: 'rumi', texto: 'El consejo comunitario evaluó varias ideas en una matriz. Su propuesta está guardada en una caja con candado, y solo quien entienda la matriz podrá abrirla.' },
+      { quien: 'rumi', audio: 'assets/audio/13-emprendimiento-entrar.mp3', texto: 'El consejo comunitario evaluó varias ideas en una matriz. Su propuesta está guardada en una caja con candado, y solo quien entienda la matriz podrá abrirla.' },
     ],
     retos: [
       {
