@@ -626,6 +626,16 @@ const VOCES = {
   "Mi regla favorita: F = m · a. Fuerza en newtons, masa en kilogramos.": 'assets/voces/m3-destello-4.mp3',
   "¡Excelente! A más carga, más fuerza.": 'assets/voces/m3-cierre-1.mp3',
   "¡Si la cosecha llega al mercado, el esfuerzo de las familias vale la pena!": 'assets/voces/final-traslado-1.mp3',
+  "Soy Mama Quilla. Desde el cielo cuido las tierras de Lloa.": 'assets/voces/intro-1.mp3',
+  "Aquí las familias cultivan papa, pero los mercados quedan lejos y vender la cosecha es difícil.": 'assets/voces/intro-2.mp3',
+  "Yaku Camayoc necesita ayuda para encontrar una solución. ¿Lo acompañan?": 'assets/voces/intro-3.mp3',
+  "Soy Mama Quilla. Los guiaré desde el cielo.": 'assets/voces/presentacion-quilla.mp3',
+  "La comunidad ya decidió. Puedes volver a jugar.": 'assets/voces/ruta-7.mp3',
+  "Viajeros, descubran cómo los pueblos andinos llevaban el agua a sus cultivos.": 'assets/voces/m1-inicio-1.mp3',
+  "Guarda tu primera clave. Ixkik te espera en el huerto.": 'assets/voces/m1-cierre-2.mp3',
+  "Reúne tus claves: la Casa Comunal te espera.": 'assets/voces/m5-cierre-2.mp3',
+  "Recuérdenlo siempre: la tierra es el corazón que mantiene viva a nuestra comunidad.": 'assets/voces/final-comun-2.mp3',
+  "Aquí termina la demostración. En la versión completa te esperan cuatro misiones más, el reto de inglés y la asamblea final de Lloa.": 'assets/voces/demo-fin.mp3',
 };
 
 const SABIAS = [
@@ -1005,8 +1015,9 @@ PANTALLAS.intro = main => {
     frase.classList.remove('entra'); void frase.offsetWidth; frase.classList.add('entra');
     frase.textContent = panel.texto;
     nodo.querySelectorAll('.cine-puntos span').forEach((s, k) => s.classList.toggle('activo', k === i));
-    // La narradora se anima mientras se lee la frase (sin voz)
+    // La narradora se anima mientras se lee la frase, con su voz grabada
     hablando(true);
+    decir(panel.texto);
     silencio = setTimeout(() => hablando(false), Math.min(panel.texto.length * 45, 6000));
   };
   const seguir = () => { Sonido.clic(); if (++i < INTRO.length) mostrar(); else ir('personajes'); };
