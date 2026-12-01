@@ -214,12 +214,12 @@ const MISIONES = [
         datos: {
           titulo: 'Archivo · Riego en Pichincha',
           lineas: [
-            'San José del Cinto (Lloa): dos captaciones, una línea de conducción de 546,77 m con tubería PVC de 75 mm, un reservorio cubierto con geomembrana de 106,70 m³ y riego por aspersión.',
-            'La conducción aprovecha la diferencia de altura del terreno para transportar el agua.',
+            'La Citua era un ritual inca de purificación colectiva. Su propósito principal era expulsar las enfermedades, pestes y energías negativas de la población, con el agua como medio.',
+            'San José del Cinto (Lloa): una línea de conducción de 546,77 m con tubería PVC de 75 mm aprovecha la diferencia de altura del terreno para transportar el agua.',
             'El proyecto considera 311,25 hectáreas y 69 usuarios beneficiarios.',
             'Sistema Tumbaco: eficiencia de conducción de 78,82 % y eficiencia de distribución de 37,95 %.',
           ],
-          fuente: 'Toapanta Buitrón (2021); Ortiz Calle, Pazmiño y Chile (2021). Fichas de Jhon Ambato.',
+          fuente: 'Ficha de Derik Sinche (Citua); Toapanta Buitrón (2021); Ortiz Calle, Pazmiño y Chile (2021). Fichas de Jhon Ambato.',
         },
         preguntas: [
           {
@@ -245,15 +245,6 @@ const MISIONES = [
             ],
             pista: 'Recuerden la ceremonia de noviembre en la que toda la población acudía a los ríos.',
             explicacion: 'El agua era venerada como una deidad principal dadora de vida y purificación. En la Citua, en noviembre, la población acudía a los ríos para purificarse.',
-          },
-          {
-            tipo: 'numero',
-            enunciado: 'El reservorio de San José del Cinto tiene una capacidad de 106,70 m³. ¿Cuántos litros puede almacenar?',
-            respuesta: 106700,
-            tolerancia: 0,
-            unidad: 'L',
-            pista: '1 m³ equivale a 1000 litros.',
-            explicacion: '106,70 m³ × 1000 = 106 700 L de agua para repartir entre los usuarios.',
           },
           {
             tipo: 'opcion',
