@@ -27,23 +27,21 @@ const PERSONAJES = {
 
 /* Introducción cinematográfica (narra Mama Quilla) */
 const INTRO = [
-  { fondo: 'inicio',  texto: 'Desde lo alto del cielo, yo, Mama Quilla, observo las tierras de Lloa, entre montañas y volcanes.' },
-  { fondo: 'huerto',  texto: 'Aquí vive una comunidad agrícola que depende del cultivo de papa. Sus tierras tienen condiciones naturales favorables para ciertos cultivos.' },
-  { fondo: 'camino',  texto: 'Pero los terrenos de cultivo están alejados de los mercados. Transportar las cosechas es difícil, y venderlas también.' },
-  { fondo: 'parcelas', texto: 'Antes de elegir una solución, hay que analizar el suelo, el clima, la disponibilidad del agua, los costos y las rutas de transporte.' },
-  { fondo: 'andenes', texto: 'Yaku Camayoc, un antiguo ingeniero hidráulico, necesita recuperar los conocimientos perdidos sobre el agua y la papa. Viajeros: ¿lo ayudarán?' },
+  { fondo: 'inicio',  texto: 'Soy Mama Quilla. Desde el cielo cuido las tierras de Lloa.' },
+  { fondo: 'camino',  texto: 'Aquí las familias cultivan papa, pero los mercados quedan lejos y vender la cosecha es difícil.' },
+  { fondo: 'andenes', texto: 'Yaku Camayoc necesita ayuda para encontrar una solución. ¿Lo acompañan?' },
 ];
 
 /* Mensajes del mapa según el avance (número de lugares completados) */
 const MAPA_DIALOGOS = [
-  ['siyaj',   'Esta es la ruta del agua: el canal está seco. Empecemos por los Andenes del Legado, donde Mama Quilla nos espera.'],
-  ['ixkik',   'La historia nos mostró el valor del agua. Ahora ven a mi huerto: la tierra también guarda secretos.'],
-  ['kinich',  '¡Ya sabemos dónde crece bien la papa! Pero ¿cómo movemos la cosecha? Te espero en el camino.'],
-  ['yuknoom', 'Fuerza y masa, entendidas. Ahora hagamos cuentas: terreno, pendiente y producción. Ven a las parcelas.'],
-  ['siyaj',   'Alguien transmite desde la antena del cerro. ¡Vamos a escuchar el mensaje!'],
-  ['siyaj',   'Los mensajes hablan de vender y transportar la papa. Vamos a la plaza de Lloa.'],
-  ['yaku',    'Tienen todas las claves. Los espero en la Casa Comunal: la comunidad debe decidir.'],
-  ['quilla',  'La comunidad ya tomó su decisión. Puedes revisar tu bitácora o volver a jugar.'],
+  ['siyaj',   'El canal está seco. Empecemos por los Andenes del Legado.'],
+  ['ixkik',   'Ahora ven a mi huerto.'],
+  ['kinich',  '¡Te espero en el camino de la cosecha!'],
+  ['yuknoom', 'Hora de calcular. Ven a las parcelas.'],
+  ['siyaj',   'La antena del cerro tiene mensajes. ¡Vamos!'],
+  ['siyaj',   'Ahora, a la plaza de Lloa.'],
+  ['yaku',    'Tienen todas las claves. Los espero en la Casa Comunal.'],
+  ['quilla',  'La comunidad ya decidió. Puedes volver a jugar.'],
 ];
 
 /* Evidencias académicas: se ganan en las misiones y se usan en la decisión final */
@@ -80,9 +78,8 @@ const MISIONES = [
     id: 'm1', numero: 'Misión 1', materia: 'Historia', titulo: 'El legado del agua', lugar: 'Andenes del Legado',
     fondo: 'andenes', icono: 'historia', guia: 'siyaj', mapa: { x: 17, y: 42 },
     intro: [
-      ['quilla', 'Viajeros, desde el cielo he visto a los pueblos de los Andes trabajar estas montañas durante generaciones.'],
-      ['yaku',   'Fui ingeniero hidráulico, pero he olvidado cómo llevaban el agua hasta los cultivos. Sin ese saber no puedo ayudar a Lloa.'],
-      ['siyaj',  'Estos andenes guardan la respuesta. ¡Exploremos! Toca los destellos para descubrir sus secretos.'],
+      ["quilla", "Viajeros, descubran cómo los pueblos andinos llevaban el agua a sus cultivos."],
+      ["siyaj", "¡Toca los destellos para explorar!"],
     ],
     retos: [
       {
@@ -90,11 +87,11 @@ const MISIONES = [
         instruccion: 'Toca cada destello de la montaña para descubrir cómo funcionaba el sistema de agua.',
         fondo: 'andenes', alt: 'Montaña con andenes, un reservorio en la cima y un canal que baja', quien: 'siyaj',
         puntos: [
-          { x: 47.5, y: 33, nombre: 'El reservorio', texto: 'Arriba, en lo alto, guardaban el agua. Así podían repartirla durante todo el año.' },
-          { x: 49.5, y: 58, nombre: 'El canal de piedra', texto: 'El canal está revestido de piedra y conduce el agua ladera abajo, hacia los campos.' },
-          { x: 47,   y: 86, nombre: 'Las caídas escalonadas', texto: 'Estos desniveles regulaban cuánta agua pasaba, según la estación del año.' },
-          { x: 27,   y: 76, nombre: 'Los andenes', texto: 'Escalones de tierra en la montaña: el agua se reparte en ellos sin erosionar los cultivos.' },
-          { x: 76,   y: 60, nombre: 'Las laderas', texto: 'Con canales y terrazas, los pueblos andinos cultivaron terrenos montañosos y produjeron más alimentos.' },
+          { x: 47.5, y: 33, nombre: 'El reservorio', texto: "Aquí arriba se guardaba el agua para todo el año." },
+          { x: 49.5, y: 58, nombre: 'El canal de piedra', texto: "El canal de piedra lleva el agua ladera abajo." },
+          { x: 47,   y: 86, nombre: 'Las caídas escalonadas', texto: "Las caídas escalonadas regulan cuánta agua pasa." },
+          { x: 27,   y: 76, nombre: 'Los andenes', texto: "Los andenes reparten el agua sin erosionar los cultivos." },
+          { x: 76,   y: 60, nombre: 'Las laderas', texto: "Así cultivaban en la montaña y producían más." },
         ],
       },
       {
@@ -126,9 +123,8 @@ const MISIONES = [
       },
     ],
     cierre: [
-      ['siyaj', '¡Lo lograste! Reservorios, canales y andenes formaban una sola gran obra.'],
-      ['yaku',  'Ahora lo recuerdo: el agua se guardaba arriba, bajaba por canales de piedra y se repartía sin dañar los cultivos.'],
-      ['quilla', 'Guarda esta primera clave. Baja al huerto: Ixkik, la guardiana de las semillas, te espera.'],
+      ["yaku", "¡Ahora lo recuerdo! El agua se guardaba arriba y bajaba por canales."],
+      ["quilla", "Guarda tu primera clave. Ixkik te espera en el huerto."],
     ],
     recompensa: {
       clave: 'La tierra',
@@ -143,9 +139,7 @@ const MISIONES = [
     id: 'm2', numero: 'Misión 2', materia: 'Biología', titulo: 'La vida en los Andes', lugar: 'Huerto de Ixkik',
     fondo: 'huerto', icono: 'biologia', guia: 'ixkik', mapa: { x: 30, y: 74 },
     intro: [
-      ['ixkik', 'Bienvenido a mi huerto. Aquí cuido las semillas y los saberes de la tierra.'],
-      ['yaku',  'Necesito saber qué necesita la papa para crecer bien. Sin eso, ninguna solución servirá.'],
-      ['ixkik', 'Entonces escuchemos a la tierra. Recorre el huerto conmigo.'],
+      ["ixkik", "Bienvenido a mi huerto. Descubre qué necesita la papa para crecer."],
     ],
     retos: [
       {
@@ -153,11 +147,11 @@ const MISIONES = [
         instruccion: 'Toca los destellos del huerto: cada uno guarda un secreto de la papa.',
         fondo: 'huerto', alt: 'Huerto de papas en flor con una casa, cercas y colinas', quien: 'ixkik',
         puntos: [
-          { x: 50, y: 90, nombre: 'La tierra', texto: 'Es suelo de origen volcánico, con mucha materia orgánica: entre 7,5 % y 8,4 %.' },
-          { x: 14, y: 75, nombre: 'Una muestra de suelo', texto: 'La papa prefiere un suelo ligeramente ácido: con un pH entre 6,4 y 6,7.' },
-          { x: 62, y: 80, nombre: 'Una flor de papa', texto: 'La papa es uno de los cultivos más importantes de Ecuador: cada persona come unos 26 kg al año.' },
-          { x: 22, y: 56, nombre: 'Las colinas', texto: 'Muchos terrenos de papa están en pendientes pronunciadas.' },
-          { x: 77, y: 66, nombre: 'La bodega', texto: 'Aquí guardo el fertilizante. Poner de más no da más papa: la planta no lo aprovecha y se pierde dinero.' },
+          { x: 50, y: 90, nombre: 'La tierra', texto: "Suelo volcánico, con mucha materia orgánica: de 7,5 % a 8,4 %." },
+          { x: 14, y: 75, nombre: 'Una muestra de suelo', texto: "Su pH ideal está entre 6,4 y 6,7." },
+          { x: 62, y: 80, nombre: 'Una flor de papa', texto: "En Ecuador, cada persona come unos 26 kg de papa al año." },
+          { x: 22, y: 56, nombre: 'Las colinas', texto: "Muchos terrenos de papa están en pendientes." },
+          { x: 77, y: 66, nombre: 'La bodega', texto: "Abonar de más no da más papa: solo se pierde dinero." },
         ],
       },
       {
@@ -203,10 +197,8 @@ const MISIONES = [
       },
     ],
     cierre: [
-      ['ixkik', 'Ahora conoces la tierra de la papa: volcánica, ligeramente ácida y rica en materia orgánica.'],
-      ['ixkik', 'Y recuerda: más fertilizante no siempre es más cosecha. Cuidar la tierra también es cuidar a las familias.'],
-      ['yaku',  'Pero esos suelos están en pendientes... Mover las cosechas por esas laderas no es fácil.'],
-      ['kinich', '¡Eso es lo mío! Te espero en el camino de la cosecha.'],
+      ["ixkik", "Suelo volcánico, buen pH y abono justo: ¡así crece la papa!"],
+      ["kinich", "¡Ahora a mover la cosecha! Te espero en el camino."],
     ],
     recompensa: {
       clave: 'es el corazón',
@@ -221,9 +213,7 @@ const MISIONES = [
     id: 'm3', numero: 'Misión 3', materia: 'Física', titulo: 'Transportar el agua', lugar: 'Camino de la cosecha',
     fondo: 'camino', icono: 'fisica', guia: 'kinich', mapa: { x: 47, y: 62 },
     intro: [
-      ['kinich', '¡Hola! Por este camino los agricultores llevan sus sacos de papa en carritos hasta los lugares de recolección.'],
-      ['kinich', 'Cada saco pesa y cada subida cuesta. ¿Por qué? ¡Vamos a averiguarlo!'],
-      ['yaku',   'Fuerza, masa y aceleración... Ayúdame a recordar cómo se relacionan.'],
+      ["kinich", "¡Hola! Mover la cosecha cuesta. Descubramos por qué con la ley de Newton."],
     ],
     retos: [
       {
@@ -231,10 +221,10 @@ const MISIONES = [
         instruccion: 'Toca los destellos del camino para entender qué hace difícil el transporte.',
         fondo: 'camino', alt: 'Camino rural que baja entre colinas con un carrito cargado de sacos', quien: 'kinich',
         puntos: [
-          { x: 52, y: 84, nombre: 'El carrito', texto: 'Mientras más sacos lleva, más masa tiene... y más fuerza hace falta para moverlo.' },
-          { x: 56, y: 66, nombre: 'La subida', texto: 'En una pendiente influyen la gravedad, la inclinación y la fricción del camino.' },
-          { x: 84, y: 82, nombre: 'Las parcelas', texto: 'De aquí salen los sacos hacia los lugares de recolección.' },
-          { x: 87.5, y: 17, nombre: 'La ley del sol', texto: 'Mi regla favorita: F = m · a. La fuerza va en newtons, la masa en kilogramos y la aceleración en m/s².' },
+          { x: 52, y: 84, nombre: 'El carrito', texto: "Más sacos, más masa: se necesita más fuerza." },
+          { x: 56, y: 66, nombre: 'La subida', texto: "En la subida influyen la gravedad, la inclinación y la fricción." },
+          { x: 84, y: 82, nombre: 'Las parcelas', texto: "De aquí salen los sacos hacia la recolección." },
+          { x: 87.5, y: 17, nombre: 'La ley del sol', texto: "Mi regla favorita: F = m · a. Fuerza en newtons, masa en kilogramos." },
         ],
       },
       {
@@ -300,9 +290,8 @@ const MISIONES = [
       },
     ],
     cierre: [
-      ['kinich', '¡Excelente! A más carga, más fuerza se necesita para lograr la misma aceleración.'],
-      ['yaku',   'Y en las pendientes también influyen la gravedad y la fricción. Transportar en Lloa exige planificación.'],
-      ['yuknoom', 'Ahora pongamos números a todo esto. Te espero en las parcelas.'],
+      ["kinich", "¡Excelente! A más carga, más fuerza."],
+      ["yuknoom", "Ahora pongamos números. Te espero en las parcelas."],
     ],
     recompensa: {
       clave: 'que mantiene',
@@ -317,9 +306,7 @@ const MISIONES = [
     id: 'm4', numero: 'Misión 4', materia: 'Matemáticas', titulo: 'El tiempo del agua', lugar: 'Parcelas de Yuknoom',
     fondo: 'parcelas', icono: 'matematicas', guia: 'yuknoom', mapa: { x: 61, y: 36 },
     intro: [
-      ['yuknoom', 'Soy Yuknoom. Me gusta mirar el todo antes de decidir. Y para ver el todo, hay que calcular.'],
-      ['yaku',    'Necesito saber cuánta papa pueden producir los terrenos de Lloa y cuánto influyen las pendientes.'],
-      ['yuknoom', 'Mi libreta tiene varios candados. Cada resultado abre uno. Un buen cálculo vale más que una respuesta rápida.'],
+      ["yuknoom", "Soy Yuknoom. Cada cálculo abre un candado de mi libreta."],
     ],
     retos: [
       {
@@ -379,9 +366,8 @@ const MISIONES = [
       },
     ],
     cierre: [
-      ['yuknoom', 'Ya tienes los números: área aprovechable, pendiente, producción y estabilidad de las cosechas.'],
-      ['yuknoom', 'Observa: con terrazas y conservación del suelo, la producción total llega a 390 toneladas.'],
-      ['siyaj',   '¡Escuchen! Algo suena en la antena del cerro... ¡Es un mensaje en inglés!'],
+      ["yuknoom", "Con terrazas, la producción llega a 390 toneladas."],
+      ["siyaj", "¡Escuchen! La antena del cerro tiene mensajes en inglés."],
     ],
     recompensa: {
       clave: 'viva',
@@ -396,8 +382,7 @@ const MISIONES = [
     id: 'en', numero: 'Reto auditivo', materia: 'Inglés', titulo: 'Mensaje desde la antena', lugar: 'Antena del cerro',
     fondo: 'antena', icono: 'ingles', guia: 'siyaj', mapa: { x: 80, y: 26 },
     intro: [
-      ['siyaj',  'La antena capta mensajes de radio de los agricultores de Lloa. ¡Están en inglés!'],
-      ['quilla', 'Escucha cada mensaje con atención: traen ideas que necesitarás en la plaza del mercado.'],
+      ["siyaj", "Los agricultores enviaron mensajes en inglés. ¡Escuchemos!"],
     ],
     retos: [
       {
@@ -426,8 +411,8 @@ const MISIONES = [
       },
     ],
     cierre: [
-      ['siyaj', 'Great job! Los agricultores nos dieron ideas: trabajar juntos, compartir el transporte y cuidar los costos.'],
-      ['yaku',  'Y que la distancia encarece la papa. Vamos a la plaza: allí se decide si la papa llega o no al mercado.'],
+      ["siyaj", "Great job! Trabajar juntos y compartir el transporte reduce costos."],
+      ["yaku", "Vamos a la plaza de Lloa."],
     ],
     recompensa: {
       clave: 'a nuestra',
@@ -442,9 +427,7 @@ const MISIONES = [
     id: 'm5', numero: 'Misión 5', materia: 'Emprendimiento y Gestión', titulo: 'Una solución para la comunidad', lugar: 'Plaza de Lloa',
     fondo: 'plaza', icono: 'emprendimiento', guia: 'siyaj', mapa: { x: 79, y: 80 },
     intro: [
-      ['siyaj',   'Esta es la plaza de Lloa. La cosecha existe... pero llegar al mercado es otra historia.'],
-      ['yaku',    'Debemos entender cómo se vende la papa: costos, mercados y ganancias.'],
-      ['yuknoom', 'Usa tus pistas: lo que escuchaste en la antena te servirá.'],
+      ["siyaj", "Esta es la plaza de Lloa. La cosecha existe, pero llegar al mercado es difícil."],
     ],
     retos: [
       {
@@ -452,10 +435,10 @@ const MISIONES = [
         instruccion: 'Toca los destellos y escucha lo que pasa en el mercado de Lloa.',
         fondo: 'plaza', alt: 'Plaza de Lloa con iglesia, casas, banderines y puestos de mercado', quien: 'siyaj',
         puntos: [
-          { x: 13, y: 88, nombre: 'Un puesto de papas', texto: 'Lloa vive principalmente de la agricultura: aquí se ve el trabajo de muchas familias.' },
-          { x: 66, y: 88, nombre: 'Otro puesto', texto: 'Pero vender no es fácil: los productores tienen poco acceso a mercados directos.' },
-          { x: 44, y: 66, nombre: 'La iglesia', texto: 'El problema no es solo el camino: también falta apoyo y organización para vender.' },
-          { x: 90, y: 70, nombre: 'El camino a la ciudad', texto: 'Los mercados grandes, como los de Quito, quedan lejos de las parcelas.' },
+          { x: 13, y: 88, nombre: 'Un puesto de papas', texto: "Lloa vive principalmente de la agricultura." },
+          { x: 66, y: 88, nombre: 'Otro puesto', texto: "Pero hay poco acceso a mercados directos." },
+          { x: 44, y: 66, nombre: 'La iglesia', texto: "También falta organización para vender." },
+          { x: 90, y: 70, nombre: 'El camino a la ciudad', texto: "Los mercados grandes, como los de Quito, quedan lejos." },
         ],
       },
       {
@@ -525,9 +508,8 @@ const MISIONES = [
       },
     ],
     cierre: [
-      ['siyaj',  'Ahora tienes la visión completa: historia, suelo, fuerza, números y mercado.'],
-      ['yaku',   'Con todo esto, la comunidad puede comparar dos caminos: extender un canal o crear un servicio de traslado.'],
-      ['quilla', 'Reúne tus claves. La puerta de la Casa Comunal solo se abre con el mensaje completo.'],
+      ["yaku", "Ahora podemos comparar: extender un canal o crear un servicio de traslado."],
+      ["quilla", "Reúne tus claves: la Casa Comunal te espera."],
     ],
     recompensa: {
       clave: 'comunidad',
@@ -599,19 +581,11 @@ const SABIAS = [
 
 /* Desenlace: reacción de los personajes según la alternativa elegida */
 const DESENLACE = {
-  canal: [
-    ['ixkik',  'Si el agua llega mejor a las laderas, la tierra podrá dar más. Pero habrá que cuidar el suelo con terrazas, como hacían nuestros antepasados.'],
-    ['kinich', '¡Un canal se construye entre todos! Con organización, cada familia puede aportar su trabajo.'],
-  ],
-  traslado: [
-    ['ixkik',  'Si las cosechas llegan al mercado, el esfuerzo de cada familia no se perderá en el camino.'],
-    ['kinich', '¡Un servicio de traslado necesita organización! Si las familias se unen, cada viaje rinde más.'],
-  ],
+  canal:    [['ixkik',  'Con más agua en las laderas, la tierra dará más.']],
+  traslado: [['kinich', '¡Si la cosecha llega al mercado, el esfuerzo de las familias vale la pena!']],
   comun: [
-    ['yuknoom', 'Ninguna alternativa es perfecta. La suya se apoya en datos, y por eso podemos revisarla y mejorarla juntos.'],
-    ['siyaj',   'Lo que aprendimos en cada misión ahora pertenece a la comunidad.'],
-    ['yaku',    'Recuperé lo que había olvidado gracias a ustedes. El conocimiento, compartido, vale el doble.'],
-    ['quilla',  'Desde el cielo lo he visto todo. Recuérdenlo siempre: la tierra es el corazón que mantiene viva a nuestra comunidad.'],
+    ['yaku',   'Gracias, viajeros. Su propuesta ayudará a Lloa.'],
+    ['quilla', 'Recuérdenlo siempre: la tierra es el corazón que mantiene viva a nuestra comunidad.'],
   ],
 };
 
@@ -975,12 +949,12 @@ PANTALLAS.intro = main => {
 
 /* 3. Presentación: cada personaje sale a escena y se presenta */
 const PRESENTACION = [
-  ['yaku',    'Soy Yaku Camayoc. Fui ingeniero hidráulico, pero he olvidado mucho de lo que sabía. Necesito su ayuda para que Lloa salga adelante.'],
-  ['quilla',  'Yo soy Mama Quilla. Desde el cielo observo Lloa, y los guiaré en cada paso de esta misión.'],
-  ['siyaj',   '¡Soy Siyaj Chan, tu guía! Me encanta explorar: juntos recorreremos cada rincón de Lloa.'],
-  ['yuknoom', 'Soy Yuknoom. Antes de decidir, miro el todo. Te ayudaré a interpretar la información con calma.'],
-  ['kinich',  '¡Soy K\'inich! Cuando el camino se ponga difícil, ahí estaré con energía y pistas. ¡Vamos!'],
-  ['ixkik',   'Soy Ixkik, guardiana de las semillas. Te enseñaré a escuchar a la tierra y a cuidar los cultivos.'],
+  ['yaku',    'Soy Yaku Camayoc, ingeniero hidráulico. Necesito su ayuda.'],
+  ['quilla',  'Soy Mama Quilla. Los guiaré desde el cielo.'],
+  ['siyaj',   '¡Soy Siyaj Chan, tu guía! Vamos a explorar.'],
+  ['yuknoom', 'Soy Yuknoom. Te ayudaré a pensar con calma.'],
+  ['kinich',  '¡Soy K\'inich! Te daré energía y pistas.'],
+  ['ixkik',   'Soy Ixkik, guardiana de las semillas.'],
 ];
 PANTALLAS.personajes = async main => {
   ponerFondo('inicio');
@@ -1237,7 +1211,7 @@ PANTALLAS.puerta = main => {
       Sonido.logro(); S.puerta = true; guardar();
       ctx.feedback.className = 'reto-feedback ok';
       ctx.feedback.textContent = '¡La puerta se abre!';
-      await dialogo([['yaku', 'Pasen, viajeros. La comunidad está reunida. Primero comparemos las dos alternativas con calma.']]);
+      await dialogo([['yaku', 'Pasen, viajeros. Comparemos las dos alternativas.']]);
       ir('sala');
     },
   };
@@ -1353,9 +1327,8 @@ PANTALLAS.desenlace = async main => {
         <blockquote>${esc(F.texto)}</blockquote>
       </div>
     </section>`));
-  const breve = F.texto.trim().length > 160 ? F.texto.trim().slice(0, 157) + '…' : F.texto.trim();
   await dialogo([
-    ['yaku', `La comunidad escuchó su propuesta: ${o.nombre.toLowerCase()}. Ustedes dijeron: «${breve}»`],
+    ['yaku', `La comunidad escuchó su propuesta: ${o.nombre.toLowerCase()}.`],
     ...DESENLACE[F.eleccion],
     ...DESENLACE.comun,
   ]);
