@@ -609,6 +609,17 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--oro); cursor:
 .camion svg { width: 100%; height: auto; display: block; }
 .partieron .camion { transform: translateX(120%); opacity: 0; }
 
+/* Camino al mercado */
+.carretera { position: relative; height: 86px; margin: 4px 40px 34px; border-radius: 12px; background: linear-gradient(180deg, transparent 0 46%, #8a8378 46% 78%, transparent 78%); }
+.carretera::before { content: ''; position: absolute; left: 0; right: 0; top: 61%; border-top: 3px dashed #f3e9c8; }
+.parada { position: absolute; top: 80%; transform: translateX(-50%); padding-top: 18px; font-size: .78rem; font-weight: 800; color: var(--tierra-osc); white-space: nowrap; }
+.parada::before { content: ''; position: absolute; top: 2px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--oro); border: 2px solid #fff; }
+.camion-carrera { position: absolute; top: 4px; left: 0; width: 84px; transform: translateX(-50%); transition: left 650ms var(--ease-in-out); }
+.camion-carrera.sacude { animation: sacudeCamion 380ms var(--ease-out); }
+@keyframes sacudeCamion { 25% { translate: -6px 0; } 60% { translate: 5px 0; } }
+.carrera-num { margin: 0 0 4px; font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--oliva); }
+.carrera-pregunta.entra { animation: aparecer 380ms var(--ease-out); }
+
 /* Punto de equilibrio */
 .equilibrio-g { margin: 6px 0 0; text-align: center; font-weight: 800; font-size: 1.1rem; }
 .equilibrio-g.gana { color: var(--ok); } .equilibrio-g.pierde { color: var(--mal); } .equilibrio-g.empate { color: var(--oro); }

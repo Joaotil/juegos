@@ -507,6 +507,22 @@ const MISIONES = [
         exito: 'Vendiendo 30 t se ganan 6.600 $ después de pagar producción y transporte.',
         ayuda: 'I(x) = 480x. Ganancia = I(30) − C(30). Consulta la pista de la Misión 4.',
       },
+      {
+        tipo: 'carrera', titulo: 'Repaso: camino al mercado',
+        instruccion: 'Cada respuesta correcta hace avanzar el camión una parada. ¡Lleva la cosecha hasta el mercado!',
+        preguntas: [
+          { pregunta: '¿Qué civilización precolombina destacó por el cultivo y aprovechamiento de la papa como uno de sus principales alimentos?',
+            opciones: ['Civilización maya', 'Civilización inca', 'Civilización azteca'], correcta: 1 },
+          { pregunta: '¿Qué condiciones necesita la papa para crecer adecuadamente?',
+            opciones: ['Suelos fértiles, agua y clima adecuado', 'Suelos secos y temperaturas extremadamente altas', 'Terrenos sin nutrientes'], correcta: 0 },
+          { pregunta: '¿Qué técnica agrícola ayuda a cultivar papa en terrenos inclinados?',
+            opciones: ['La tala de árboles', 'La quema de cultivos', 'Las terrazas agrícolas'], correcta: 2 },
+          { pregunta: '¿Qué consecuencia puede tener la falta de sistemas de riego?',
+            opciones: ['Mayor facilidad para cultivar durante las sequías', 'Dificultad para mantener los cultivos hidratados', 'Aumento automático de la producción'], correcta: 1 },
+        ],
+        exito: '¡La cosecha llegó al mercado!',
+        ayuda: 'Recuerda lo que aprendiste en los andenes, en el huerto y en las parcelas.',
+      },
     ],
     cierre: [
       ['siyaj',  'Ahora tienes la visión completa: historia, suelo, fuerza, números y mercado.'],
@@ -1944,6 +1960,41 @@ RETOS.camiones = (reto, ctx) => {
   b.innerHTML = `${icono('flecha')} ¡Arrancar!`;
 };
 
+/* Camino al mercado: preguntas de una en una; cada acierto hace avanzar el camión */
+RETOS.carrera = (reto, ctx) => {
+  const n = reto.preguntas.length;
+  let k = 0;
+  const caja = html(`<div class="carrera">
+    <div class="carretera" aria-hidden="true">
+      ${Array.from({ length: n + 1 }, (_, i) => `<span class="parada" style="left:${i / n * 100}%">${i === 0 ? 'Lloa' : i === n ? 'Mercado' : ''}</span>`).join('')}
+      <svg class="camion-carrera" viewBox="0 0 110 50"><rect x="0" y="6" width="70" height="28" rx="4" fill="#c9a26b" stroke="#7a5233" stroke-width="2"/><circle cx="20" cy="12" r="6" fill="#d8c49a"/><circle cx="36" cy="10" r="6" fill="#e0cfa6"/><circle cx="52" cy="12" r="6" fill="#d8c49a"/><rect x="70" y="14" width="30" height="20" rx="4" fill="#b5553a"/><rect x="78" y="18" width="14" height="8" rx="2" fill="#cfe3ec"/><circle cx="20" cy="38" r="8" fill="#4a3020"/><circle cx="84" cy="38" r="8" fill="#4a3020"/></svg>
+    </div>
+    <div class="carrera-pregunta"></div>
+  </div>`);
+  ctx.cuerpo.append(caja);
+  const camion = $('.camion-carrera', caja), zona = $('.carrera-pregunta', caja);
+  const mover = () => { camion.style.left = `${k / n * 100}%`; };
+  const mostrar = () => {
+    const q = reto.preguntas[k];
+    zona.innerHTML = `<p class="carrera-num">Pregunta ${k + 1} de ${n}</p><p class="pregunta">${q.pregunta}</p>
+      <div class="mini-opciones">${q.opciones.map((o, j) => `<button type="button" class="opcion" data-j="${j}"><b>${'ABC'[j]})</b> ${o}</button>`).join('')}</div>`;
+    zona.classList.remove('entra'); void zona.offsetWidth; zona.classList.add('entra');
+    zona.querySelectorAll('.opcion').forEach(b => b.addEventListener('click', () => {
+      if (+b.dataset.j === q.correcta) {
+        b.classList.add('ok'); zona.querySelectorAll('.opcion').forEach(x => x.disabled = true);
+        k++; mover(); Sonido.clic();
+        ctx.feedback.className = 'reto-feedback ok'; ctx.feedback.textContent = k < n ? '¡Correcto! El camión avanza.' : '';
+        if (k < n) setTimeout(mostrar, reducirMovimiento ? 0 : 700); else ctx.resuelto();
+      } else {
+        b.classList.add('mal'); b.disabled = true;
+        camion.classList.remove('sacude'); void camion.getBoundingClientRect(); camion.classList.add('sacude');
+        ctx.mal('No es correcta: el camión no avanza. Inténtalo otra vez.');
+      }
+    }));
+  };
+  mover(); mostrar();
+};
+
 /* Punto de equilibrio: mover x hasta que el ingreso alcance al costo */
 RETOS.equilibrio = (reto, ctx) => {
   const f = html(`<div class="equilibrio">${preguntaHTML(reto)}<div class="figura">${FIGURAS.funcion()}</div>
@@ -2176,6 +2227,7 @@ function solucionHTML(reto) {
     case 'laboratorio': return lista(reto.rondas.map((r, k) => `Ronda ${k + 1}: ${(r.masa - reto.carrito) / reto.recipiente} recipientes (${r.masa} kg), jalar con <b>${r.fuerza} N</b>${r.predecir != null ? `; predicción: <b>${fmt(r.predecir)} m/s²</b>` : ''}`));
     case 'inclinometro': return lista([`Pendiente = 36 ÷ 120 × 100 = <b>${reto.objetivo} %</b>`]);
     case 'camiones': return lista([`<b>${reto.sacos / reto.camiones} sacos</b> (toneladas) en cada camión`]);
+    case 'carrera': return lista(reto.preguntas.map((q, i) => `${i + 1}. ${q.pregunta} → <b>${'ABC'[q.correcta]}) ${q.opciones[q.correcta]}</b>`));
     case 'equilibrio': return lista([`x = <b>${reto.objetivo} t</b> (480 × 8 = 180 × 8 + 2.400 = 3.840 $)`]);
     case 'imagen': return lista(reto.pasos.map(id => reto.puntos.find(p => p.id === id).etiqueta));
     case 'escucha': return lista(reto.preguntas.map(q => `Question ${q.numero}: ${q.pregunta} → <b>${'abcd'[q.correcta]}) ${q.opciones[q.correcta]}</b>`));
