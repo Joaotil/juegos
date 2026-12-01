@@ -403,8 +403,12 @@ const MISIONES = [
       {
         tipo: 'escucha', titulo: 'Listen to the farmers of Lloa',
         instruccion: 'Escucha cada audio y elige la respuesta correcta. Puedes repetirlo las veces que quieras.',
-        // Cada pregunta tiene su propio audio en assets/audio/. Las preguntas 1 y 2 se agregan cuando tengan sus opciones.
+        // Cada pregunta tiene su propio audio en assets/audio/
         preguntas: [
+          { numero: 1, audio: 'assets/audio/pregunta-1.mp3', pregunta: 'What resources do people need to start growing potatoes?',
+            opciones: ['Seed potatoes, fertile soil and water', 'Only plastic bags and loud music', 'Saltwater, ice cubes and video games'], correcta: 0 },
+          { numero: 2, audio: 'assets/audio/pregunta-2.mp3', pregunta: 'How can farmers keep potatoes safe during transportation?',
+            opciones: ['By throwing them loose onto a hot metal', 'By leaving them under direct sunlight for days', 'By soaking them in muddy puddles all the way', 'By packing them in ventilated sacks or crates'], correcta: 3 },
           { numero: 3, audio: 'assets/audio/pregunta-3.mp3', pregunta: 'How can farmers reduce the costs of growing and transporting potatoes?',
             opciones: ['Sharing transport and buying in bulk', 'Using helicopters for delivery', 'Buying gold tools', 'Wasting water and fuel'], correcta: 0 },
           { numero: 4, audio: 'assets/audio/pregunta-4.mp3', pregunta: 'How can farmers work together to sell their potatoes?',

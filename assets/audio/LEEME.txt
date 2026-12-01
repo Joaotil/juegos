@@ -1,6 +1,6 @@
 Audios del reto de Inglés
 =========================
-Cada pregunta tiene su propio audio: pregunta-3.mp3 ... pregunta-8.mp3.
+Cada pregunta tiene su propio audio: pregunta-1.mp3 ... pregunta-8.mp3.
 
 Para agregar una pregunta nueva (por ejemplo, la 1 o la 2):
 1. Guarden su audio aquí con el nombre pregunta-1.mp3.
