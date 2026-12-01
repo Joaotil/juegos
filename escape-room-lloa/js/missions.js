@@ -182,18 +182,6 @@ const MISIONES = [
             explicacion: '¡Tramo despejado! El agua vuelve a correr gracias al trabajo de todos.',
           },
           {
-            tipo: 'opcion',
-            enunciado: 'En la cosmovisión andina, el agua no era solo un recurso para regar. ¿Qué función cultural tenía?',
-            opciones: [
-              { texto: 'Era solo un recurso para regar los andenes.', porque: 'Además del riego, el agua tenía un significado espiritual para los pueblos andinos.' },
-              { texto: 'Funciona como una deidad principal dadora de vida (Citua).', correcta: true },
-              { texto: 'Representaba un peligro que debía evitarse.', porque: 'En la cosmovisión andina el agua se veneraba, no se temía.' },
-              { texto: 'Servía para marcar el límite entre pueblos enemigos.', porque: 'Piensen en las ceremonias que se celebraban en los ríos.' },
-            ],
-            pista: 'Recuerden la ceremonia de noviembre en la que toda la población acudía a los ríos.',
-            explicacion: 'El agua era venerada como una deidad principal dadora de vida y purificación. En la Citua, en noviembre, la población acudía a los ríos para purificarse.',
-          },
-          {
             tipo: 'relacion',
             enunciado: 'Relacionen cada término andino con su significado.',
             pares: [
@@ -245,6 +233,18 @@ const MISIONES = [
             ],
             pista: 'Lean la segunda línea del archivo y compárenla con el reto anterior.',
             explicacion: 'El principio es el mismo; cambian los materiales: de la piedra al PVC.',
+          },
+          {
+            tipo: 'opcion',
+            enunciado: 'En la cosmovisión andina, el agua no era solo un recurso para regar. ¿Qué función cultural tenía?',
+            opciones: [
+              { texto: 'Era solo un recurso para regar los andenes.', porque: 'Además del riego, el agua tenía un significado espiritual para los pueblos andinos.' },
+              { texto: 'Funciona como una deidad principal dadora de vida (Citua).', correcta: true },
+              { texto: 'Representaba un peligro que debía evitarse.', porque: 'En la cosmovisión andina el agua se veneraba, no se temía.' },
+              { texto: 'Servía para marcar el límite entre pueblos enemigos.', porque: 'Piensen en las ceremonias que se celebraban en los ríos.' },
+            ],
+            pista: 'Recuerden la ceremonia de noviembre en la que toda la población acudía a los ríos.',
+            explicacion: 'El agua era venerada como una deidad principal dadora de vida y purificación. En la Citua, en noviembre, la población acudía a los ríos para purificarse.',
           },
           {
             tipo: 'numero',
