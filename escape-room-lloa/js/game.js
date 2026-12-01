@@ -353,7 +353,7 @@ function mostrarDialogo(lineas, alTerminar, textoFinal = 'Continuar') {
 
 /* 4.3 Mapa del tesoro: un sendero que sube hasta las parcelas altas de Lloa.
    Puntos en % del mapa (x, y): inicio, las 6 etapas y el tesoro (decisión final). */
-const PUNTOS_MAPA = [[50, 95], [26, 83], [72, 71], [28, 59], [72, 47], [28, 35], [70, 23], [38, 9]];
+const PUNTOS_MAPA = [[57, 95], [26, 83], [72, 71], [28, 59], [72, 47], [28, 35], [70, 23], [38, 9]];
 const ANCHO_MAPA = 400;
 const ALTO_MAPA = 900;
 const aMapa = ([x, y]) => [x * ANCHO_MAPA / 100, y * ALTO_MAPA / 100];
@@ -364,29 +364,56 @@ function tramoMapa(a, b) {
   return `M${x1} ${y1}C${x1} ${ym} ${x2} ${ym} ${x2} ${y2}`;
 }
 
-// Decoración del mapa por zonas: abajo tierra seca; arriba, parcelas de quinua.
+// Dibujo del mapa en estilo tinta sepia y acuarela. Cada pieza se dibuja con
+// su base en (0, 0) y se coloca con g(x, y, escala, contenido).
+const TINTA = '#5b3b1e';
+const g = (x, y, s, contenido) => `<g transform="translate(${x} ${y}) scale(${s})">${contenido}</g>`;
 const deco = {
-  roca: (x, y, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${14 * s}" ry="${9 * s}" fill="#a39888"/><ellipse cx="${x - 4 * s}" cy="${y - 3 * s}" rx="${6 * s}" ry="${3 * s}" fill="#bdb3a3"/>`,
-  grieta: (x, y) => `<path d="M${x} ${y}l12 6-4 8 14 5M${x + 8} ${y + 3}l-6 9" stroke="#a5865c" stroke-width="2" fill="none" stroke-linecap="round"/>`,
-  pasto: (x, y) => `<path d="M${x} ${y}l-5-12M${x} ${y}V${y - 15}M${x} ${y}l5-11" stroke="#7c8d45" stroke-width="2.4" stroke-linecap="round"/>`,
-  arbusto: (x, y, s = 1) => `<circle cx="${x - 8 * s}" cy="${y}" r="${9 * s}" fill="#5c7a3a"/><circle cx="${x + 7 * s}" cy="${y + 1}" r="${8 * s}" fill="#6f8f45"/><circle cx="${x}" cy="${y - 7 * s}" r="${10 * s}" fill="#7fa052"/>`,
-  arbol: (x, y, s = 1) => `<rect x="${x - 2.5 * s}" y="${y - 6 * s}" width="${5 * s}" height="${18 * s}" fill="#6b4a2e"/><ellipse cx="${x}" cy="${y - 18 * s}" rx="${13 * s}" ry="${20 * s}" fill="#3f6a3e"/><ellipse cx="${x - 4 * s}" cy="${y - 24 * s}" rx="${6 * s}" ry="${9 * s}" fill="#4f7d4a"/>`,
-  flor: (x, y, c) => `<path d="M${x} ${y}v-12" stroke="#5c7a3a" stroke-width="2"/><circle cx="${x}" cy="${y - 14}" r="4.5" fill="${c}"/><circle cx="${x}" cy="${y - 14}" r="1.8" fill="#f3d36b"/>`,
-  quinua: (x, y, c) => `<path d="M${x} ${y}v-24" stroke="#5c5226" stroke-width="2.2"/><g fill="${c}"><circle cx="${x}" cy="${y - 25}" r="5"/><circle cx="${x - 4}" cy="${y - 31}" r="4"/><circle cx="${x + 4}" cy="${y - 31}" r="4"/><circle cx="${x}" cy="${y - 37}" r="4"/></g>`,
-  terrazas: (x, y, w, colores) => colores.map((c, k) => `<rect x="${x + k * 6}" y="${y + k * 13}" width="${w - k * 12}" height="11" rx="5" fill="${c}"/>`).join(''),
+  roca: (x, y, s = 1) => g(x, y, s, `<path d="M-14 0q3-12 14-11q11 1 14 11z" fill="#bcae93" fill-opacity=".75" stroke="${TINTA}" stroke-width="1.3"/><path d="M-5-6l5 2M4-8l3 4" stroke="${TINTA}" stroke-width=".9"/>`),
+  grieta: (x, y, s = 1) => g(x, y, s, `<path d="M0 0l12 6-4 8 14 5M8 3l-6 9" stroke="${TINTA}" stroke-width="1.2" fill="none" opacity=".55"/>`),
+  pasto: (x, y, s = 1) => g(x, y, s, `<path d="M0 0l-5-11M0 0v-14M0 0l5-10M6 0l3-8" stroke="#6b7a36" stroke-width="1.6" stroke-linecap="round"/>`),
+  arbusto: (x, y, s = 1) => g(x, y, s, `<path d="M-16 0q-4-12 6-14q2-10 12-6q10-3 11 7q8 3 3 13z" fill="#7a9a4c" fill-opacity=".6" stroke="${TINTA}" stroke-width="1.2"/>`),
+  arbol: (x, y, s = 1) => g(x, y, s, `<path d="M0 0v-16" stroke="${TINTA}" stroke-width="2.2"/><path d="M-13-14q-6-14 7-18q3-13 15-6q12-1 9 13q4 11-10 11z" fill="#4f7d4a" fill-opacity=".62" stroke="${TINTA}" stroke-width="1.3"/><path d="M-4-24q3 2 6 0M2-17q3 2 6 0" stroke="${TINTA}" stroke-width=".8" fill="none"/>`),
+  flor: (x, y, c, s = 1) => g(x, y, s, `<path d="M0 0v-11" stroke="#5c7a3a" stroke-width="1.4"/><circle cy="-13" r="3.8" fill="${c}" stroke="${TINTA}" stroke-width=".8"/>`),
+  quinua: (x, y, c, s = 1) => g(x, y, s, `<path d="M0 0v-22" stroke="${TINTA}" stroke-width="1.5"/><path d="M0-8l-5-4M0-13l5-4" stroke="#6b7a36" stroke-width="1.4"/><path d="M0-22c-5-2-6-8-3-12c1-4 5-6 3-10c4 3 6 6 4 10c3 4 2 10-4 12z" fill="${c}" fill-opacity=".85" stroke="${TINTA}" stroke-width="1"/>`),
+  llama: (x, y, s = 1) => g(x, y, s, `<ellipse cx="-2" cy="-12" rx="11" ry="6" fill="#f3e9d2" stroke="${TINTA}" stroke-width="1.2"/><path d="M6-15 7-30q1-3 4-2l1 3-3 2-1 13" fill="#f3e9d2" stroke="${TINTA}" stroke-width="1.2" stroke-linejoin="round"/><path d="M10-31l1-4M-10-7v7M-5-7v7M2-7v7M7-8v8" stroke="${TINTA}" stroke-width="1.3" stroke-linecap="round"/>`),
+  casa: (x, y, s = 1) => g(x, y, s, `<path d="M-14 0v-12h28v12z" fill="#d9b48a" fill-opacity=".85" stroke="${TINTA}" stroke-width="1.2"/><path d="M-18-11 0-24l18 13z" fill="#c9a24a" fill-opacity=".85" stroke="${TINTA}" stroke-width="1.2"/><path d="M-3 0v-7h6v7" fill="${TINTA}"/><path d="M-12-14l-2 3M-6-18l-2 4M6-18l2 4M12-14l2 3" stroke="${TINTA}" stroke-width=".8"/>`),
+  nube: (x, y, s = 1) => g(x, y, s, `<path d="M0 0q2-8 10-6q4-8 12-2q8-2 8 6z" fill="#fffaf0" fill-opacity=".75" stroke="${TINTA}" stroke-width="1"/>`),
+  condor: (x, y, s = 1) => g(x, y, s, `<path d="M-14 0q7-6 14 0q7-6 14 0" stroke="${TINTA}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`),
+  terrazas: (x, y, w, colores) => colores.map((c, k) => `<path d="M${x + k * 5} ${y + k * 12}q${(w - k * 10) / 2}-8 ${w - k * 10} 0v10q-${(w - k * 10) / 2}-8-${w - k * 10} 0z" fill="${c}" fill-opacity=".75" stroke="${TINTA}" stroke-width="1"/>`).join(''),
+  texto: (x, y, t, clase = '') => `<text x="${x}" y="${y}" text-anchor="middle" class="mapa-texto ${clase}">${t}</text>`,
 };
+// Una zona por misión: florece cuando se gana su medalla. La 0 es el inicio seco.
 const ZONAS_MAPA = [
-  deco.grieta(60, 845) + deco.grieta(300, 865) + deco.roca(95, 820) + deco.roca(330, 830, 1.2) + deco.roca(262, 885, 0.8) + deco.grieta(120, 880),
-  deco.pasto(40, 770) + deco.pasto(355, 735) + deco.pasto(335, 795) + deco.arbusto(365, 770, 0.8) + deco.roca(40, 800, 0.7),
-  deco.arbusto(40, 650) + deco.arbusto(78, 690, 0.8) + deco.arbol(365, 620) + deco.pasto(345, 680) + deco.flor(30, 700, '#e8b9c9'),
-  deco.arbol(360, 545, 1.1) + deco.arbol(325, 585, 0.8) + deco.arbusto(40, 560) + deco.flor(70, 600, '#f2c14e') + deco.flor(55, 515, '#e8b9c9'),
-  deco.flor(35, 420, '#e8b9c9') + deco.flor(60, 450, '#f2c14e') + deco.flor(42, 478, '#d97b5a') + deco.arbol(45, 395, 0.9) + deco.arbusto(370, 470, 0.9) + deco.flor(355, 430, '#f2c14e'),
-  deco.quinua(290, 340, '#c9a24a') + deco.quinua(315, 350, '#a5432f') + deco.quinua(340, 338, '#d8b45a') + deco.quinua(365, 352, '#b8743c') + deco.flor(30, 290, '#e8b9c9') + deco.arbusto(45, 330, 0.8),
-  deco.terrazas(14, 175, 140, ['#c9a24a', '#a65f39', '#8e9a4b', '#d3b160', '#984a32']) + deco.quinua(372, 255, '#c9a24a') + deco.quinua(352, 262, '#a5432f') + deco.flor(380, 205, '#f2c14e'),
-  `<path d="M120 135 200 28l80 107z" fill="#9aa6a3"/><path d="M200 28l-24 32 12-4 12 10 12-10 12 4z" fill="#f4f0e7"/><circle cx="345" cy="48" r="20" fill="#f6d77a"/><circle cx="345" cy="48" r="30" fill="#f6d77a" opacity=".25"/>`
-    + deco.terrazas(6, 95, 130, ['#c9a24a', '#a65f39', '#8e9a4b', '#d3b160']) + deco.terrazas(264, 95, 130, ['#d3b160', '#984a32', '#c9a24a', '#7f8f45'])
-    + deco.quinua(40, 172, '#c9a24a') + deco.quinua(62, 168, '#a5432f') + deco.quinua(338, 172, '#d8b45a') + deco.quinua(360, 168, '#b8743c'),
+  deco.grieta(55, 800) + deco.grieta(292, 812) + deco.roca(112, 806) + deco.roca(282, 790, 1.1) + deco.grieta(150, 884, 0.8) + deco.pasto(250, 885, 0.8),
+  deco.pasto(40, 770) + deco.pasto(355, 735) + deco.arbusto(372, 778, 0.8) + deco.roca(45, 793, 0.7) + deco.llama(322, 768) + deco.pasto(345, 790, 0.8),
+  deco.arbusto(40, 655) + deco.arbusto(72, 694, 0.8) + deco.casa(45, 612) + deco.arbol(372, 692) + deco.pasto(350, 660) + deco.flor(25, 700, '#e8b9c9'),
+  `<path d="M22 470c14 22-10 40 4 62s-8 42 8 66" stroke="#7fa6bd" stroke-width="8" fill="none" opacity=".55" stroke-linecap="round"/><path d="M22 470c14 22-10 40 4 62s-8 42 8 66" stroke="${TINTA}" stroke-width=".8" fill="none" opacity=".6"/>`
+    + deco.texto(52, 475, 'quebrada', 'pequeno') + deco.arbol(365, 562, 1.1) + deco.arbol(338, 602, 0.8) + deco.arbusto(58, 594, 0.8) + deco.flor(80, 470, '#f2c14e') + deco.texto(352, 615, 'bosque', 'pequeno'),
+  deco.flor(35, 402, '#e8b9c9') + deco.flor(58, 452, '#f2c14e') + deco.flor(40, 476, '#d97b5a') + deco.arbol(52, 388, 0.9) + deco.arbusto(374, 476, 0.9) + deco.llama(362, 404, 0.9) + deco.flor(76, 430, '#e8b9c9'),
+  deco.quinua(330, 372, '#c9a24a') + deco.quinua(350, 380, '#a5432f') + deco.quinua(372, 370, '#d8b45a') + deco.flor(28, 290, '#e8b9c9') + deco.casa(44, 378, 0.9) + deco.quinua(390, 382, '#b8743c', 0.9),
+  deco.terrazas(8, 238, 118, ['#c9a24a', '#a65f39', '#8e9a4b', '#d3b160']) + deco.quinua(372, 258, '#c9a24a') + deco.quinua(352, 266, '#a5432f') + deco.condor(312, 152) + deco.condor(340, 168, 0.7) + deco.flor(386, 206, '#f2c14e'),
+  `<g transform="translate(345 46)"><circle r="17" fill="#f6d77a" fill-opacity=".9" stroke="${TINTA}" stroke-width="1.2"/><path d="M0-24v-6M0 24v6M-24 0h-6M24 0h6M-17-17l-4-4M17 17l4 4M17-17l4-4M-17 17l-4 4" stroke="${TINTA}" stroke-width="1.3" stroke-linecap="round"/></g>`
+    + `<path d="M110 140 200 28l90 112z" fill="#a8a28c" fill-opacity=".55" stroke="${TINTA}" stroke-width="1.4" stroke-linejoin="round"/><path d="M200 28l-22 28 11-4 11 9 11-9 11 4z" fill="#fffaf0" stroke="${TINTA}" stroke-width="1"/><path d="M212 64l20 30M222 62l26 38M232 76l20 30M244 92l14 20" stroke="${TINTA}" stroke-width=".8" opacity=".55"/>`
+    + deco.nube(52, 46) + deco.nube(258, 26, 0.8) + deco.texto(262, 66, 'Guagua Pichincha', 'pequeno')
+    + deco.terrazas(6, 100, 118, ['#c9a24a', '#a65f39', '#8e9a4b', '#d3b160']) + deco.terrazas(270, 104, 124, ['#d3b160', '#984a32', '#c9a24a', '#7f8f45'])
+    + deco.quinua(30, 168, '#c9a24a') + deco.quinua(52, 172, '#a5432f') + deco.quinua(342, 170, '#d8b45a') + deco.quinua(366, 166, '#b8743c') + deco.texto(332, 192, 'parcelas altas'),
 ];
+// Piezas fijas del pergamino: marco, rosa de los vientos y cartela.
+const ADORNOS_MAPA = `
+  <rect x="9" y="9" width="382" height="882" fill="none" stroke="${TINTA}" stroke-width="2" opacity=".75"/>
+  <rect x="15" y="15" width="370" height="870" fill="none" stroke="${TINTA}" stroke-width=".8" opacity=".6"/>
+  ${[[15, 15, 1, 1], [385, 15, -1, 1], [15, 885, 1, -1], [385, 885, -1, -1]].map(([x, y, sx, sy]) => `<path transform="translate(${x} ${y}) scale(${sx} ${sy})" d="M0 22c0-12 10-22 22-22M4 14c4-6 8-9 14-10M0 0l10 10" stroke="${TINTA}" stroke-width="1.2" fill="none"/>`).join('')}
+  <g transform="translate(350 842)">
+    <circle r="22" fill="#f3e6c6" stroke="${TINTA}" stroke-width="1.2"/><circle r="16" fill="none" stroke="${TINTA}" stroke-width=".6"/>
+    <path d="M0-30 5-5 0 0-5-5z" fill="#a5432f" stroke="${TINTA}" stroke-width=".8"/><path d="M0 30 5 5 0 0-5 5z" fill="#efe2c4" stroke="${TINTA}" stroke-width=".8"/>
+    <path d="M-30 0-5 5 0 0-5-5zM30 0 5 5 0 0 5-5z" fill="#efe2c4" stroke="${TINTA}" stroke-width=".8"/>
+    <text y="-33" text-anchor="middle" class="mapa-texto">N</text>
+  </g>
+  <g transform="translate(66 868)">
+    <path d="M-54-14h108l-8 14 8 14h-108l8-14z" fill="#efe2c4" stroke="${TINTA}" stroke-width="1.2"/>
+    <text y="6" text-anchor="middle" class="mapa-texto titulo">Mapa de Lloa</text>
+  </g>`;
 
 function mostrarMapa() {
   const hechos = estado.completadas.length;
@@ -429,19 +456,32 @@ function mostrarMapa() {
       ${burbuja({ quien: siguiente === -1 ? 'killa' : 'rumi', texto: siguiente === -1
         ? (estado.decision ? '¡Llegaron al tesoro! Las parcelas altas ya tienen su propuesta. Pueden revisar el final cuando quieran.' : 'Tienen las seis medallas. El tesoro de las parcelas altas los espera: la decisión final.')
         : siguiente === 0 ? 'Sigan el sendero desde el canal bloqueado. Cada medalla acerca el agua a las parcelas altas.' : `Siguiente parada: ${ETAPAS[siguiente].area}. Miren cómo el agua ya avanza por el sendero.` })}
+      <div class="pergamino">
+      <span class="rodillo arriba" aria-hidden="true"></span>
       <div class="mapa-tesoro">
         <svg class="mapa-dibujo" viewBox="0 0 ${ANCHO_MAPA} ${ALTO_MAPA}" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <linearGradient id="tierraMapa" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#dcc69b"/><stop offset="0.45" stop-color="#cfd09a"/><stop offset="0.8" stop-color="#b3cc86"/><stop offset="1" stop-color="#f1e7c9"/>
+            <radialGradient id="papelMapa" cx="50%" cy="45%" r="75%">
+              <stop offset="0" stop-color="#f4e7c5"/><stop offset="0.7" stop-color="#e8d3a3"/><stop offset="1" stop-color="#c9a464"/>
+            </radialGradient>
+            <linearGradient id="verdorMapa" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#c8a96e" stop-opacity=".25"/><stop offset="0.45" stop-color="#b9c47e" stop-opacity=".18"/><stop offset="0.85" stop-color="#8fb86a" stop-opacity=".32"/>
             </linearGradient>
+            <filter id="fibrasMapa" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/>
+              <feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0 0.12  0 0 0 0.16 0"/>
+            </filter>
           </defs>
-          <rect width="${ANCHO_MAPA}" height="${ALTO_MAPA}" fill="url(#tierraMapa)"/>
+          <rect width="${ANCHO_MAPA}" height="${ALTO_MAPA}" fill="url(#papelMapa)"/>
+          <rect width="${ANCHO_MAPA}" height="${ALTO_MAPA}" fill="url(#verdorMapa)"/>
+          <rect width="${ANCHO_MAPA}" height="${ALTO_MAPA}" filter="url(#fibrasMapa)"/>
+          <circle cx="300" cy="560" r="46" fill="#8a5a2b" opacity=".05"/><circle cx="90" cy="250" r="30" fill="#8a5a2b" opacity=".05"/><circle cx="230" cy="760" r="24" fill="#8a5a2b" opacity=".06"/>
           ${ZONAS_MAPA.map((z, k) => `<g class="zona ${k === 0 ? 'viva' : estadoZona(k)}">${z}</g>`).join('')}
+          ${ADORNOS_MAPA}
           ${tramos}
         </svg>
         <ol class="mapa-puntos">
-          <li class="punto inicio" style="left:${ix}%;top:${iy}%"><span class="punto-inicio">Inicio · canal bloqueado</span></li>
+          <li class="punto partida" style="left:${ix}%;top:${iy}%"><span class="punto-inicio">Inicio · canal bloqueado</span></li>
           ${puntos}
           <li class="punto tesoro ${decisionAbierta ? 'abierto' : ''} ${decisionAbierta && !estado.decision ? 'siguiente' : ''} ${estado.decision ? 'hecho' : ''}" style="left:${tx}%;top:${ty}%;--color-etapa:#c9a24a">
             <button type="button" class="punto-boton" data-decision ${decisionAbierta ? '' : 'disabled'}>
@@ -455,10 +495,28 @@ function mostrarMapa() {
           </li>
         </ol>
       </div>
+      <span class="rodillo abajo" aria-hidden="true"></span>
+      </div>
     </section>`);
   nodo.querySelectorAll('[data-etapa]').forEach(b => b.addEventListener('click', () => abrirEtapa(ETAPAS[b.dataset.etapa])));
   nodo.querySelector('[data-decision]').addEventListener('click', () => (estado.decision ? mostrarFinal() : mostrarDecision()));
   cambiarPantalla(nodo);
+  // El pergamino se desenrolla la primera vez y cada vez que hay una medalla nueva.
+  if (!reducirMovimiento && ui.mapaNivel !== nivel) desenrollarMapa(nodo);
+  ui.mapaNivel = nivel;
+}
+
+function desenrollarMapa(nodo) {
+  const mapa = nodo.querySelector('.mapa-tesoro');
+  const mitad = mapa.offsetHeight / 2;
+  const curva = { duration: 1200, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'backwards' };
+  nodo.querySelector('.rodillo.arriba').animate([{ transform: `translateY(${mitad}px)` }, { transform: 'none' }], curva);
+  nodo.querySelector('.rodillo.abajo').animate([{ transform: `translateY(${-mitad}px)` }, { transform: 'none' }], curva);
+  mapa.animate([{ clipPath: 'inset(50% 0 50% 0)' }, { clipPath: 'inset(0 0 0 0)' }], curva);
+  // Las paradas aparecen de abajo hacia arriba, siguiendo el sendero.
+  [...nodo.querySelectorAll('.punto')].reverse().forEach((p, k) => p.animate(
+    [{ opacity: 0, transform: 'scale(0.85)' }, { opacity: 1, transform: 'none' }],
+    { duration: 320, delay: 1000 + k * 70, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' }));
 }
 
 function abrirEtapa(etapa) {

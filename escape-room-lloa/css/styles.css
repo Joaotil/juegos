@@ -1584,3 +1584,49 @@ textarea { width: 100%; resize: vertical; line-height: 1.55; min-height: 7.5rem;
   .camino-brillo, .camino-siguiente, .punto.siguiente .punto-icono { animation: none; }
   .sello .medalla { animation-name: fundido; }
 }
+
+/* ---------- 15. PERGAMINO DEL MAPA ---------- */
+.pergamino { position: relative; width: min(100%, 500px); margin: 2rem auto 1rem; }
+.pergamino .mapa-tesoro {
+  width: 100%;
+  margin: 0;
+  border-radius: 3px;
+  box-shadow: 0 18px 40px -18px rgb(60 35 15 / 0.55), inset 0 0 0 1px rgb(91 59 30 / 0.25);
+}
+.rodillo {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  z-index: 3;
+  height: 26px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #b07d46 0%, #7a4c27 45%, #4f3018 100%);
+  box-shadow: 0 6px 12px -4px rgb(40 20 5 / 0.55), inset 0 2px 0 rgb(255 255 255 / 0.18);
+}
+.rodillo::before, .rodillo::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 16px;
+  height: 34px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #8a6420, #e7c46a 45%, #9a7428);
+  box-shadow: 0 2px 4px rgb(40 20 5 / 0.4);
+}
+.rodillo::before { left: -10px; }
+.rodillo::after { right: -10px; }
+.rodillo.arriba { top: -13px; }
+.rodillo.abajo { bottom: -13px; }
+.mapa-texto { font-family: 'Caveat', 'Segoe Print', cursive; font-size: 17px; font-weight: 600; fill: #5b3b1e; }
+.mapa-texto.titulo { font-size: 19px; }
+.mapa-texto.pequeno { font-size: 13px; opacity: 0.85; }
+.pergamino .punto-etiqueta {
+  background: rgb(248 238 212 / 0.95);
+  border: 1px solid rgb(91 59 30 / 0.35);
+  box-shadow: 0 3px 8px -3px rgb(60 35 15 / 0.45);
+}
+.pergamino .punto-titulo { color: #4a2f18; }
+.pergamino .punto-inicio { background: #6e5236; border: 1px solid rgb(255 255 255 / 0.4); font-family: 'Caveat', cursive; font-size: 1rem; letter-spacing: 0.02em; }
+.camino-sendero { stroke: #7a4a22; stroke-width: 4; stroke-dasharray: 1 10; opacity: 0.75; }
+.camino-siguiente { stroke: #a5432f; }
+.mapa-puntos { position: absolute; inset: 0; z-index: 2; }
