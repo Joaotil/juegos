@@ -1630,3 +1630,4 @@ textarea { width: 100%; resize: vertical; line-height: 1.55; min-height: 7.5rem;
 .camino-sendero { stroke: #7a4a22; stroke-width: 4; stroke-dasharray: 1 10; opacity: 0.75; }
 .camino-siguiente { stroke: #a5432f; }
 .mapa-puntos { position: absolute; inset: 0; z-index: 2; }
+.pregunta-audio { margin: -0.3rem 0 0.8rem; }

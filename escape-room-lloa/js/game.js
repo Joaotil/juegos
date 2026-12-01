@@ -135,7 +135,18 @@ function primerRetoPendiente(etapa) {
   return i === -1 ? etapa.retos.length - 1 : i;
 }
 
+// Voces grabadas del guion: suena el audio de la línea que lo tenga.
+let vozActual = null;
+function detenerVoz() { if (vozActual) { vozActual.pause(); vozActual = null; } }
+function reproducirVoz(ruta) {
+  detenerVoz();
+  if (!ruta) return;
+  vozActual = new Audio(ruta);
+  vozActual.play().catch(() => {}); // si el navegador bloquea el sonido, el juego sigue en silencio
+}
+
 function cambiarPantalla(nodo) {
+  detenerVoz();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   guia.hidden = true;
   clearTimeout(guiaTemporizador);
@@ -319,6 +330,7 @@ function mostrarDialogo(lineas, alTerminar, textoFinal = 'Continuar') {
         <div class="dialogo-pie">
           <span class="dialogo-contador"></span>
           <div class="acciones">
+            <button class="boton fantasma" data-escuchar hidden>Escuchar de nuevo</button>
             <button class="boton fantasma" data-saltar>Saltar</button>
             <button class="boton primario" data-siguiente></button>
           </div>
@@ -340,14 +352,18 @@ function mostrarDialogo(lineas, alTerminar, textoFinal = 'Continuar') {
     texto.innerHTML = linea.texto.split(' ').map((palabra, k) => `<span style="--k:${k}">${palabra}</span>`).join(' ');
     nodo.querySelector('.dialogo-contador').textContent = `${i + 1} / ${lineas.length}`;
     siguiente.textContent = i === lineas.length - 1 ? textoFinal : 'Siguiente';
+    nodo.querySelector('[data-escuchar]').hidden = !linea.audio;
+    reproducirVoz(linea.audio);
     nodo.querySelector('[data-saltar]').hidden = i === lineas.length - 1;
   }
   siguiente.addEventListener('click', () => {
     if (i < lineas.length - 1) { i++; pintar(); siguiente.focus(); } else alTerminar();
   });
+  nodo.querySelector('[data-escuchar]').addEventListener('click', () => reproducirVoz(lineas[i].audio));
   nodo.querySelector('[data-saltar]').addEventListener('click', alTerminar);
   pintar();
   cambiarPantalla(nodo);
+  reproducirVoz(lineas[i].audio);
   siguiente.focus();
 }
 
@@ -690,6 +706,7 @@ function mostrarRecompensa(etapa) {
   nodo.querySelector('[data-seguir]').addEventListener('click', () => (proxima ? abrirEtapa(proxima) : mostrarDecision()));
   nodo.querySelector('[data-mapa]').addEventListener('click', mostrarMapa);
   cambiarPantalla(nodo);
+  reproducirVoz(etapa.audioMedalla);
 }
 
 /* 4.6 Decisión final: el futuro del canal */
@@ -770,6 +787,7 @@ function mostrarDecision() {
   });
   revisar();
   cambiarPantalla(nodo);
+  reproducirVoz(DECISION.introduccion.audio);
 }
 
 /* 4.7 Final: resolución narrativa y resumen */
@@ -812,6 +830,7 @@ function mostrarFinal() {
   nodo.querySelector('[data-cambiar]').addEventListener('click', () => { estado.decision = null; guardarEstado(); mostrarDecision(); });
   nodo.querySelector('[data-reiniciar]').addEventListener('click', reiniciarPartida);
   cambiarPantalla(nodo);
+  reproducirVoz(DECISION.cierre.find(l => l.audio)?.audio);
 }
 
 /* ---------- 5. TIPOS DE PREGUNTA ---------- */
@@ -1344,6 +1363,11 @@ function crearPregunta(p, id, alResolver) {
   };
 
   TIPOS[p.tipo](p, tarjeta.querySelector('.pregunta-cuerpo'), ctx);
+  if (p.audio) {
+    const escuchar = crear('<button type="button" class="boton secundario pequeno pregunta-audio">Escuchar la pregunta</button>');
+    escuchar.addEventListener('click', () => reproducirVoz(p.audio));
+    tarjeta.querySelector('.pregunta-enunciado').after(escuchar);
+  }
   if (resuelta) mostrar('acierto', p.explicacion || 'Respuesta correcta.');
 
   // Sistema de pistas: se cuenta una vez por pregunta.
