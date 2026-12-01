@@ -571,6 +571,63 @@ const CRITERIOS = [
 const MIN_JUSTIFICACION = 120; // caracteres mínimos de la justificación escrita
 
 /* Datos curiosos de la portada (todos salen de los documentos del proyecto) */
+/* Voces grabadas de los personajes: texto exacto del diálogo -> archivo en assets/voces/.
+   Si un texto cambia, su línea queda sin voz hasta que se grabe y se agregue aquí. */
+const VOCES = {
+  "¡Soy Siyaj Chan, tu guía! Vamos a explorar.": 'assets/voces/presentacion-siyaj.mp3',
+  "El canal está seco. Empecemos por los Andenes del Legado.": 'assets/voces/ruta-0.mp3',
+  "La antena del cerro tiene mensajes. ¡Vamos!": 'assets/voces/ruta-4.mp3',
+  "Ahora, a la plaza de Lloa.": 'assets/voces/ruta-5.mp3',
+  "¡Toca los destellos para explorar!": 'assets/voces/m1-inicio-2.mp3',
+  "Aquí arriba se guardaba el agua para todo el año.": 'assets/voces/m1-destello-1.mp3',
+  "El canal de piedra lleva el agua ladera abajo.": 'assets/voces/m1-destello-2.mp3',
+  "Las caídas escalonadas regulan cuánta agua pasa.": 'assets/voces/m1-destello-3.mp3',
+  "Los andenes reparten el agua sin erosionar los cultivos.": 'assets/voces/m1-destello-4.mp3',
+  "Así cultivaban en la montaña y producían más.": 'assets/voces/m1-destello-5.mp3',
+  "¡Escuchen! La antena del cerro tiene mensajes en inglés.": 'assets/voces/m4-cierre-2.mp3',
+  "Los agricultores enviaron mensajes en inglés. ¡Escuchemos!": 'assets/voces/en-inicio-1.mp3',
+  "Great job! Trabajar juntos y compartir el transporte reduce costos.": 'assets/voces/en-cierre-1.mp3',
+  "Esta es la plaza de Lloa. La cosecha existe, pero llegar al mercado es difícil.": 'assets/voces/m5-inicio-1.mp3',
+  "Lloa vive principalmente de la agricultura.": 'assets/voces/m5-destello-1.mp3',
+  "Pero hay poco acceso a mercados directos.": 'assets/voces/m5-destello-2.mp3',
+  "También falta organización para vender.": 'assets/voces/m5-destello-3.mp3',
+  "Los mercados grandes, como los de Quito, quedan lejos.": 'assets/voces/m5-destello-4.mp3',
+  "Soy Ixkik, guardiana de las semillas.": 'assets/voces/presentacion-ixkik.mp3',
+  "Ahora ven a mi huerto.": 'assets/voces/ruta-1.mp3',
+  "Bienvenido a mi huerto. Descubre qué necesita la papa para crecer.": 'assets/voces/m2-inicio-1.mp3',
+  "Suelo volcánico, con mucha materia orgánica: de 7,5 % a 8,4 %.": 'assets/voces/m2-destello-1.mp3',
+  "Su pH ideal está entre 6,4 y 6,7.": 'assets/voces/m2-destello-2.mp3',
+  "En Ecuador, cada persona come unos 26 kg de papa al año.": 'assets/voces/m2-destello-3.mp3',
+  "Muchos terrenos de papa están en pendientes.": 'assets/voces/m2-destello-4.mp3',
+  "Abonar de más no da más papa: solo se pierde dinero.": 'assets/voces/m2-destello-5.mp3',
+  "Suelo volcánico, buen pH y abono justo: ¡así crece la papa!": 'assets/voces/m2-cierre-1.mp3',
+  "Con más agua en las laderas, la tierra dará más.": 'assets/voces/final-canal-1.mp3',
+  "Soy Yuknoom. Te ayudaré a pensar con calma.": 'assets/voces/presentacion-yuknoom.mp3',
+  "Hora de calcular. Ven a las parcelas.": 'assets/voces/ruta-3.mp3',
+  "Ahora pongamos números. Te espero en las parcelas.": 'assets/voces/m3-cierre-2.mp3',
+  "Soy Yuknoom. Cada cálculo abre un candado de mi libreta.": 'assets/voces/m4-inicio-1.mp3',
+  "Con terrazas, la producción llega a 390 toneladas.": 'assets/voces/m4-cierre-1.mp3',
+  "Soy Yaku Camayoc, ingeniero hidráulico. Necesito su ayuda.": 'assets/voces/presentacion-yaku.mp3',
+  "Tienen todas las claves. Los espero en la Casa Comunal.": 'assets/voces/ruta-6.mp3',
+  "¡Ahora lo recuerdo! El agua se guardaba arriba y bajaba por canales.": 'assets/voces/m1-cierre-1.mp3',
+  "Vamos a la plaza de Lloa.": 'assets/voces/en-cierre-2.mp3',
+  "Ahora podemos comparar: extender un canal o crear un servicio de traslado.": 'assets/voces/m5-cierre-1.mp3',
+  "Pasen, viajeros. Comparemos las dos alternativas.": 'assets/voces/puerta-1.mp3',
+  "La comunidad escuchó su propuesta: extensión de un canal.": 'assets/voces/final-yaku-canal.mp3',
+  "La comunidad escuchó su propuesta: servicio de traslado.": 'assets/voces/final-yaku-traslado.mp3',
+  "Gracias, viajeros. Su propuesta ayudará a Lloa.": 'assets/voces/final-comun-1.mp3',
+  "¡Soy K'inich! Te daré energía y pistas.": 'assets/voces/presentacion-kinich.mp3',
+  "¡Te espero en el camino de la cosecha!": 'assets/voces/ruta-2.mp3',
+  "¡Ahora a mover la cosecha! Te espero en el camino.": 'assets/voces/m2-cierre-2.mp3',
+  "¡Hola! Mover la cosecha cuesta. Descubramos por qué con la ley de Newton.": 'assets/voces/m3-inicio-1.mp3',
+  "Más sacos, más masa: se necesita más fuerza.": 'assets/voces/m3-destello-1.mp3',
+  "En la subida influyen la gravedad, la inclinación y la fricción.": 'assets/voces/m3-destello-2.mp3',
+  "De aquí salen los sacos hacia la recolección.": 'assets/voces/m3-destello-3.mp3',
+  "Mi regla favorita: F = m · a. Fuerza en newtons, masa en kilogramos.": 'assets/voces/m3-destello-4.mp3',
+  "¡Excelente! A más carga, más fuerza.": 'assets/voces/m3-cierre-1.mp3',
+  "¡Si la cosecha llega al mercado, el esfuerzo de las familias vale la pena!": 'assets/voces/final-traslado-1.mp3',
+};
+
 const SABIAS = [
   'En Ecuador, cada persona consume en promedio 26 kg de papa al año.',
   'Los pueblos andinos regaban las laderas con reservorios, canales de piedra y andenes.',
@@ -697,6 +754,7 @@ const Sonido = {
   },
   alternar() {
     S.sonido = !S.sonido; guardar();
+    if (!S.sonido) callar();
     if (S.sonido) { this.iniciar(); this.ctx?.resume(); }
     actualizarHud();
   },
@@ -714,6 +772,16 @@ function ponerFondo(nombre) {
   oculto.classList.add('visible'); visible.classList.remove('visible');
 }
 
+/* Reproduce la voz grabada de una línea (si existe y el sonido está activo); una sola voz a la vez */
+const voz = new Audio();
+function decir(texto) {
+  voz.pause();
+  if (!S.sonido || !VOCES[texto]) return;
+  voz.src = VOCES[texto]; voz.currentTime = 0;
+  voz.play().catch(() => {});
+}
+const callar = () => voz.pause();
+
 /* Mama Quilla flota en el cielo cuando narra */
 function mostrarNarradora(ver) { $('#narradora').classList.toggle('visible', ver); }
 const hablando = si => ['#dialogo', '#narradora', '.escenario'].forEach(sel => document.querySelector(sel)?.classList.toggle('hablando', si));
@@ -724,7 +792,7 @@ let transicionando = false;
 async function ir(pantalla, { guardarEstado = true } = {}) {
   if (transicionando) return;
   transicionando = true;
-  mostrarNarradora(false);
+  mostrarNarradora(false); callar();
   const cortina = $('#cortina');
   cortina.classList.add('activa');
   await esperar(reducirMovimiento ? 0 : 320);
@@ -817,10 +885,11 @@ async function dialogo(lineas) {
     mostrarNarradora(quien === 'quilla');
     const retrato = $('#dialogo-retrato');
     retrato.classList.remove('entra'); void retrato.offsetWidth; retrato.classList.add('entra');
+    decir(frase);
     await escribir(texto, frase, seguir);
   }
   caja.classList.remove('abierto');
-  mostrarNarradora(false);
+  mostrarNarradora(false); callar();
   await esperar(reducirMovimiento ? 0 : 200);
   caja.hidden = true;
 }
@@ -987,6 +1056,7 @@ PANTALLAS.personajes = async main => {
     $('.escenario-ref', nodo).textContent = p.ref;
     $('.escenario-rol', nodo).textContent = `${p.rol}. ${p.personalidad}`;
     nodo.querySelectorAll('.cine-puntos span').forEach((s, j) => s.classList.toggle('activo', j === k));
+    decir(frase);
     await escribir($('.escenario-frase', nodo), frase, $('#pres-seguir', nodo), k + 1 < PRESENTACION.length ? 'Siguiente' : 'Abrir el mapa', nodo);
   }
   if (nodo.isConnected) ir('mapa');
@@ -1419,6 +1489,7 @@ RETOS.explorar = (reto, ctx) => {
     Sonido.clic();
     b.classList.add('visto');
     $('p', nota).innerHTML = `<b>${p.nombre}</b>${p.texto}`;
+    decir(p.texto);
     nota.classList.remove('entra'); void nota.offsetWidth; nota.classList.add('entra');
     if (vistos.has(b.dataset.k)) return;
     vistos.add(b.dataset.k); contar();
