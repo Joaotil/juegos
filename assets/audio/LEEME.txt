@@ -1,9 +1,9 @@
-Audio del reto de Inglés
-========================
-Si graban el mensaje en inglés con su propia voz:
-1. Guarden el archivo aquí (por ejemplo: mensaje-ingles.mp3).
-2. En script.js, busquen "audio: ''" dentro del reto de Inglés y escriban la ruta:
-   audio: 'assets/audio/mensaje-ingles.mp3',
-3. El guion que deben leer está en el mismo reto, en la propiedad "guion".
+Audios del reto de Inglés
+=========================
+Cada pregunta tiene su propio audio: pregunta-3.m4a ... pregunta-8.m4a.
 
-Si no hay grabación, el juego lee el guion con la voz del navegador.
+Para agregar una pregunta nueva (por ejemplo, la 1 o la 2):
+1. Guarden su audio aquí con el nombre pregunta-1.m4a (o .mp3).
+2. En script.js, dentro del reto de Inglés (tipo 'escucha'), agreguen una línea
+   en «preguntas» con: numero, audio, pregunta, opciones y correcta
+   (0 = opción a, 1 = opción b, 2 = opción c, 3 = opción d).

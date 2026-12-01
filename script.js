@@ -41,7 +41,7 @@ const MAPA_DIALOGOS = [
   ['kinich',  '¡Ya sabemos dónde crece bien la papa! Pero ¿cómo movemos la cosecha? Te espero en el camino.'],
   ['yuknoom', 'Fuerza y masa, entendidas. Ahora hagamos cuentas: terreno, pendiente y producción. Ven a las parcelas.'],
   ['siyaj',   'Alguien transmite desde la antena del cerro. ¡Vamos a escuchar el mensaje!'],
-  ['siyaj',   'El mensaje habla del transporte hasta Quito. Vamos a la plaza de Lloa.'],
+  ['siyaj',   'Los mensajes hablan de vender y transportar la papa. Vamos a la plaza de Lloa.'],
   ['yaku',    'Tienen todas las claves. Los espero en la Casa Comunal: la comunidad debe decidir.'],
   ['quilla',  'La comunidad ya tomó su decisión. Puedes revisar tu bitácora o volver a jugar.'],
 ];
@@ -61,7 +61,7 @@ const EVIDENCIAS = {
   m4: { materia: 'Matemáticas',    texto: 'Un terreno con 22 % de pendiente produjo 29,17 % menos que uno con 8 % (la pendiente no es necesariamente la única causa).' },
   m5: { materia: 'Matemáticas',    texto: 'Las cosechas varían: media de 20 t/ha y rango de 10 t/ha.' },
   m6: { materia: 'Matemáticas',    texto: 'Con terrazas y conservación del suelo, 20 ha pueden llegar a 390 t de papa.' },
-  i1: { materia: 'Inglés',         texto: '“Our potato fields are far from the markets”: los campos de papa están lejos de los mercados.' },
+  i1: { materia: 'Inglés',         texto: '“Transport cost can raise prices”: la distancia a los mercados puede subir el precio de la papa.' },
   e1: { materia: 'Emprendimiento', texto: 'Lloa vive de la agricultura, pero sus productores tienen poco acceso a mercados directos.' },
   e2: { materia: 'Emprendimiento', texto: 'Llevar 8 t de papa de Lloa a Quito cuesta 1.440 $ (0,18 $ por kilogramo, en dos viajes de 720 $).' },
   e4: { materia: 'Emprendimiento', texto: 'Vendiendo 30 t a 480 $ cada una: ingreso de 14.400 $, costo de 7.800 $ y ganancia de 6.600 $.' },
@@ -210,7 +210,7 @@ const MISIONES = [
     ],
     recompensa: {
       clave: 'es el corazón',
-      pista: 'Suelo para la papa: volcánico, pH 6,4–6,7 y mucha materia orgánica. Te servirá para entender el mensaje de radio.',
+      pista: 'Suelo para la papa: volcánico, pH 6,4–6,7 y mucha materia orgánica. Te servirá para la antena del cerro.',
       objeto: { nombre: 'Bolsa de semillas de Ixkik', desc: 'Semillas guardadas con cuidado por la guardiana.' },
       evidencias: ['b1', 'b2', 'b3'],
     },
@@ -396,34 +396,38 @@ const MISIONES = [
     id: 'en', numero: 'Reto auditivo', materia: 'Inglés', titulo: 'Mensaje desde la antena', lugar: 'Antena del cerro',
     fondo: 'antena', icono: 'ingles', guia: 'siyaj', mapa: { x: 80, y: 26 },
     intro: [
-      ['siyaj',  'La antena capta un mensaje de radio de los agricultores de Lloa. ¡Está en inglés!'],
-      ['quilla', 'Escúchalo con atención: trae un dato que necesitarás en la plaza del mercado.'],
+      ['siyaj',  'La antena capta mensajes de radio de los agricultores de Lloa. ¡Están en inglés!'],
+      ['quilla', 'Escucha cada mensaje con atención: traen ideas que necesitarás en la plaza del mercado.'],
     ],
     retos: [
       {
         tipo: 'escucha', titulo: 'Listen to the farmers of Lloa',
-        instruccion: 'Pulsa «Escuchar» (puedes repetirlo y bajar la velocidad). Luego responde las preguntas en inglés.',
-        /* Si grabas el audio real, guárdalo en assets/audio/ y escribe aquí su ruta,
-           por ejemplo 'assets/audio/mensaje-ingles.mp3'. Si queda vacío, el juego
-           lee el guion en inglés con la voz del navegador. */
-        audio: '',
-        guion: 'Hello, travelers. This is a message from the farmers of Lloa. Our potato fields are far from the markets, and transportation is difficult. Potatoes grow well in volcanic soil with a lot of organic matter. Some of our land has a slope of thirty percent, so we need terraces to protect the soil. One hectare can produce about twenty-two tons of potatoes. But transport from Lloa to Quito costs zero point eighteen dollars per kilogram. Please, help Yaku Camayoc find a solution.',
+        instruccion: 'Escucha cada audio y elige la respuesta correcta. Puedes repetirlo las veces que quieras.',
+        // Cada pregunta tiene su propio audio en assets/audio/. Las preguntas 1 y 2 se agregan cuando tengan sus opciones.
         preguntas: [
-          { tipo: 'opcion', pregunta: 'What type of soil is good for growing potatoes in Lloa?', opciones: ['Volcanic soil with a lot of organic matter', 'Sandy soil with no organic matter', 'Soil that is always under water'], correcta: 0 },
-          { tipo: 'opcion', pregunta: 'How does the slope of the land affect potato production?', opciones: ['Slopes make potatoes grow faster', 'Farmers need terraces to protect the soil', 'The slope has no effect'], correcta: 1 },
-          { tipo: 'numero', pregunta: 'How many tons of potatoes can farmers produce per hectare?', respuesta: 22, unidad: 'tons' },
-          { tipo: 'numero', pregunta: 'How much does transport from Lloa to Quito cost per kilogram?', respuesta: 0.18, unidad: 'dollars' },
+          { numero: 3, audio: 'assets/audio/pregunta-3.m4a', pregunta: 'How can farmers reduce the costs of growing and transporting potatoes?',
+            opciones: ['Sharing transport and buying in bulk', 'Using helicopters for delivery', 'Buying gold tools', 'Wasting water and fuel'], correcta: 0 },
+          { numero: 4, audio: 'assets/audio/pregunta-4.m4a', pregunta: 'How can farmers work together to sell their potatoes?',
+            opciones: ['Refusing to trade', 'Forming a group to sell together', 'Hiding potatoes in caves'], correcta: 1 },
+          { numero: 5, audio: 'assets/audio/pregunta-5.m4a', pregunta: 'How does living far from farms affect potato production in Lloa?',
+            opciones: ['It makes it faster every day', 'It lowers all costs to zero', 'It makes travel and work harder'], correcta: 2 },
+          { numero: 6, audio: 'assets/audio/pregunta-6.m4a', pregunta: 'What problems do farmers have when there is no public transportation?',
+            opciones: ['Faster trips to town', 'Hard travel and higher costs', 'Free buses every hour'], correcta: 1 },
+          { numero: 7, audio: 'assets/audio/pregunta-7.m4a', pregunta: 'Can potatoes grow in remote areas of Lloa?',
+            opciones: ['Yes, with good soil and care', 'No, never at all', 'Only inside freezers'], correcta: 0 },
+          { numero: 8, audio: 'assets/audio/pregunta-8.m4a', pregunta: 'How does distance from markets affect the price of potatoes?',
+            opciones: ['It makes them always free', 'It has zero effect', 'Transport cost can raise prices'], correcta: 2 },
         ],
-        ayuda: 'Escucha a velocidad lenta. Las respuestas aparecen en el mismo orden que las preguntas.',
+        ayuda: 'Vuelve a escuchar el audio: las opciones se dicen en el mismo orden en que aparecen.',
       },
     ],
     cierre: [
-      ['siyaj', 'Great job! El mensaje nos dio la tarifa de transporte de Lloa a Quito: 0,18 dólares por kilogramo.'],
-      ['yaku',  'Ese dato es clave. Vamos a la plaza: allí se decide si la papa llega o no al mercado.'],
+      ['siyaj', 'Great job! Los agricultores nos dieron ideas: trabajar juntos, compartir el transporte y cuidar los costos.'],
+      ['yaku',  'Y que la distancia encarece la papa. Vamos a la plaza: allí se decide si la papa llega o no al mercado.'],
     ],
     recompensa: {
       clave: 'a nuestra',
-      pista: 'Tarifa de transporte Lloa–Quito: 0,18 $ por kilogramo. Úsala en la plaza.',
+      pista: 'Compartir el transporte y vender en grupo reduce costos; la distancia puede subir el precio de la papa.',
       objeto: { nombre: 'Radio de la antena', desc: 'Capta mensajes de los agricultores de Lloa.' },
       evidencias: ['i1'],
     },
@@ -436,7 +440,7 @@ const MISIONES = [
     intro: [
       ['siyaj',   'Esta es la plaza de Lloa. La cosecha existe... pero llegar al mercado es otra historia.'],
       ['yaku',    'Debemos entender cómo se vende la papa: costos, mercados y ganancias.'],
-      ['yuknoom', 'Usa tus pistas. La tarifa del mensaje de radio te servirá.'],
+      ['yuknoom', 'Usa tus pistas: lo que escuchaste en la antena te servirá.'],
     ],
     retos: [
       {
@@ -472,7 +476,7 @@ const MISIONES = [
       },
       {
         tipo: 'numero', titulo: 'El costo del traslado', quien: 'siyaj',
-        pregunta: 'Cada camión lleva 4 toneladas a Quito. Con la tarifa del mensaje de radio, ¿cuánto cuesta cada viaje y cuánto en total?',
+        pregunta: 'Cada camión lleva 4 toneladas a Quito y el transporte cuesta 0,18 $ por kilogramo. ¿Cuánto cuesta cada viaje y cuánto en total?',
         figura: 'camion',
         campos: [
           { etiqueta: 'Costo por viaje', respuesta: 720, unidad: '$' },
@@ -699,23 +703,10 @@ const Sonido = {
   },
   alternar() {
     S.sonido = !S.sonido; guardar();
-    if (S.sonido) { this.iniciar(); this.ctx?.resume(); } else { window.speechSynthesis?.cancel(); }
+    if (S.sonido) { this.iniciar(); this.ctx?.resume(); }
     actualizarHud();
   },
 };
-
-/* Voz del navegador (audio de inglés si no hay grabación) */
-function hablar(texto, idioma = 'es-ES', velocidad = 1, alTerminar) {
-  if (!('speechSynthesis' in window)) { alTerminar?.(); return false; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(texto);
-  u.lang = idioma; u.rate = velocidad;
-  const voz = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').startsWith(idioma.slice(0, 2)));
-  if (voz) u.voice = voz;
-  u.onend = u.onerror = () => alTerminar?.();
-  speechSynthesis.speak(u);
-  return true;
-}
 
 /* ---------- Fondo con fundido entre escenarios ---------- */
 let fondoActual = null;
@@ -739,7 +730,6 @@ let transicionando = false;
 async function ir(pantalla, { guardarEstado = true } = {}) {
   if (transicionando) return;
   transicionando = true;
-  window.speechSynthesis?.cancel();
   mostrarNarradora(false);
   const cortina = $('#cortina');
   cortina.classList.add('activa');
@@ -1994,59 +1984,29 @@ RETOS.imagen = (reto, ctx) => {
   }));
 };
 
-/* Reto auditivo de inglés */
+/* Reto auditivo de inglés: cada pregunta con su audio arriba y sus opciones abajo */
 RETOS.escucha = (reto, ctx) => {
-  let velocidad = 0.9, sonando = false, audio = null, oyo = false;
-  const caja = html(`<div class="escucha">
-    <div class="reproductor">
-      <button class="btn btn-oro rep-play" type="button">${icono('play')} Escuchar</button>
-      <button class="btn btn-claro rep-lento" type="button" aria-pressed="false">Velocidad lenta</button>
-      <div class="ondas" aria-hidden="true">${'<span></span>'.repeat(12)}</div>
-      <button class="btn btn-texto rep-trans" type="button" hidden>Ver transcripción</button>
-    </div>
-    <p class="transcripcion" hidden>${reto.guion}</p>
-    <ol class="preguntas-ingles">${reto.preguntas.map((p, k) => `<li data-k="${k}"><p>${p.pregunta}</p>${p.tipo === 'opcion'
-      ? `<div class="mini-opciones">${p.opciones.map((o, j) => `<label><input type="radio" name="q${k}" value="${j}"><span>${o}</span></label>`).join('')}</div>`
-      : `<label class="campo campo-unidad"><input type="text" inputmode="decimal" aria-label="${p.pregunta}"><em>${p.unidad}</em></label>`}</li>`).join('')}</ol>
-  </div>`);
+  let bien = 0;
+  const caja = html(`<div class="escucha">${reto.preguntas.map((q, k) => `
+    <section class="escucha-bloque" data-k="${k}">
+      <h4>Question ${q.numero}</h4>
+      <audio controls preload="metadata" src="${q.audio}"></audio>
+      <p class="pregunta">${q.pregunta}</p>
+      <div class="mini-opciones">${q.opciones.map((o, j) => `<button type="button" class="opcion" data-j="${j}"><b>${'abcd'[j]})</b> ${o}</button>`).join('')}</div>
+    </section>`).join('')}</div>`);
   ctx.cuerpo.append(caja);
-  const play = $('.rep-play', caja), trans = $('.rep-trans', caja);
-  const estado = s => { sonando = s; caja.classList.toggle('sonando', s); play.innerHTML = s ? icono('pausa') + ' Detener' : icono('play') + ' Escuchar'; };
-  // Si existe la grabación real en assets/audio se usa; si no, la voz del navegador lee el guion
-  if (reto.audio) {
-    audio = new Audio(); audio.preload = 'auto';
-    audio.addEventListener('ended', () => estado(false));
-    audio.addEventListener('error', () => { audio = null; });
-    audio.src = reto.audio;
-  }
-  if (!('speechSynthesis' in window)) trans.hidden = false;
-  play.addEventListener('click', () => {
-    Sonido.iniciar();
-    if (sonando) { audio?.pause(); window.speechSynthesis?.cancel(); estado(false); return; }
-    estado(true); oyo = true;
-    if (audio && audio.readyState > 0) { audio.playbackRate = velocidad; audio.currentTime = 0; audio.play().catch(() => estado(false)); }
-    else if (!hablar(reto.guion, 'en-US', velocidad, () => estado(false))) { estado(false); trans.hidden = false; aviso('Tu navegador no puede reproducir el audio: usa la transcripción.', 'error', 'ayuda'); }
-  });
-  $('.rep-lento', caja).addEventListener('click', e => {
-    velocidad = velocidad === 0.9 ? 0.65 : 0.9;
-    e.currentTarget.setAttribute('aria-pressed', velocidad < 0.9);
-    if (audio) audio.playbackRate = velocidad;
-  });
-  trans.addEventListener('click', () => { $('.transcripcion', caja).hidden = false; trans.hidden = true; });
-  botonComprobar(ctx, () => {
-    let malos = 0;
-    reto.preguntas.forEach((p, k) => {
-      const li = caja.querySelector(`li[data-k="${k}"]`);
-      const ok = p.tipo === 'opcion'
-        ? +(li.querySelector('input:checked')?.value ?? -1) === p.correcta
-        : aceptaNumero(li.querySelector('input').value, p.respuesta);
-      li.classList.toggle('mal', !ok); li.classList.toggle('ok', ok);
-      if (!ok) malos++;
-    });
-    if (!malos) { audio?.pause(); window.speechSynthesis?.cancel(); ctx.resuelto(); return; }
-    ctx.mal(oyo ? `${malos} respuesta${malos > 1 ? 's' : ''} por revisar. Escucha otra vez.` : 'Primero escucha el mensaje.');
-    if (ctx.fallos >= 2 || !('speechSynthesis' in window)) trans.hidden = !$('.transcripcion', caja).hidden;
-  });
+  // Solo suena un audio a la vez
+  caja.querySelectorAll('audio').forEach(a => a.addEventListener('play', () => caja.querySelectorAll('audio').forEach(o => o !== a && o.pause())));
+  caja.querySelectorAll('.opcion').forEach(b => b.addEventListener('click', () => {
+    const bloque = b.closest('.escucha-bloque'), q = reto.preguntas[bloque.dataset.k];
+    if (+b.dataset.j === q.correcta) {
+      b.classList.add('ok'); bloque.classList.add('ok');
+      bloque.querySelectorAll('.opcion').forEach(x => x.disabled = true);
+      Sonido.clic();
+      ctx.feedback.className = 'reto-feedback ok'; ctx.feedback.textContent = `Correct! (${++bien} / ${reto.preguntas.length})`;
+      if (bien === reto.preguntas.length) { caja.querySelectorAll('audio').forEach(a => a.pause()); ctx.resuelto(); }
+    } else { b.classList.add('mal'); b.disabled = true; ctx.mal('Not quite. Listen again!'); }
+  }));
 };
 
 /* ---------------------------------------------------------------------
@@ -2214,7 +2174,7 @@ function solucionHTML(reto) {
     case 'camiones': return lista([`<b>${reto.sacos / reto.camiones} sacos</b> (toneladas) en cada camión`]);
     case 'equilibrio': return lista([`x = <b>${reto.objetivo} t</b> (480 × 8 = 180 × 8 + 2.400 = 3.840 $)`]);
     case 'imagen': return lista(reto.pasos.map(id => reto.puntos.find(p => p.id === id).etiqueta));
-    case 'escucha': return `<p><i>${reto.guion}</i></p>` + lista(reto.preguntas.map(q => `${q.pregunta} → <b>${q.tipo === 'opcion' ? q.opciones[q.correcta] : fmt(q.respuesta) + ' ' + q.unidad}</b>`));
+    case 'escucha': return lista(reto.preguntas.map(q => `Question ${q.numero}: ${q.pregunta} → <b>${'abcd'[q.correcta]}) ${q.opciones[q.correcta]}</b>`));
     default: return '';
   }
 }
@@ -2340,6 +2300,5 @@ console.assert(!aceptaNumero('', 0) && !aceptaNumero('13', 13.5) && aceptaNumero
 
 if (MODO_DEMO) document.body.append(html('<div class="marca-demo" aria-hidden="true">Versión de demostración</div>'));
 if (MODO_REVISION) { document.body.classList.add('revision'); $('.hud-marca span').textContent = 'Misión Lloa · Revisión'; }
-document.addEventListener('visibilitychange', () => { if (document.hidden) window.speechSynthesis?.cancel(); });
 document.addEventListener('pointerdown', () => Sonido.iniciar(), { once: true });
 ir('inicio', { guardarEstado: false });
