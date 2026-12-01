@@ -47,7 +47,7 @@ const DIALOGOS = {
   apertura: [
     { quien: 'killa', texto: '¡Hola, guardianes! Me llamo Killa y soy comentarista en la radio comunitaria de Lloa: cuento lo que pasa en nuestras parcelas.' },
     { quien: 'rumi', texto: 'Y yo soy Rumi. Siembro quinua en las parcelas altas desde que era niño, como mis padres y mis abuelos.' },
-    { quien: 'killa', texto: 'Soy Killa y necesito su ayuda. En Lloa, el agua es el hilo que sostiene nuestra quinua… y ese hilo se está rompiendo.' },
+    { quien: 'killa', texto: 'Necesito su ayuda. En Lloa, el agua es el hilo que sostiene nuestra quinua… y ese hilo se está rompiendo.' },
     { quien: 'killa', texto: 'El canal principal está bloqueado: tierra, piedras y maleza cerraron su paso. Nuestras parcelas altas tienen poca agua para regar la quinua; los cultivos sufren y hay que actuar pronto.' },
     { quien: 'killa', texto: 'Si repartimos el agua sin analizar evidencias, unas familias recibirán suficiente y otras casi nada. Antes de decidir, debemos comparar alternativas.' },
     { quien: 'killa', texto: '¿Nos ayudan a tomar una decisión justa? Desde hoy ustedes son los guardianes de la quinua. Rumi nos espera con la primera misión.' },
@@ -180,6 +180,18 @@ const MISIONES = [
             ],
             pista: 'Toquen cada obstáculo del canal para retirarlo.',
             explicacion: '¡Tramo despejado! El agua vuelve a correr gracias al trabajo de todos.',
+          },
+          {
+            tipo: 'opcion',
+            enunciado: 'En la cosmovisión andina, el agua no era solo un recurso para regar. ¿Qué función cultural tenía?',
+            opciones: [
+              { texto: 'Era solo un recurso para regar los andenes.', porque: 'Además del riego, el agua tenía un significado espiritual para los pueblos andinos.' },
+              { texto: 'Funciona como una deidad principal dadora de vida (Citua).', correcta: true },
+              { texto: 'Representaba un peligro que debía evitarse.', porque: 'En la cosmovisión andina el agua se veneraba, no se temía.' },
+              { texto: 'Servía para marcar el límite entre pueblos enemigos.', porque: 'Piensen en las ceremonias que se celebraban en los ríos.' },
+            ],
+            pista: 'Recuerden la ceremonia de noviembre en la que toda la población acudía a los ríos.',
+            explicacion: 'El agua era venerada como una deidad principal dadora de vida y purificación. En la Citua, en noviembre, la población acudía a los ríos para purificarse.',
           },
           {
             tipo: 'relacion',
