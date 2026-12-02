@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yaku Ñan · El secreto de las acequias — Escape Room Misión Lloa</title>
+  <meta name="description" content="Escape room educativo: ayuda a la comunidad de Lloa a recuperar sus acequias y salvar la quinua.">
+  <meta name="theme-color" content="#2f4a2b">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6C50 6 86 50 86 68a36 36 0 0 1-72 0C14 50 50 6 50 6z' fill='%236fa9c4'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="app">
+
+  <!-- Fondo de escenario (paisaje SVG que cambia por escena) -->
+  <div id="bg" class="bg" aria-hidden="true"></div>
+
+  <!-- ================= HUD ================= -->
+  <header id="hud" class="hud" hidden>
+    <div class="hud-brand" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M50 6C50 6 86 50 86 68a36 36 0 0 1-72 0C14 50 50 6 50 6z" fill="#6fa9c4" stroke="#2f6a88" stroke-width="5"/></svg>
+      <span>Yaku Ñan</span>
+    </div>
+    <div class="hud-obj">
+      <span class="hud-obj-label">Objetivo</span>
+      <span id="hud-obj" class="hud-obj-text">—</span>
+    </div>
+    <div class="hud-progress" title="Evidencias conseguidas">
+      <div class="hud-bar"><div id="hud-bar-fill" class="hud-bar-fill"></div></div>
+      <span id="hud-count" class="hud-count">0/6</span>
+    </div>
+    <nav class="hud-actions" aria-label="Controles del juego">
+      <button id="btn-hint" class="icon-btn" type="button" aria-label="Solicitar pista" title="Solicitar pista" disabled>
+        <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
+        <span class="icon-btn-label">Pista</span>
+      </button>
+      <button id="btn-map" class="icon-btn" type="button" aria-label="Volver al mapa" title="Volver al mapa">
+        <svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>
+        <span class="icon-btn-label">Mapa</span>
+      </button>
+      <button class="icon-btn js-sound" type="button" aria-label="Sonido" title="Activar o silenciar sonido">
+        <svg class="snd-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <svg class="snd-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9l5 6M22 9l-5 6"/></svg>
+      </button>
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="Pausa" title="Pausa">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="screens">
+
+    <!-- ================= INICIO ================= -->
+    <section id="screen-start" class="screen" aria-labelledby="start-title">
+      <button class="icon-btn js-sound floating-sound" type="button" aria-label="Sonido" title="Activar o silenciar sonido">
+        <svg class="snd-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <svg class="snd-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9l5 6M22 9l-5 6"/></svg>
+      </button>
+      <div class="start-card">
+        <p class="eyebrow">Escape room · Misión Lloa</p>
+        <h1 id="start-title" class="title">
+          <span class="title-main">Yaku Ñan</span>
+          <span class="title-sub">El secreto de las acequias</span>
+        </h1>
+        <p class="start-tag">Guardianes de la Quinua</p>
+        <p class="start-desc">En las montañas de Lloa, Pichincha, el agua ya no llega a los campos de quinua. La acequia está obstruida y la comunidad necesita tu ayuda: supera seis misiones, reúne las evidencias del cuaderno comunitario y decide cómo salvar el agua.</p>
+        <div class="start-actions">
+          <button id="btn-start" class="btn btn-primary btn-big" type="button">Comenzar misión</button>
+          <button id="btn-continue" class="btn btn-primary btn-big" type="button" hidden>Continuar misión</button>
+          <button id="btn-new" class="btn btn-ghost" type="button" hidden>Nueva partida</button>
+        </div>
+        <p class="start-meta">3.º de Bachillerato General Unificado · Lloa, Pichincha, Ecuador</p>
+      </div>
+    </section>
+
+    <!-- ================= REGISTRO ================= -->
+    <section id="screen-register" class="screen" aria-labelledby="reg-title" hidden>
+      <form id="form-register" class="paper paper-narrow" novalidate>
+        <p class="eyebrow">Registro de guardianes</p>
+        <h2 id="reg-title" class="h2">¿Quiénes ayudarán a la comunidad?</h2>
+        <label class="field">
+          <span>Nombre del equipo</span>
+          <input id="in-team" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: Guardianes del Pichincha" required>
+        </label>
+        <label class="field">
+          <span>Integrantes <small>(opcional, uno por línea)</small></span>
+          <textarea id="in-players" rows="4" maxlength="400" placeholder="Nombre y apellido"></textarea>
+        </label>
+        <p id="reg-error" class="form-error" role="alert"></p>
+        <div class="row-end">
+          <button class="btn btn-primary" type="submit">Aceptar la misión</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= INTRODUCCIÓN ================= -->
+    <section id="screen-intro" class="screen" aria-labelledby="intro-title" hidden>
+      <div class="intro-card">
+        <p class="eyebrow">Capítulo I</p>
+        <h2 id="intro-title" class="h2">El problema comienza</h2>
+        <div id="intro-lines" class="intro-lines"></div>
+        <button id="btn-intro-next" class="btn btn-primary" type="button">Conocer a la comunidad</button>
+      </div>
+    </section>
+
+    <!-- ================= PERSONAJES ================= -->
+    <section id="screen-characters" class="screen" aria-labelledby="chars-title" hidden>
+      <div class="chars-wrap">
+        <p class="eyebrow">Los habitantes de Lloa</p>
+        <h2 id="chars-title" class="h2">Conoce a la comunidad</h2>
+        <ul id="chars-grid" class="chars-grid"></ul>
+        <div class="row-center">
+          <button id="btn-chars-next" class="btn btn-primary" type="button">Ir a la acequia</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HISTORIA (diálogos) ================= -->
+    <section id="screen-story" class="screen" aria-label="Escena de la acequia" hidden></section>
+
+    <!-- ================= MAPA ================= -->
+    <section id="screen-map" class="screen" aria-labelledby="map-title" hidden>
+      <div class="map-layout">
+        <div class="map-frame">
+          <h2 id="map-title" class="sr-only">Mapa del recorrido de la acequia</h2>
+          <div id="map-wrap" class="map-wrap"></div>
+        </div>
+        <aside class="paper map-side">
+          <p class="eyebrow">Cuaderno comunitario</p>
+          <h3 class="h3">Registros de la misión</h3>
+          <ol id="mission-list" class="mission-list"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= MISIÓN ================= -->
+    <section id="screen-mission" class="screen" aria-labelledby="mis-title" hidden>
+      <div class="mission-layout">
+        <div class="mission-head">
+          <span id="mis-badge" class="mis-badge">Misión 1</span>
+          <div>
+            <p id="mis-subject" class="eyebrow">Historia</p>
+            <h2 id="mis-title" class="h2">—</h2>
+          </div>
+          <ol id="stage-dots" class="stage-dots" aria-label="Etapas"></ol>
+        </div>
+        <div id="stage" class="paper stage" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <!-- ================= EVIDENCIA ================= -->
+    <section id="screen-reward" class="screen" aria-labelledby="rw-title" hidden>
+      <div class="reward">
+        <div id="rw-lock" class="lock" aria-hidden="true">
+          <svg viewBox="0 0 100 120"><path class="shackle" d="M28 52V34a22 22 0 0 1 44 0v18" fill="none" stroke="#8a6a2a" stroke-width="10" stroke-linecap="round"/><rect x="14" y="50" width="72" height="62" rx="12" fill="#d9a93a" stroke="#8a6a2a" stroke-width="4"/><circle cx="50" cy="76" r="8" fill="#5a4214"/><rect x="46" y="80" width="8" height="18" rx="3" fill="#5a4214"/></svg>
+        </div>
+        <article id="rw-card" class="evidence-card">
+          <p class="eyebrow" id="rw-eyebrow">Evidencia 1 de 6</p>
+          <h2 id="rw-title" class="h2">—</h2>
+          <p id="rw-text" class="ev-text">—</p>
+          <p id="rw-subject" class="ev-subject">—</p>
+        </article>
+        <button id="btn-reward-next" class="btn btn-primary" type="button" hidden>Continuar</button>
+      </div>
+    </section>
+
+    <!-- ================= DECISIÓN FINAL ================= -->
+    <section id="screen-final" class="screen" aria-labelledby="fin-title" hidden>
+      <div class="mission-layout">
+        <div class="mission-head">
+          <span class="mis-badge mis-badge-gold">Final</span>
+          <div>
+            <p class="eyebrow">La decisión</p>
+            <h2 id="fin-title" class="h2">El futuro de las acequias</h2>
+          </div>
+          <ol id="final-dots" class="stage-dots" aria-label="Pasos"></ol>
+        </div>
+        <div id="final-stage" class="paper stage" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <!-- ================= VICTORIA ================= -->
+    <section id="screen-victory" class="screen" aria-labelledby="vic-title" hidden>
+      <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+      <div class="victory paper">
+        <p class="eyebrow">¡Misión cumplida!</p>
+        <h2 id="vic-title" class="title-victory">El agua vuelve a los campos de quinua</h2>
+        <p id="vic-team" class="vic-team"></p>
+        <p class="vic-motto">«¡El agua es vida, cuidarla es responsabilidad de todos!»</p>
+        <div class="vic-grid">
+          <div>
+            <h3 class="h3">Evidencias reunidas</h3>
+            <ol id="vic-list" class="vic-list"></ol>
+          </div>
+          <div>
+            <h3 class="h3">Decisión de la comunidad</h3>
+            <div id="vic-decision" class="vic-decision"></div>
+            <dl id="vic-stats" class="vic-stats"></dl>
+          </div>
+        </div>
+        <div class="row-center">
+          <button id="btn-vic-map" class="btn btn-ghost" type="button">Ver el mapa</button>
+          <button id="btn-replay" class="btn btn-primary" type="button">Volver a jugar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DIÁLOGO ================= -->
+  <div id="dialog" class="dialog" hidden>
+    <div class="dialog-box" role="dialog" aria-modal="false" aria-labelledby="dlg-name" aria-describedby="dlg-text">
+      <div id="dlg-portrait" class="dlg-portrait"></div>
+      <div class="dlg-body">
+        <p id="dlg-name" class="dlg-name">—</p>
+        <p id="dlg-text" class="dlg-text" aria-live="polite"></p>
+      </div>
+      <div class="dlg-controls">
+        <button id="dlg-skip" class="btn btn-link" type="button">Saltar</button>
+        <button id="dlg-next" class="btn btn-primary btn-small" type="button">Siguiente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PAUSA ================= -->
+  <div id="pause" class="overlay" hidden>
+    <div class="paper paper-narrow modal-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <h2 id="pause-title" class="h2">Pausa</h2>
+      <p class="muted">Tu progreso se guarda automáticamente en este navegador.</p>
+      <div class="stack">
+        <button id="pz-resume" class="btn btn-primary" type="button">Reanudar</button>
+        <button id="pz-map" class="btn btn-ghost" type="button">Ir al mapa</button>
+        <button id="pz-sound" class="btn btn-ghost js-sound-text" type="button">Sonido: activado</button>
+        <button id="pz-reset" class="btn btn-danger" type="button">Reiniciar partida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL ================= -->
+  <div id="modal" class="overlay" hidden>
+    <div class="paper paper-narrow modal-card" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+      <h2 id="modal-title" class="h2">—</h2>
+      <div id="modal-text" class="modal-text"></div>
+      <div class="row-end">
+        <button id="modal-cancel" class="btn btn-ghost" type="button">Cancelar</button>
+        <button id="modal-ok" class="btn btn-primary" type="button">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mist" class="mist-veil" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

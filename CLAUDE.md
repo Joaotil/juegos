@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The repository is nearly empty: `README.md` (contains only `# juegos`) is the only tracked file. There is no source code, package manifest, build, lint or test setup yet, so no commands are documented. Add them here once they exist.
+`escape-room-lloa/` is a static HTML/CSS/vanilla-JS educational escape room ("Yaku Ñan", Lloa irrigation canals and quinoa). No build, package manifest or test runner: open `escape-room-lloa/index.html` directly (works from `file://`). Content lives in `js/data.js`, SVG art in `js/art.js`, engine in `js/game.js`; see `escape-room-lloa/README.md`.
 
 ## Design rule
 
