@@ -63,56 +63,16 @@
           <span class="title-sub">El secreto de las acequias</span>
         </h1>
         <p class="start-tag">Guardianes de la Quinua</p>
-        <p class="start-desc">En las montañas de Lloa, Pichincha, el agua ya no llega a los campos de quinua. La acequia está obstruida y la comunidad necesita tu ayuda: supera seis misiones, reúne las evidencias del cuaderno comunitario y decide cómo salvar el agua.</p>
+        <p id="review-badge" class="review-badge" hidden>Modo revisión · todas las respuestas visibles</p>
+        <p class="start-desc">El agua ya no llega a los campos de quinua de Lloa. Supera seis misiones llenas de juegos, reúne las evidencias del cuaderno comunitario y salva la acequia.</p>
         <div class="start-actions">
           <button id="btn-start" class="btn btn-primary btn-big" type="button">Comenzar misión</button>
           <button id="btn-continue" class="btn btn-primary btn-big" type="button" hidden>Continuar misión</button>
           <button id="btn-new" class="btn btn-ghost" type="button" hidden>Nueva partida</button>
         </div>
-        <p class="start-meta">3.º de Bachillerato General Unificado · Lloa, Pichincha, Ecuador</p>
+        <p class="start-meta">Lloa · Pichincha · Ecuador</p>
       </div>
-    </section>
-
-    <!-- ================= REGISTRO ================= -->
-    <section id="screen-register" class="screen" aria-labelledby="reg-title" hidden>
-      <form id="form-register" class="paper paper-narrow" novalidate>
-        <p class="eyebrow">Registro de guardianes</p>
-        <h2 id="reg-title" class="h2">¿Quiénes ayudarán a la comunidad?</h2>
-        <label class="field">
-          <span>Nombre del equipo</span>
-          <input id="in-team" type="text" maxlength="40" autocomplete="off" placeholder="Ej.: Guardianes del Pichincha" required>
-        </label>
-        <label class="field">
-          <span>Integrantes <small>(opcional, uno por línea)</small></span>
-          <textarea id="in-players" rows="4" maxlength="400" placeholder="Nombre y apellido"></textarea>
-        </label>
-        <p id="reg-error" class="form-error" role="alert"></p>
-        <div class="row-end">
-          <button class="btn btn-primary" type="submit">Aceptar la misión</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- ================= INTRODUCCIÓN ================= -->
-    <section id="screen-intro" class="screen" aria-labelledby="intro-title" hidden>
-      <div class="intro-card">
-        <p class="eyebrow">Capítulo I</p>
-        <h2 id="intro-title" class="h2">El problema comienza</h2>
-        <div id="intro-lines" class="intro-lines"></div>
-        <button id="btn-intro-next" class="btn btn-primary" type="button">Conocer a la comunidad</button>
-      </div>
-    </section>
-
-    <!-- ================= PERSONAJES ================= -->
-    <section id="screen-characters" class="screen" aria-labelledby="chars-title" hidden>
-      <div class="chars-wrap">
-        <p class="eyebrow">Los habitantes de Lloa</p>
-        <h2 id="chars-title" class="h2">Conoce a la comunidad</h2>
-        <ul id="chars-grid" class="chars-grid"></ul>
-        <div class="row-center">
-          <button id="btn-chars-next" class="btn btn-primary" type="button">Ir a la acequia</button>
-        </div>
-      </div>
+      <div id="start-cast" class="start-cast" aria-hidden="true"></div>
     </section>
 
     <!-- ================= HISTORIA (diálogos) ================= -->
@@ -185,7 +145,8 @@
       <div class="victory paper">
         <p class="eyebrow">¡Misión cumplida!</p>
         <h2 id="vic-title" class="title-victory">El agua vuelve a los campos de quinua</h2>
-        <p id="vic-team" class="vic-team"></p>
+        <div id="vic-cast" class="vic-cast" aria-hidden="true"></div>
+        <p class="vic-team">¡Gracias, guardián del agua! Salvaste la quinua de Lloa.</p>
         <p class="vic-motto">«¡El agua es vida, cuidarla es responsabilidad de todos!»</p>
         <div class="vic-grid">
           <div>
@@ -208,15 +169,15 @@
 
   <!-- ================= DIÁLOGO ================= -->
   <div id="dialog" class="dialog" hidden>
-    <div class="dialog-box" role="dialog" aria-modal="false" aria-labelledby="dlg-name" aria-describedby="dlg-text">
-      <div id="dlg-portrait" class="dlg-portrait"></div>
-      <div class="dlg-body">
-        <p id="dlg-name" class="dlg-name">—</p>
+    <div class="dlg-stage">
+      <div id="dlg-actor" class="dlg-actor" aria-hidden="true"></div>
+      <div class="dlg-box" role="dialog" aria-modal="false" aria-labelledby="dlg-name" aria-describedby="dlg-text">
+        <p class="dlg-plate"><span id="dlg-name" class="dlg-name">—</span><span id="dlg-role" class="dlg-role"></span></p>
         <p id="dlg-text" class="dlg-text" aria-live="polite"></p>
-      </div>
-      <div class="dlg-controls">
-        <button id="dlg-skip" class="btn btn-link" type="button">Saltar</button>
-        <button id="dlg-next" class="btn btn-primary btn-small" type="button">Siguiente</button>
+        <div class="dlg-controls">
+          <button id="dlg-skip" class="btn btn-link" type="button">Saltar</button>
+          <button id="dlg-next" class="btn btn-primary btn-small" type="button">Siguiente</button>
+        </div>
       </div>
     </div>
   </div>
