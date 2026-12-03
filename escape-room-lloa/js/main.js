@@ -17,7 +17,6 @@
       <h1 class="logo"><span class="logo-drop" aria-hidden="true"></span>${esc(DATA.title)}<em>${esc(DATA.subtitle)}</em></h1>
       <p class="lead">Lloa, Pichincha. El agua ya no alcanza para todas las parcelas de mashua y los turnos de riego generan conflictos. Supera cinco misiones, reúne las llaves y ayuda a la comunidad a decidir un reparto justo del agua.</p>
       <div class="cast">${['killa', 'lucia', 'oscar', 'nicolas'].map(w => `<figure>${Characters.portrait(w)}<figcaption>${esc(DATA.characters[w].name)}</figcaption></figure>`).join('')}</div>
-      <label class="team"><span>Nombre del equipo</span><input type="text" maxlength="40" value="${esc(saved ? S().team : '')}" placeholder="Guardianes del Agua"></label>
       <div class="welcome-actions">
         ${saved ? `<button class="btn btn--primary" data-act="continue">Continuar aventura</button><button class="btn btn--ghost" data-act="new">Nueva partida</button>`
                : `<button class="btn btn--primary btn--big" data-act="new">Comenzar la misión</button>`}
@@ -25,7 +24,6 @@
       <p class="fine">Para 3.º de Bachillerato · Historia · Biología · Física · Matemáticas · Emprendimiento · Inglés</p>`, 'card card--welcome');
     el.querySelector('[data-act]').focus({ preventScroll: true });
     const act = await new Promise(res => el.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => res(b.dataset.act))));
-    const team = el.querySelector('.team input').value.trim();
     Sound.unlock();
     Sound.play('click');
     if (act === 'new') {
@@ -33,7 +31,6 @@
       Game.reset();
       S().muted = muted;
     }
-    if (team) S().team = team;
     Game.save();
     document.body.dataset.screen = 'game';
     $('#hud').hidden = false;
@@ -232,7 +229,7 @@
     const pct = s.maxScore ? Math.round((s.score / s.maxScore) * 100) : 0;
     const rank = pct >= 90 ? 'Guardianes Mayores del Agua' : pct >= 75 ? 'Guardianes del Agua' : pct >= 55 ? 'Aprendices de la Acequia' : 'Caminantes de Lloa';
     const el = await UI.mount(`
-      <p class="eyebrow">Misión cumplida · ${esc(s.team)}</p>
+      <p class="eyebrow">Misión cumplida</p>
       <h1 class="results-title">¡Cada gota cuenta!</h1>
       <p class="rank">${esc(rank)}</p>
       <div class="stats">
@@ -249,7 +246,7 @@
       <div class="welcome-actions"><button class="btn btn--primary" data-act="again">Volver a jugar</button><button class="btn btn--ghost" data-act="copy">Copiar resultados</button></div>`, 'card card--results');
     el.querySelector('[data-act="again"]').addEventListener('click', () => { Game.reset(); document.body.classList.remove('is-victory'); location.reload(); });
     el.querySelector('[data-act="copy"]').addEventListener('click', async e => {
-      const txt = `Guardianes del Agua · ${s.team}\nPuntos: ${s.score}/${s.maxScore} (${pct}%) · Tiempo: ${Game.formatTime(s.elapsed)}\nActa: ${s.acta.criteria.join('; ')}\n${s.acta.text}`;
+      const txt = `Guardianes del Agua · El Agua de Lloa\nPuntos: ${s.score}/${s.maxScore} (${pct}%) · Tiempo: ${Game.formatTime(s.elapsed)}\nActa: ${s.acta.criteria.join('; ')}\n${s.acta.text}`;
       try { await navigator.clipboard.writeText(txt); e.target.textContent = '¡Copiado!'; } catch (_) { UI.toast('No se pudo copiar en este navegador.'); }
     });
   }

@@ -20,7 +20,6 @@ const URL = 'file://' + path.join(__dirname, '..', 'index.html');
   await page.goto(URL);
   await page.waitForSelector('.card--welcome');
   await page.screenshot({ path: `${OUT}/00-bienvenida.png` });
-  await page.fill('.team input', 'Equipo de prueba');
   await page.click('[data-act="new"]');
 
   const shots = new Set();
