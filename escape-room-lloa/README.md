@@ -21,8 +21,8 @@ El progreso se guarda solo en el navegador (LocalStorage). Si recargas la págin
 | Etapa | Asignatura | Recompensa | Mecánicas |
 |---|---|---|---|
 | Introducción | Inglés (Orden 1 de Killa) | — | Diálogos y opción múltiple |
-| Misión 1 · La acequia de los antepasados | Historia | Llave del Orden | Encontrar objetos en el paisaje, ordenar el recorrido del agua, relacionar el glosario, pregunta clave |
-| Misión 2 · Mutaciones de la mashua | Biología | Llave de la Vida | Completar palabras, relacionar tipos de mutación, clasificar diversidad, pregunta clave |
+| Misión 1 · La acequia de los antepasados | Historia | Llave del Orden | Encontrar objetos en el paisaje, ordenar el recorrido del agua, abrir las compuertas por turnos, relacionar el glosario, pregunta clave |
+| Misión 2 · Mutaciones de la mashua | Biología | Llave de la Vida | Completar palabras, memoria de términos (cartas), relacionar tipos de mutación, clasificar diversidad arrastrando tarjetas, pregunta clave |
 | Misión 3 · La fuerza del carrito | Física + Inglés | Llave de la Fuerza | Orden en inglés, dinamómetro, cálculo con los datos del experimento, simulador F = m · a, pregunta clave |
 | Misión 4 · El tiempo justo | Matemáticas + Inglés | Llave del Tiempo Justo | Candado numérico, caudal y volumen, reto en inglés, tabla de turnos proporcional, pregunta clave |
 | Misión 5 · Una solución para todos | Emprendimiento | Sello del Acuerdo | Clasificar bienes y servicios, matriz de necesidades, matriz de viabilidad, pregunta clave |
@@ -55,7 +55,8 @@ escape-room-lloa/
 ├── js/ui.js            Diálogos animados, HUD, recompensas y efectos
 ├── js/challenges.js    Un renderizador por cada tipo de reto
 ├── js/scene.js         Paisajes SVG de Lloa (montañas, nubes, canales, mashua)
-├── js/characters.js    Retratos SVG de Killa, Lucía, Don Óscar y Nicolás
+├── js/characters.js    Retratos y personajes de cuerpo entero (SVG) animados
+├── js/voice.js         Voces de los personajes (síntesis de voz del navegador)
 ├── js/audio.js         Sonidos sintetizados (sin archivos externos)
 ├── js/main.js          Flujo: bienvenida → mapa → misiones → final → resultados
 ├── assets/             Carpeta para imágenes o audios propios (opcional)
@@ -68,7 +69,10 @@ Todo está dibujado con SVG y CSS, y los sonidos se generan con Web Audio. Por e
 
 - **Continuar / Enter / Espacio:** avanzan los diálogos. Un clic durante la animación muestra el texto completo.
 - **Pausa o tecla Esc:** detiene el cronómetro y permite reanudar, volver al inicio o reiniciar.
-- **Sonido:** activa o silencia el ambiente y los efectos.
+- **Sonido:** activa o silencia el ambiente, los efectos y las voces.
+- **🔊 Escuchar otra vez:** repite lo que dice el personaje del reto.
+
+**Voces:** los personajes hablan con la síntesis de voz del navegador. Cada uno tiene su propio tono. La voz exacta depende de las voces instaladas en el equipo; Chrome y Edge suelen tener más voces en español.
 - **💡 Pista:** muestra ayudas progresivas (restan puntos).
 
 El juego respeta la preferencia del sistema "reducir movimiento".

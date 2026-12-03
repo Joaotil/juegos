@@ -25,13 +25,59 @@
   }
   function rewardIcon(r, size) { return r.id === 'acuerdo' ? sealIcon(r.color, size) : keyIcon(r.color, size); }
 
+  /* ---------- Actores: personajes de cuerpo entero en escena ---------- */
+  const Actors = (() => {
+    let current = null;
+    const box = () => $('#actors');
+    const find = who => box().querySelector(`.actor[data-who="${who}"]:not(.is-out)`);
+    function enter(who, side, extra = '') {
+      const d = document.createElement('div');
+      d.className = `actor ${extra}`; d.dataset.who = who; d.dataset.side = side;
+      d.innerHTML = Characters.figure(who);
+      box().appendChild(d);
+      requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('is-in')));
+      return d;
+    }
+    function leave(d) { d.classList.remove('is-in', 'is-talking'); d.classList.add('is-out'); setTimeout(() => d.remove(), 450); }
+    return {
+      /* El que habla pasa al frente; el anterior se queda escuchando */
+      speak(who) {
+        if (current === who && find(who)) return find(who);
+        const cur = current && find(current);
+        box().querySelectorAll('.actor:not(.is-out)').forEach(d => { if (d !== cur && d.dataset.who !== who) leave(d); });
+        if (who === 'all' && cur) leave(cur);
+        let d = find(who);
+        if (!d) d = enter(who, who === 'all' ? 'center' : cur && cur.dataset.side === 'left' ? 'right' : 'left');
+        box().querySelectorAll('.actor:not(.is-out)').forEach(a => a.classList.toggle('is-listening', a !== d));
+        current = who;
+        return d;
+      },
+      /* Personaje que acompaña un reto (pantallas anchas) */
+      host(who) {
+        this.clear();
+        if (innerWidth < 1180) return null;
+        current = who;
+        return enter(who, 'left', 'is-host');
+      },
+      talk(on) { $('.dlg-portrait')?.classList.toggle('is-talking', on); const d = current && find(current); if (d) d.classList.toggle('is-talking', on); },
+      react(kind) { const d = current && find(current); if (!d) return; d.classList.remove('react-good', 'react-bad'); void d.offsetWidth; d.classList.add(`react-${kind}`); },
+      clear() { box().querySelectorAll('.actor:not(.is-out)').forEach(leave); current = null; }
+    };
+  })();
+
+  /* Hace hablar a un personaje: voz + boca animada */
+  function speakAs(who, text, lang) {
+    Actors.talk(true);
+    return Voice.say(text, who, { lang, onStart: () => Actors.talk(true), onEnd: () => Actors.talk(false) });
+  }
+
   /* ---------- Diálogos ---------- */
   const Dialogue = {
     play(lines) {
       return new Promise(resolve => {
         const box = $('#dialogue');
         const chars = window.GAME_DATA.characters;
-        let i = 0, typing = null, full = '';
+        let i = 0, typing = null, full = '', voiceOn = false;
         box.hidden = false;
         requestAnimationFrame(() => box.classList.add('is-open'));
 
@@ -50,6 +96,12 @@
           full = line.text;
           textEl.textContent = '';
           clearInterval(typing);
+          Actors.speak(who);
+          // la boca se mueve mientras suena la voz o se escribe el texto
+          voiceOn = true;
+          Voice.say(full, who, { lang: line.lang, onStart: () => Actors.talk(true), onEnd: () => { voiceOn = false; if (!typing) Actors.talk(false); } });
+          Actors.talk(true);
+          if (reduceMotion() && !voiceOn) setTimeout(() => Actors.talk(false), 900);
           if (reduceMotion()) { textEl.textContent = full; typing = null; return; }
           let n = 0;
           box.classList.add('is-typing');
@@ -57,14 +109,15 @@
             n += 2;
             textEl.textContent = full.slice(0, n);
             if (n % 6 === 0) Sound.play('type');
-            if (n >= full.length) { clearInterval(typing); typing = null; box.classList.remove('is-typing'); }
+            if (n >= full.length) { clearInterval(typing); typing = null; box.classList.remove('is-typing'); if (!voiceOn) Actors.talk(false); }
           }, 24);
         };
 
         const next = () => {
           if (Game.isPaused()) return;
-          if (typing) { clearInterval(typing); typing = null; $('.dlg-text', box).textContent = full; box.classList.remove('is-typing'); return; }
+          if (typing) { clearInterval(typing); typing = null; $('.dlg-text', box).textContent = full; box.classList.remove('is-typing'); if (!voiceOn) Actors.talk(false); return; }
           Sound.play('click');
+          Voice.stop();
           i++;
           if (i >= lines.length) { cleanup(); return; }
           showLine();
@@ -76,6 +129,7 @@
           box.removeEventListener('click', next);
           document.removeEventListener('keydown', onKey);
           box.classList.remove('is-open');
+          Voice.stop(); Actors.clear();
           setTimeout(() => { if (!box.classList.contains('is-open')) box.hidden = true; }, 220);
           resolve();
         };
@@ -204,5 +258,5 @@
     el.remove();
   }
 
-  window.UI = { $, escapeHTML, keyIcon, sealIcon, rewardIcon, Dialogue, mount, clearStage, toast, updateHUD, updateTime, reward, burst, titleCard, wait, reduceMotion };
+  window.UI = { Actors, speakAs, $, escapeHTML, keyIcon, sealIcon, rewardIcon, Dialogue, mount, clearStage, toast, updateHUD, updateTime, reward, burst, titleCard, wait, reduceMotion };
 })();

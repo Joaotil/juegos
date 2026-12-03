@@ -19,7 +19,7 @@
       <g transform="translate(${x} ${y}) scale(${s})" fill="#fffdf6">
         <ellipse cx="0" cy="0" rx="70" ry="26"/><ellipse cx="-42" cy="8" rx="44" ry="20"/>
         <ellipse cx="46" cy="6" rx="52" ry="22"/><ellipse cx="8" cy="-18" rx="40" ry="26"/>
-        <ellipse cx="0" cy="14" rx="96" ry="14" fill="#f1ead8"/>
+        <ellipse cx="-6" cy="16" rx="90" ry="11" fill="#e3dcf0" opacity=".9"/><ellipse cx="14" cy="-22" rx="26" ry="14" fill="#ffffff"/>
       </g></g>`;
   }
 
@@ -58,7 +58,7 @@
       <rect x="-70" y="-60" width="140" height="70" fill="url(#adobe)" opacity=".35"/>
       <path d="M-86 -56 L0 -112 L86 -56 Z" fill="${roof}"/>
       <path d="M-86 -56 L0 -112 L86 -56" stroke="#7d3c27" stroke-width="5" fill="none"/>
-      <rect x="-16" y="-30" width="32" height="40" rx="2" fill="#7a5236"/>
+      <rect x="-16" y="-30" width="32" height="40" rx="2" fill="${opts.door || '#2f7aa0'}"/><rect x="-20" y="-34" width="40" height="4" fill="#d8a93a"/><circle cx="-34" cy="6" r="7" fill="#e64980"/><circle cx="34" cy="6" r="7" fill="#fab005"/><rect x="-40" y="6" width="12" height="8" fill="#a4553a"/><rect x="28" y="6" width="12" height="8" fill="#a4553a"/>
       <rect x="30" y="-40" width="24" height="20" fill="#5b7f95"/><path d="M42 -40 v20 M30 -30 h24" stroke="#e8d6b4" stroke-width="2"/>
       <rect x="-54" y="-40" width="24" height="20" fill="#5b7f95"/><path d="M-42 -40 v20 M-54 -30 h24" stroke="#e8d6b4" stroke-width="2"/>
       ${opts.sign ? `<rect x="-52" y="-100" width="104" height="22" rx="4" fill="#fbf6ea" stroke="#7a5236" stroke-width="2"/><text x="0" y="-84" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3424" font-family="Georgia, serif">${opts.sign}</text>` : ''}
@@ -208,56 +208,118 @@
     }
   };
 
-  /* Tonos del cielo por escenario (amanecer, día, tarde) */
+  /* Paletas por escenario: cielo (arriba → horizonte), cordillera lejana y luz */
   const SKIES = {
-    valle: ['#a9d4e6', '#f4e7c6'], acequia: ['#9fcfe4', '#f3e9cf'], chacra: ['#b4dbe9', '#f6ecd0'],
-    camino: ['#a7d0e2', '#f7e2b5'], tanque: ['#9cc8dc', '#efe3c8'], casa: ['#b5d6e2', '#f6dfb0'], cofre: ['#f0c98e', '#fbefd6']
+    valle:   { sky: ['#1f5fa8', '#4c9bd6', '#9fd4ea', '#ffe2b0', '#ffb98f'], far: '#7d7fc0', sun: [1240, 190] },
+    acequia: { sky: ['#1d63ad', '#55a6dc', '#a9dcee', '#ffeec4', '#ffcf9e'], far: '#6f87c4', sun: [1300, 170] },
+    chacra:  { sky: ['#2a6fb8', '#64b2e0', '#b8e3ef', '#fff0c8', '#ffd8a8'], far: '#7b8fcc', sun: [300, 170] },
+    camino:  { sky: ['#1b5aa3', '#4f9ad6', '#a4d6ec', '#ffdca0', '#ff9f80'], far: '#8a7fc0', sun: [1180, 200] },
+    tanque:  { sky: ['#245fae', '#5aa5da', '#aedbec', '#f6ecc8', '#f4c7a0'], far: '#768ac6', sun: [260, 190] },
+    casa:    { sky: ['#3a4fa8', '#7a78c8', '#c79bd0', '#ffc6a8', '#ffd98e'], far: '#8f78b8', sun: [1250, 230] },
+    cofre:   { sky: ['#232f7a', '#5a4ea8', '#c06fa8', '#ff9a7a', '#ffd27a'], far: '#7a5aa0', sun: [800, 300] }
   };
 
+  /* Volcán nevado (inspirado en el Pichincha) con cara iluminada y de sombra */
+  function volcano(cx, base, h, w) {
+    const L = cx - w / 2, R = cx + w / 2, top = base - h;
+    return `<g class="volcano">
+      <path d="M${L} ${base} C ${L + w * .22} ${base - h * .35}, ${cx - w * .14} ${top + 30}, ${cx - 40} ${top + 6} L ${cx - 14} ${top + 18} L ${cx + 10} ${top} C ${cx + w * .16} ${top + 40}, ${R - w * .2} ${base - h * .3}, ${R} ${base} Z" fill="url(#volLit)"/>
+      <path d="M${cx + 10} ${top} C ${cx + w * .16} ${top + 40}, ${R - w * .2} ${base - h * .3}, ${R} ${base} L ${cx + 40} ${base} C ${cx + 30} ${base - h * .4}, ${cx + 20} ${top + 80}, ${cx + 10} ${top} Z" fill="#3c4f6e" opacity=".35"/>
+      <path d="M${cx - 40} ${top + 6} L ${cx - 14} ${top + 18} L ${cx + 10} ${top} C ${cx + 40} ${top + 26}, ${cx + 70} ${top + 60}, ${cx + 96} ${top + 92} q -18 -6 -26 8 q -14 -22 -30 -4 q -10 -26 -28 -10 q -16 -18 -30 2 q -14 -16 -28 4 q -12 -14 -26 0 q -10 -20 -26 -2 q -6 -10 -16 -6 C ${cx - 90} ${top + 60}, ${cx - 62} ${top + 26}, ${cx - 40} ${top + 6} Z" fill="#f7fbff"/>
+      <path d="M${cx + 10} ${top} C ${cx + 40} ${top + 26}, ${cx + 70} ${top + 60}, ${cx + 96} ${top + 92} q -18 -6 -26 8 q -14 -22 -30 -4 q -10 -26 -28 -10 C ${cx + 20} ${top + 50}, ${cx + 16} ${top + 20}, ${cx + 10} ${top} Z" fill="#c5d6ee"/>
+    </g>`;
+  }
+
+  /* Cóndor andino planeando, con aleteo suave */
+  function condor(y, dur, delay, s) {
+    return `<g class="condor" style="animation-duration:${dur}s;animation-delay:${delay}s"><g transform="translate(-160 ${y}) scale(${s})">
+      <g class="wing wing--l"><path d="M0 0 C -30 -16, -70 -14, -96 -4 l -8 6 l 10 -1 l -6 6 l 11 -3 l -4 6 C -50 8, -20 6, 0 4 Z" fill="#1d1a1c"/><path d="M-60 -2 C -70 0 -80 2 -90 4" stroke="#e9e4dc" stroke-width="3"/></g>
+      <g class="wing wing--r"><path d="M0 0 C 30 -16, 70 -14, 96 -4 l 8 6 l -10 -1 l 6 6 l -11 -3 l 4 6 C 50 8, 20 6, 0 4 Z" fill="#1d1a1c"/><path d="M60 -2 C 70 0 80 2 90 4" stroke="#e9e4dc" stroke-width="3"/></g>
+      <ellipse cx="0" cy="2" rx="14" ry="7" fill="#262224"/><circle cx="15" cy="-1" r="5" fill="#f4f0ea"/><circle cx="20" cy="-2" r="3.5" fill="#c98a7a"/>
+    </g></g>`;
+  }
+
+  function waterfall(x, y1, y2) {
+    return `<g class="waterfall">
+      <path d="M${x - 14} ${y1} Q ${x - 18} ${(y1 + y2) / 2} ${x - 22} ${y2} H ${x + 22} Q ${x + 18} ${(y1 + y2) / 2} ${x + 14} ${y1} Z" fill="#cdeefa" opacity=".9"/>
+      ${[-10, -2, 6, 13].map((dx, i) => `<path class="fall" style="animation-delay:${-i * .3}s" d="M${x + dx} ${y1} L ${x + dx * 1.4} ${y2}" stroke="#ffffff" stroke-width="3" stroke-dasharray="14 22" stroke-linecap="round"/>`).join('')}
+      <ellipse class="foam" cx="${x}" cy="${y2 + 4}" rx="40" ry="10" fill="#ffffff" opacity=".85"/>
+    </g>`;
+  }
+
+  function rainbow(cx, cy, r) {
+    return `<g class="rainbow" opacity=".55">${['#ff6b6b', '#ffa94d', '#ffe066', '#69db7c', '#4dabf7', '#9775fa'].map((c, i) =>
+      `<path d="M${cx - r + i * 12} ${cy} A ${r - i * 12} ${r - i * 12} 0 0 1 ${cx + r - i * 12} ${cy}" stroke="${c}" stroke-width="12" fill="none"/>`).join('')}</g>`;
+  }
+
+  /* Flores silvestres del páramo en primer plano */
+  function wildflowers(seed, n = 70) {
+    const r = rng(seed), cols = ['#ffd43b', '#f06595', '#cc5de8', '#ff922b', '#ffffff', '#e64980', '#fab005'];
+    return Array.from({ length: n }, () => {
+      const x = r() * 1600, y = 850 + r() * 50, c = cols[Math.floor(r() * cols.length)], sz = 3 + r() * 4;
+      return `<g class="flower" style="animation-delay:${(-r() * 4).toFixed(2)}s"><path d="M${x.toFixed(0)} ${y + 18} q2 -10 0 -18" stroke="#3f7a3a" stroke-width="2" fill="none"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${sz.toFixed(1)}" fill="${c}"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(sz / 2.6).toFixed(1)}" fill="#fff3bf"/></g>`;
+    }).join('');
+  }
+
   function build(name) {
-    const sky = SKIES[name] || SKIES.valle;
+    const P = SKIES[name] || SKIES.valle, sky = P.sky, [sx, sy] = P.sun;
     const props = (SCENE_PROPS[name] || SCENE_PROPS.valle)();
     const r = rng(name.length * 97);
-    const fields = Array.from({ length: 14 }, (_, i) => {
-      const x = 80 + i * 112 + r() * 30, y = 450 + r() * 70, w = 90 + r() * 70;
-      const c = ['#94b45f', '#7fa24f', '#b2c27a', '#a6b86a', '#6f9445', '#c7c487'][Math.floor(r() * 6)];
-      return `<path d="M${x} ${y} l${w} ${-12 + r() * 10} l${20} ${32} l${-w} ${8} z" fill="${c}" opacity=".85"/>`;
+    // Mosaico de chacras de colores (quinua, chocho en flor, trigo, pastos)
+    const fieldCols = ['#9bc25a', '#c7d36a', '#e8c35a', '#b07ac4', '#7fb24f', '#d9a441', '#5f9d48', '#e3a0b8', '#a9cf6b'];
+    const fields = Array.from({ length: 22 }, (_, i) => {
+      const x = -40 + (i % 11) * 150 + r() * 40, y = 470 + Math.floor(i / 11) * 52 + r() * 30, w = 110 + r() * 80;
+      const c = fieldCols[Math.floor(r() * fieldCols.length)];
+      return `<g><path d="M${x} ${y} l${w} ${-14 + r() * 12} l26 34 l${-w} 10 z" fill="${c}"/><path d="M${x + 8} ${y + 8} l${w - 8} -10 M${x + 14} ${y + 18} l${w - 6} -10" stroke="#00000018" stroke-width="2"/></g>`;
     }).join('');
 
     return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paisaje de Lloa">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
-        <radialGradient id="sun"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">${sky.map((c, i) => `<stop offset="${[0, .3, .55, .78, 1][i]}" stop-color="${c}"/>`).join('')}</linearGradient>
+        <radialGradient id="sun"><stop offset="0" stop-color="#fffbe6"/><stop offset=".3" stop-color="#ffe7a0" stop-opacity=".95"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
         <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
-        <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3b8"/><stop offset="1" stop-color="#b9d0c6"/></linearGradient>
-        <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9a5e"/><stop offset=".25" stop-color="#6f8a4a"/><stop offset="1" stop-color="#4e7a3e"/></linearGradient>
-        <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa24f"/><stop offset="1" stop-color="#557f3a"/></linearGradient>
-        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea" stop-opacity="0"/><stop offset="1" stop-color="#fbf6ea" stop-opacity=".7"/></linearGradient>
+        <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.far}"/><stop offset="1" stop-color="#b9c8e0"/></linearGradient>
+        <linearGradient id="volLit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7a8c6"/><stop offset=".45" stop-color="#7f9a7a"/><stop offset="1" stop-color="#4f7d55"/></linearGradient>
+        <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa07a"/><stop offset=".5" stop-color="#3f8a5a"/><stop offset="1" stop-color="#2f6f46"/></linearGradient>
+        <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc456"/><stop offset="1" stop-color="#4f9a3e"/></linearGradient>
+        <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fae45"/><stop offset="1" stop-color="#3d7d34"/></linearGradient>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".6" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
         <pattern id="adobe" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 h24 M12 0 v12" stroke="#8a5a3b" stroke-width="1"/></pattern>
         <pattern id="wood" width="40" height="10" patternUnits="userSpaceOnUse"><path d="M0 9 h40" stroke="#5b3a24" stroke-width="2"/></pattern>
       </defs>
       <rect width="${W}" height="${H}" fill="url(#sky)"/>
-      <g class="layer" data-depth="4"><circle cx="1240" cy="170" r="170" fill="url(#sun)"/><circle cx="1240" cy="170" r="48" fill="#fff4cf"/></g>
-      <g class="clouds">${cloud(-200, 140, 1.1, 120, -20)}${cloud(-200, 240, 0.7, 95, -70)}${cloud(-200, 90, 0.8, 150, -110)}${cloud(-200, 300, 0.55, 80, -30)}</g>
-      <g class="layer" data-depth="8">
-        <path d="M0 470 L120 360 L230 410 L360 300 L470 380 L560 330 L700 420 L820 350 L940 400 L1080 310 L1200 380 L1330 330 L1460 390 L1600 340 V900 H0 Z" fill="url(#far)"/>
+      <g class="layer" data-depth="3">
+        <g class="rays" style="transform-origin:${sx}px ${sy}px">${Array.from({ length: 12 }, (_, i) => `<path d="M${sx} ${sy} L${sx + Math.cos(i / 12 * 6.283) * 1400} ${sy + Math.sin(i / 12 * 6.283) * 1400} L${sx + Math.cos((i + .35) / 12 * 6.283) * 1400} ${sy + Math.sin((i + .35) / 12 * 6.283) * 1400} Z" fill="#fff6d0" opacity=".09"/>`).join('')}</g>
+        <circle cx="${sx}" cy="${sy}" r="210" fill="url(#sun)"/><circle cx="${sx}" cy="${sy}" r="56" fill="#fff8dc"/>
       </g>
+      <g class="clouds clouds--high" opacity=".7">${cloud(-200, 80, .6, 160, -40)}${cloud(-200, 140, .45, 140, -100)}</g>
+      <g class="layer" data-depth="6">
+        <path d="M0 430 L90 330 L150 360 L240 250 L300 290 L380 210 L450 280 L520 240 L600 330 L700 280 L800 340 L900 260 L980 300 L1060 200 L1140 270 L1220 230 L1320 300 L1420 250 L1520 320 L1600 280 V900 H0 Z" fill="url(#far)"/>
+        <path d="M240 250 L262 270 L250 268 L236 282 L226 266 Z M380 210 L404 236 L390 234 L378 248 L366 232 Z M1060 200 L1086 226 L1072 224 L1060 240 L1046 224 Z M1220 230 L1240 250 L1226 250 L1212 260 L1204 248 Z" fill="#f4f8ff" opacity=".9"/>
+      </g>
+      <g class="layer" data-depth="10">${volcano(620, 520, 380, 760)}</g>
+      ${condor(250, 46, -8, 1)}${condor(320, 60, -34, .6)}
+      <g class="clouds">${cloud(-200, 300, 1.2, 110, -20)}${cloud(-200, 380, .9, 90, -60)}${cloud(-200, 250, .7, 130, -95)}</g>
+      <rect class="mist" y="380" width="${W}" height="180" fill="url(#mist)"/>
       <g class="layer" data-depth="16">
-        <path d="M0 520 C 140 470, 250 470, 380 430 L560 300 Q 600 270 640 300 L820 420 C 980 470, 1140 440, 1300 470 C 1420 490, 1520 470, 1600 480 V900 H0 Z" fill="url(#mid)"/>
-        <path d="M560 300 Q 600 270 640 300 L680 330 Q 600 318 520 330 Z" fill="#b8a86a" opacity=".7"/>
-        <rect y="430" width="${W}" height="140" fill="url(#mist)"/>
+        <path d="M0 520 C 160 440, 300 430, 420 470 C 520 500, 600 470, 700 480 C 880 500, 980 420, 1120 400 C 1260 380, 1420 430, 1600 450 V900 H0 Z" fill="url(#mid)"/>
+        <path d="M1120 400 C 1180 392 1240 396 1300 410 L1220 470 Z" fill="#ffffff" opacity=".12"/>
+        ${waterfall(1215, 420, 520)}
       </g>
-      <g class="layer" data-depth="28">
-        <path d="M0 560 C 260 500, 520 540, 760 520 S 1260 500, 1600 540 V900 H0 Z" fill="url(#near)"/>
+      <g class="layer" data-depth="26">
+        <path d="M0 570 C 260 500, 520 540, 760 520 S 1260 500, 1600 540 V900 H0 Z" fill="url(#near)"/>
+        <path d="M0 570 C 260 500, 520 540, 760 520 S 1260 500, 1600 540" stroke="#d7f08a" stroke-width="4" fill="none" opacity=".5"/>
         ${fields}
       </g>
-      <g class="layer" data-depth="44">
-        <path d="M0 640 C 300 600, 700 640, 1000 620 S 1400 600, 1600 630 V900 H0 Z" fill="#6f9445"/>
+      ${name === 'cofre' ? rainbow(800, 560, 520) : ''}
+      <g class="layer" data-depth="40">
+        <path d="M0 640 C 300 600, 700 640, 1000 620 S 1400 600, 1600 630 V900 H0 Z" fill="url(#front)"/>
         ${props}
       </g>
-      <g class="layer" data-depth="60">
-        <path d="M0 860 C 300 830, 700 870, 1000 850 S 1400 830, 1600 860 V900 H0 Z" fill="#4e7a3e"/>
-        ${Array.from({ length: 40 }, (_, i) => `<path class="blade" style="animation-delay:${(-i * 0.37).toFixed(2)}s" d="M${i * 41 + 10} 900 q4 -30 ${i % 2 ? 10 : -8} -${40 + (i * 13) % 30}" stroke="#3f6b3d" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}
+      <g class="layer" data-depth="56">
+        <path d="M0 860 C 300 830, 700 870, 1000 850 S 1400 830, 1600 860 V900 H0 Z" fill="#3f7d34"/>
+        ${Array.from({ length: 40 }, (_, i) => `<path class="blade" style="animation-delay:${(-i * 0.37).toFixed(2)}s" d="M${i * 41 + 10} 900 q4 -30 ${i % 2 ? 10 : -8} -${40 + (i * 13) % 30}" stroke="#2f6a2c" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}
+        ${wildflowers(name.length * 31)}
       </g>
     </svg>`;
   }

@@ -112,6 +112,20 @@ const URL = 'file://' + path.join(__dirname, '..', 'index.html');
           while (diff < 0) { card.querySelector(`[data-dec="${i}"]`).click(); diff++; }
         });
         check();
+      } else if (type === 'gates') {
+        for (const r of step.rounds) {
+          r.targets.forEach(t => click(card.querySelector(`.g-gate[data-g="${t}"]`)));
+          card.querySelector('.g-go').click();
+          await sleep(100);
+          for (let k = 0; k < 100 && card.classList.contains('is-busy'); k++) await sleep(100);
+        }
+      } else if (type === 'memory') {
+        const mems = [...card.querySelectorAll('.mem')];
+        const front = m => m.querySelector('.mem-front').textContent;
+        for (const [a, b] of step.pairs) {
+          mems.find(m => front(m) === a).click(); await sleep(30);
+          mems.find(m => front(m) === b).click(); await sleep(60);
+        }
       } else if (type === 'matrix') {
         const totals = step.solutions.map(x => x.scores.reduce((a, b) => a + b, 0));
         card.querySelectorAll('tfoot input').forEach((inp, i) => inp.value = totals[i]);

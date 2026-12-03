@@ -149,12 +149,47 @@
         step.bins.forEach((_, b) => { el.querySelector(`[data-bin="${b}"] .bin-items`).innerHTML = items.filter(it => place[it.i] === b).map(chip).join(''); });
       };
       return {
-        html: `<p class="how">Selecciona una o varias tarjetas y luego toca el grupo al que pertenecen.</p>
+        html: `<p class="how">Arrastra cada tarjeta a su grupo (o tócala y luego toca el grupo).</p>
           <div class="pool"></div>
           <div class="bins">${step.bins.map((b, i) => `<div class="bin" data-bin="${i}"><button class="bin-head">${esc(b)} <span aria-hidden="true">＋</span></button><div class="bin-items"></div></div>`).join('')}</div>`,
         mount(root) {
           el = root; render();
+          // Arrastrar y soltar: la tarjeta sigue al dedo 1:1; al soltar sobre un grupo, se coloca
+          let drag = null, justDragged = false;
+          el.addEventListener('pointerdown', e => {
+            const c = e.target.closest('.chip'); if (!c || e.button > 0) return;
+            drag = { c, i: +c.dataset.i, x: e.clientX, y: e.clientY, ghost: null, id: e.pointerId };
+          });
+          el.addEventListener('pointermove', e => {
+            if (!drag || e.pointerId !== drag.id) return;
+            const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+            if (!drag.ghost) {
+              if (Math.hypot(dx, dy) < 6) return;
+              const r = drag.c.getBoundingClientRect();
+              drag.ghost = drag.c.cloneNode(true); drag.ghost.classList.add('chip-ghost');
+              Object.assign(drag.ghost.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px' });
+              document.body.appendChild(drag.ghost); drag.c.classList.add('is-dragging');
+              try { el.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+            drag.ghost.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.max(-6, Math.min(6, dx / 30))}deg)`;
+            const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.bin');
+            el.querySelectorAll('.bin').forEach(b => b.classList.toggle('is-over', b === over));
+          });
+          const end = e => {
+            if (!drag || e.pointerId !== drag.id) return;
+            const d = drag; drag = null;
+            if (!d.ghost) return;
+            justDragged = true; setTimeout(() => justDragged = false, 0);
+            const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.bin');
+            el.querySelectorAll('.bin').forEach(b => b.classList.remove('is-over'));
+            if (over) { place[d.i] = +over.dataset.bin; selected.delete(d.i); Sound.play('click'); d.ghost.remove(); render(); return; }
+            // vuelve rápido a su sitio
+            const back = d.ghost.animate([{ transform: d.ghost.style.transform }, { transform: 'translate(0,0)' }], { duration: UI.reduceMotion() ? 1 : 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+            back.onfinish = () => { d.ghost.remove(); d.c.classList.remove('is-dragging'); };
+          };
+          el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
           el.addEventListener('click', e => {
+            if (justDragged) return;
             const c = e.target.closest('.chip');
             if (c) {
               const i = +c.dataset.i;
@@ -426,6 +461,117 @@
       };
     },
 
+
+    /* ---------- Compuertas: dirigir el agua a la familia del turno ---------- */
+    gates(step) {
+      const n = step.parcels.length;
+      const open = new Array(n).fill(false);
+      let round = 0, el, busy = false;
+      const X = i => 140 + i * (420 / Math.max(1, n - 1));
+      const branch = i => `M${X(i)} 92 V200`;
+      return {
+        noCheck: true,
+        html: `<div class="gates-round" aria-live="polite"></div>
+          <div class="gates-wrap"><svg viewBox="0 0 640 300" class="gates-svg">
+            <defs><linearGradient id="gw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fd0ee"/><stop offset="1" stop-color="#2f8fc0"/></linearGradient></defs>
+            <rect x="0" y="0" width="640" height="300" rx="14" fill="#cfe3b0"/>
+            <g transform="translate(46 70)"><ellipse cx="0" cy="34" rx="40" ry="10" fill="#8b8173"/><rect x="-40" y="-10" width="80" height="44" fill="#a89c8a"/><ellipse cx="0" cy="-10" rx="40" ry="10" fill="#4f9cc0"/><text x="0" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#fbf6ea">Vertiente</text></g>
+            <path d="M86 92 H${X(n - 1) + 20}" stroke="#8a6a4a" stroke-width="26" stroke-linecap="round"/>
+            <path class="g-main" d="M86 92 H${X(n - 1) + 20}" stroke="url(#gw)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+            ${step.parcels.map((p, i) => `
+              <path d="${branch(i)}" stroke="#8a6a4a" stroke-width="22" stroke-linecap="round"/>
+              <path class="g-branch" data-b="${i}" d="${branch(i)}" stroke="url(#gw)" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+              <g class="g-plot" data-p="${i}" transform="translate(${X(i)} 236)">
+                <rect x="-62" y="-26" width="124" height="60" rx="10" fill="#9b7a52"/>
+                ${[-40, -14, 12, 38].map(x => `<g class="g-plant" transform="translate(${x} 10)"><path d="M0 0 V-14" stroke="#4d7a32" stroke-width="3"/><circle cx="-5" cy="-14" r="6" fill="#6f9e45"/><circle cx="5" cy="-18" r="6" fill="#5d8a3a"/><circle cx="2" cy="-24" r="3" fill="#e0722f"/></g>`).join('')}
+              </g>
+              <text x="${X(i)}" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#33261b">${esc(p)}</text>
+              <g class="g-gate" data-g="${i}" transform="translate(${X(i)} 126)" role="button" tabindex="0" aria-label="Compuerta de ${esc(p)}">
+                <rect x="-30" y="-18" width="60" height="36" rx="8" fill="transparent"/>
+                <rect x="-22" y="-14" width="44" height="8" rx="3" fill="#5b3a24"/>
+                <g class="g-door"><rect x="-17" y="-8" width="34" height="26" rx="3" fill="#c98a3c" stroke="#5b3a24" stroke-width="2.5"/><path d="M-11 -2 h22 M-11 5 h22 M-11 12 h22" stroke="#8a5a3b" stroke-width="2"/></g>
+                <text class="g-state" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#7a2e1c">CERRADA</text>
+              </g>`).join('')}
+          </svg></div>
+          <div class="gates-foot"><p class="how">Toca las compuertas para abrirlas o cerrarlas. Luego suelta el agua.</p><button class="btn btn--primary g-go">Soltar el agua 💧</button></div>`,
+        mount(root, api) {
+          el = root;
+          const paintRound = () => {
+            const r = step.rounds[round];
+            el.querySelector('.gates-round').innerHTML = `<span class="turn-chip">Turno ${round + 1} de ${step.rounds.length}</span> <b>${esc(r.time)}</b> → ${esc(r.label)}`;
+          };
+          const paintGate = i => {
+            const g = el.querySelector(`.g-gate[data-g="${i}"]`);
+            g.classList.toggle('is-open', open[i]);
+            g.querySelector('.g-state').textContent = open[i] ? 'ABIERTA' : 'CERRADA';
+            g.querySelector('.g-state').setAttribute('fill', open[i] ? '#2c4a1f' : '#7a2e1c');
+          };
+          const toggle = i => { if (busy) return; open[i] = !open[i]; Sound.play('click'); paintGate(i); };
+          el.querySelectorAll('.g-gate').forEach(g => {
+            g.addEventListener('click', () => toggle(+g.dataset.g));
+            g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(+g.dataset.g); } });
+          });
+          const fill = (path, on, dur) => path.animate([{ strokeDashoffset: getComputedStyle(path).strokeDashoffset }, { strokeDashoffset: on ? 0 : 100 }], { duration: UI.reduceMotion() ? 1 : dur, fill: 'forwards', easing: 'linear' }).finished;
+          paintRound();
+          el.querySelector('.g-go').addEventListener('click', async () => {
+            if (busy) return; busy = true; el.classList.add('is-busy');
+            const r = step.rounds[round];
+            Sound.play('hint');
+            await fill(el.querySelector('.g-main'), true, 700);
+            await Promise.all(open.map((o, i) => o ? fill(el.querySelector(`.g-branch[data-b="${i}"]`), true, 500) : null));
+            const wrongOpen = open.map((o, i) => o && !r.targets.includes(i) ? step.parcels[i] : null).filter(Boolean);
+            const missing = r.targets.filter(t => !open[t]).map(t => step.parcels[t]);
+            if (!wrongOpen.length && !missing.length) {
+              r.targets.forEach(t => el.querySelector(`.g-plot[data-p="${t}"]`).classList.add('is-watered'));
+              Sound.play('correct');
+              round++;
+              await wait(700);
+              if (round >= step.rounds.length) { api.solved(1200); return; }
+              api.note(`¡Bien! El agua llegó solo a quien le tocaba. Siguiente turno…`);
+            } else {
+              api.failed(wrongOpen.length ? `El agua también se fue a ${wrongOpen.join(' y ')}, que no tenía turno. ¡Eso causa conflictos!` : `${missing.join(' y ')} se quedó sin agua en su turno.`);
+              await wait(500);
+            }
+            await Promise.all([fill(el.querySelector('.g-main'), false, 300), ...open.map((o, i) => fill(el.querySelector(`.g-branch[data-b="${i}"]`), false, 300))]);
+            open.fill(false); open.forEach((_, i) => paintGate(i));
+            if (round < step.rounds.length) paintRound();
+            busy = false; el.classList.remove('is-busy');
+          });
+        }
+      };
+    },
+
+    /* ---------- Memoria: voltear cartas y encontrar parejas ---------- */
+    memory(step) {
+      const cards = shuffle(step.pairs.flatMap((p, i) => [{ t: p[0], k: i, term: true }, { t: p[1], k: i }]));
+      let first = null, lock = false, found = 0;
+      return {
+        noCheck: true,
+        html: `<p class="how">Voltea dos cartas: un término y su significado. ¡Encuentra las ${step.pairs.length} parejas!</p>
+          <div class="memory">${cards.map((c, i) => `<button class="mem" data-i="${i}" aria-label="Carta ${i + 1}"><span class="mem-in"><span class="mem-back" aria-hidden="true"></span><span class="mem-front ${c.term ? 'is-term' : ''}">${esc(c.t)}</span></span></button>`).join('')}</div>`,
+        mount(el, api) {
+          el.querySelector('.memory').addEventListener('click', async e => {
+            const b = e.target.closest('.mem'); if (!b || lock || b.classList.contains('is-flip')) return;
+            Sound.play('click');
+            b.classList.add('is-flip'); b.setAttribute('aria-label', cards[+b.dataset.i].t);
+            if (!first) { first = b; return; }
+            const a = cards[+first.dataset.i], c = cards[+b.dataset.i];
+            if (a.k === c.k && a.term !== c.term) {
+              first.classList.add('is-match'); b.classList.add('is-match'); first = null; found++;
+              Sound.play('correct');
+              if (found === step.pairs.length) api.solved(1300);
+            } else {
+              lock = true;
+              await wait(950);
+              first.classList.remove('is-flip'); b.classList.remove('is-flip');
+              first.setAttribute('aria-label', 'Carta'); b.setAttribute('aria-label', 'Carta');
+              first = null; lock = false;
+            }
+          });
+        }
+      };
+    },
+
     /* ---------- Caso de la asamblea (decisión + justificación) ---------- */
     case(step) {
       const decisions = shuffle(step.decisions), criteria = shuffle(step.criteria);
@@ -522,6 +668,7 @@
         </header>
         <h2 class="card-title">${esc(step.title || '')}</h2>
         ${step.prompt ? `<div class="prompt ${speaker ? 'has-speaker' : ''}">${speaker}<p ${step.lang === 'en' ? 'lang="en"' : ''}>${esc(step.prompt)}</p></div>` : ''}
+        ${step.speaker ? '<button class="listen-btn" type="button">🔊 Escuchar otra vez</button>' : ''}
         <div class="card-body">${impl.html}</div>
         <div class="feedback" aria-live="polite"></div>
         <div class="hints" aria-live="polite"></div>
@@ -529,20 +676,26 @@
           <button class="btn btn--ghost hint-btn" ${step.hints && step.hints.length ? '' : 'hidden'}>💡 Pista <small>(−${Game.SCORING.perHint})</small></button>
           ${impl.noCheck ? '' : '<button class="btn btn--primary check-btn">Comprobar</button>'}
         </footer>`;
-      const el = await UI.mount(html, `card ${impl.compact ? 'card--compact' : ''} card--${step.type}`);
+      const el = await UI.mount(html, `card ${impl.compact ? 'card--compact' : ''} card--${step.type} ${step.speaker ? 'has-host' : ''}`);
       let mistakes = 0, hints = 0, done = false;
+      // El personaje aparece junto al reto y lee la pregunta en voz alta
+      const sayText = step.prompt || step.situation;
+      if (step.speaker) { UI.Actors.host(step.speaker); if (sayText) UI.speakAs(step.speaker, sayText, step.lang); }
+      el.querySelector('.listen-btn')?.addEventListener('click', () => { UI.Actors.host(step.speaker); UI.speakAs(step.speaker, sayText, step.lang); });
+      const finish = v => { Voice.stop(); UI.Actors.clear(); resolve(v); };
       const fb = el.querySelector('.feedback');
 
       const api = {
         solved(delay = 900, extra) {
           if (done) return; done = true;
           Sound.play('correct');
+          Voice.stop(); UI.Actors.react('good');
           el.classList.add('is-solved');
           fb.className = 'feedback is-good';
           fb.innerHTML = `<strong>¡Correcto!</strong> ${extra ? esc(extra) : ''}`;
           const r = el.getBoundingClientRect(); UI.burst(r.left + r.width / 2, r.top + 40, 18);
           el.querySelectorAll('.check-btn, .hint-btn').forEach(b => b.disabled = true);
-          setTimeout(() => resolve({ mistakes, hints }), UI.reduceMotion() ? Math.min(delay, 600) : delay);
+          setTimeout(() => finish({ mistakes, hints }), UI.reduceMotion() ? Math.min(delay, 600) : delay);
         },
         failed(msg) {
           if (done) return;
@@ -552,6 +705,7 @@
           const tip = msg || step.wrongTip || 'Todavía no. Revisa y vuelve a intentarlo.';
           fb.innerHTML = step.speaker && !msg ? `<span class="fb-who">${esc(GAME_DATA.characters[step.speaker].name)}:</span> ${esc(tip)}` : esc(tip);
           el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+          if (step.speaker) { UI.Actors.react('bad'); UI.speakAs(step.speaker, tip, msg ? 'es' : step.lang); }
         },
         note(msg) { fb.className = 'feedback is-note'; fb.textContent = msg; },
         check() {

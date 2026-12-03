@@ -12,6 +12,8 @@
 <body data-screen="welcome">
   <!-- Paisaje animado (lo dibuja js/scene.js) -->
   <div id="scene" aria-hidden="true"></div>
+  <div class="atmo" aria-hidden="true"></div>
+  <div id="actors" aria-hidden="true"></div>
   <div class="particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <!-- Barra superior -->
@@ -58,6 +60,7 @@
       <button class="btn btn--primary" data-p="resume">Continuar</button>
       <button class="btn btn--ghost" data-p="home">Ir a la pantalla de inicio</button>
       <button class="btn btn--danger" data-p="restart">Reiniciar desde cero</button>
+      <p class="restart-confirm" hidden>¿Seguro? Se borrará todo el progreso. <button class="btn btn--danger" data-p="restart-yes">Sí, borrar</button></p>
       <p class="fine">Tu progreso se guarda automáticamente en este navegador.</p>
     </div>
   </div>
@@ -67,6 +70,7 @@
   <!-- Orden de carga: contenido → utilidades → lógica -->
   <script src="js/missions.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/voice.js"></script>
   <script src="js/scene.js"></script>
   <script src="js/characters.js"></script>
   <script src="js/game.js"></script>

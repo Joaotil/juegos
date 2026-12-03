@@ -246,25 +246,29 @@
       ${s.acta.criteria.length ? `<div class="acta-final"><h3>Acta del agua firmada</h3><ul>${s.acta.criteria.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
         ${s.acta.text ? `<blockquote>“${esc(s.acta.text)}”</blockquote>` : ''}</div>` : ''}
       <p class="closing">El agua de Lloa ahora llega a todas las parcelas. La cooperación, el conocimiento de los antepasados y la responsabilidad de cada familia hicieron posible un reparto justo.</p>
-      <div class="welcome-actions"><button class="btn btn--primary" data-act="again">Volver a jugar</button><button class="btn btn--ghost" data-act="print">Imprimir resultados</button></div>`, 'card card--results');
+      <div class="welcome-actions"><button class="btn btn--primary" data-act="again">Volver a jugar</button><button class="btn btn--ghost" data-act="copy">Copiar resultados</button></div>`, 'card card--results');
     el.querySelector('[data-act="again"]').addEventListener('click', () => { Game.reset(); document.body.classList.remove('is-victory'); location.reload(); });
-    el.querySelector('[data-act="print"]').addEventListener('click', () => window.print());
+    el.querySelector('[data-act="copy"]').addEventListener('click', async e => {
+      const txt = `Guardianes del Agua · ${s.team}\nPuntos: ${s.score}/${s.maxScore} (${pct}%) · Tiempo: ${Game.formatTime(s.elapsed)}\nActa: ${s.acta.criteria.join('; ')}\n${s.acta.text}`;
+      try { await navigator.clipboard.writeText(txt); e.target.textContent = '¡Copiado!'; } catch (_) { UI.toast('No se pudo copiar en este navegador.'); }
+    });
   }
 
   /* ---------- Pausa y sonido ---------- */
   function setupControls() {
     const pauseBtn = $('#btn-pause'), soundBtn = $('#btn-sound'), overlay = $('#pause');
     const paint = () => { soundBtn.setAttribute('aria-pressed', String(!Sound.isMuted())); soundBtn.querySelector('.lbl').textContent = Sound.isMuted() ? 'Sonido: no' : 'Sonido: sí'; soundBtn.classList.toggle('is-off', Sound.isMuted()); };
-    soundBtn.addEventListener('click', () => { Sound.unlock(); Sound.setMuted(!Sound.isMuted()); S().muted = Sound.isMuted(); Game.save(); paint(); });
+    soundBtn.addEventListener('click', () => { Sound.unlock(); Sound.setMuted(!Sound.isMuted()); if (Sound.isMuted()) Voice.stop(); S().muted = Sound.isMuted(); Game.save(); paint(); });
     Sound.setMuted(!!S().muted); paint();
 
-    const open = () => { Game.setPaused(true); Sound.suspend(true); overlay.hidden = false; requestAnimationFrame(() => overlay.classList.add('is-in')); document.body.classList.add('is-paused'); overlay.querySelector('[data-p="resume"]').focus(); };
-    const close = () => { Game.setPaused(false); Sound.suspend(false); overlay.classList.remove('is-in'); document.body.classList.remove('is-paused'); setTimeout(() => overlay.hidden = true, 200); };
+    const open = () => { Game.setPaused(true); Sound.suspend(true); Voice.pause(true); overlay.hidden = false; requestAnimationFrame(() => overlay.classList.add('is-in')); document.body.classList.add('is-paused'); overlay.querySelector('[data-p="resume"]').focus(); };
+    const close = () => { Game.setPaused(false); Sound.suspend(false); Voice.pause(false); overlay.querySelector('.restart-confirm').hidden = true; overlay.classList.remove('is-in'); document.body.classList.remove('is-paused'); setTimeout(() => overlay.hidden = true, 200); };
     pauseBtn.addEventListener('click', open);
     overlay.addEventListener('click', e => {
       const b = e.target.closest('[data-p]'); if (!b) return;
       if (b.dataset.p === 'resume') close();
-      if (b.dataset.p === 'restart' && confirm('¿Seguro que quieres borrar el progreso y empezar de nuevo?')) { Game.reset(); location.reload(); }
+      if (b.dataset.p === 'restart') overlay.querySelector('.restart-confirm').hidden = false;
+      if (b.dataset.p === 'restart-yes') { Game.reset(); location.reload(); }
       if (b.dataset.p === 'home') { Game.save(); location.reload(); }
     });
     document.addEventListener('keydown', e => {

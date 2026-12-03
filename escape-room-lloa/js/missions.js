@@ -20,6 +20,8 @@
      hotspots  → encontrar en el escenario { targets:[{id,label,info}] }
      numeric   → resolver { problems:[{q,answer,tolerance,unit}] }
      cart      → simulador de fuerza { m, targetA, tolerance }
+     gates     → compuertas por turnos { parcels:[nombres], rounds:[{time,label,targets}] }
+     memory    → memoria de parejas { pairs:[[término, definición]] }
      turns     → tabla de turnos { totalMinutes, step, families:[...] }
      matrix    → matriz de viabilidad { criteria, solutions }
    Todos los pasos con reto aceptan: title, prompt, hints[], success[] (líneas
@@ -96,14 +98,26 @@ window.GAME_DATA = {
           hints: ['Mira dónde nace el agua, por dónde corre y qué la sostiene.', 'Las terrazas están en la ladera de la izquierda; el muro sostiene el canal.']
         },
         {
-          type: 'order', title: 'El recorrido del agua',
+          type: 'order', speaker: 'oscar', title: 'El recorrido del agua',
           prompt: 'Ordena cómo viaja el agua desde la fuente hasta las parcelas de mashua.',
           items: ['Fuente natural (vertiente)', 'Captación', 'Conducción por el canal', 'Canales secundarios y compuertas', 'Parcelas que riegan por turnos'],
           hints: ['Primero hay que recoger el agua de la fuente.', 'Fuente → captación → conducción → distribución → parcelas.'],
           success: [{ who: 'oscar', text: 'Así es: fuente, captación, conducción y distribución. Si un tramo falla, el agua no llega a todos.' }]
         },
         {
-          type: 'match', title: 'Glosario del Tawantinsuyu',
+          type: 'gates', speaker: 'oscar', title: 'Las compuertas del turno',
+          prompt: 'Así repartían el agua nuestros antepasados: por turnos acordados. Abre solo la compuerta de la familia a la que le toca y suelta el agua.',
+          parcels: ['Lucía', 'Don Óscar', 'Killa'],
+          rounds: [
+            { time: '06:00 – 08:00', label: 'le toca a la familia de Don Óscar', targets: [1] },
+            { time: '08:00 – 10:00', label: 'le toca a la familia de Lucía', targets: [0] },
+            { time: '10:00 – 12:00', label: 'le toca a la familia de Killa', targets: [2] }
+          ],
+          hints: ['Mira el turno escrito arriba: solo esa compuerta debe quedar abierta.', 'Si abres otras compuertas, el agua se reparte mal y llegan los conflictos.'],
+          success: [{ who: 'oscar', text: 'Eso es un turno organizado: cada familia sabe cuándo le llega el agua y nadie se queda sin regar.' }]
+        },
+        {
+          type: 'match', speaker: 'oscar', title: 'Glosario del Tawantinsuyu',
           prompt: 'Relaciona cada construcción o término con su definición.',
           pairs: [
             ['Andén', 'Plataforma escalonada en una ladera para cultivar y controlar suelo y agua'],
@@ -144,7 +158,7 @@ window.GAME_DATA = {
           { who: 'lucia', text: 'En nuestras chacras hay mashuas de formas y colores distintos. Si se secan por falta de agua, también perdemos esa diversidad.' }
         ]},
         {
-          type: 'fill', title: 'El código de la mashua',
+          type: 'fill', speaker: 'lucia', title: 'El código de la mashua',
           prompt: 'Completa la ficha científica. Toca una palabra y luego el espacio vacío.',
           parts: [
             'La mashua, cuyo nombre científico es ', { answer: 'Tropaeolum tuberosum' }, ', es un cultivo andino. El ',
@@ -157,7 +171,20 @@ window.GAME_DATA = {
           hints: ['El nombre científico de la mashua empieza con “Tropaeolum”.', 'El alelo es una “versión” de un gen.']
         },
         {
-          type: 'match', title: 'Tipos de mutación',
+          type: 'memory', speaker: 'lucia', title: 'Memoria del germoplasma',
+          prompt: 'Mi abuela guarda semillas de muchas mashuas. ¡Ayúdame a recordar estas palabras de la investigación!',
+          pairs: [
+            ['Alelo', 'Una versión posible de una región genética'],
+            ['Clon', 'Plantas de un mismo tubérculo con el mismo genotipo'],
+            ['Germoplasma', 'Material genético que se conserva para investigar'],
+            ['Erosión genética', 'Pérdida de diversidad hereditaria'],
+            ['Morfotipo', 'Individuos que comparten rasgos que se observan'],
+            ['Accesión', 'Muestra recolectada y conservada para estudio']
+          ],
+          hints: ['“Erosión” es pérdida; “germoplasma” es lo que se guarda en los bancos.']
+        },
+        {
+          type: 'match', speaker: 'oscar', title: 'Tipos de mutación',
           prompt: 'Relaciona cada tipo de mutación con lo que ocurre en el ADN.',
           pairs: [
             ['Sustitución', 'Una base del ADN es reemplazada por otra'],
@@ -168,7 +195,7 @@ window.GAME_DATA = {
           hints: ['Insertar = añadir. Delete (en inglés) = borrar.']
         },
         {
-          type: 'sort', title: '¿Lo vemos o está en el ADN?',
+          type: 'sort', speaker: 'lucia', title: '¿Lo vemos o está en el ADN?',
           prompt: 'Clasifica: ¿es diversidad morfológica (se observa) o diversidad genética (está en el material hereditario)?',
           bins: ['Diversidad morfológica', 'Diversidad genética'],
           items: [
@@ -239,7 +266,7 @@ window.GAME_DATA = {
           success: [{ who: 'lucia', text: 'El dinamómetro funciona con un resorte: se alarga según la fuerza aplicada (ley de Hooke, F = k · x).' }]
         },
         {
-          type: 'numeric', title: 'Bitácora del experimento',
+          type: 'numeric', speaker: 'nicolas', title: 'Bitácora del experimento',
           prompt: 'Estos son datos reales del informe del grupo. Calcula la aceleración con a = F ÷ m (usa punto o coma decimal).',
           problems: [
             { q: 'Ensayo 1: m = 6 kg, F = 51,45 N. ¿Cuánto vale a?', answer: 8.575, tolerance: 0.01, unit: 'm/s²' },
@@ -249,7 +276,7 @@ window.GAME_DATA = {
           success: [{ who: 'nicolas', text: 'Al aumentar la masa de 6 kg a 18 kg, la aceleración bajó: la fuerza no aumentó en la misma proporción.' }]
         },
         {
-          type: 'cart', title: 'Jala el carrito de Lucía',
+          type: 'cart', speaker: 'lucia', title: 'Jala el carrito de Lucía',
           prompt: 'Con 2 galones (12 kg) jalamos con 36 N y el carrito acelera 3 m/s². Ahora lleva 4 galones (24 kg). Ajusta la fuerza neta para lograr la MISMA aceleración de 3 m/s² y presiona “Jalar”.',
           m: 24, targetA: 3, tolerance: 0.06, maxF: 120,
           hints: ['F = m · a. La masa se duplicó…', 'F = 24 kg × 3 m/s² = 72 N.'],
@@ -285,7 +312,7 @@ window.GAME_DATA = {
           { who: 'killa', text: 'El tanque de reserva tiene un candado de tres números. Los cálculos de la junta abrirán el camino.' }
         ]},
         {
-          type: 'numeric', title: 'El candado del tanque', lock: true,
+          type: 'numeric', speaker: 'killa', title: 'El candado del tanque', lock: true,
           prompt: 'Resuelve los tres problemas: cada resultado es un número del candado. (Datos hipotéticos para practicar.)',
           problems: [
             { q: 'Un sistema de riego organiza 10 turnos diarios durante 4 días. ¿Cuántos turnos se realizarán?', answer: 40, tolerance: 0, unit: 'turnos' },
@@ -295,7 +322,7 @@ window.GAME_DATA = {
           hints: ['Multiplicación, división y resta: 10 × 4, 100 ÷ 5, 200 − 50.']
         },
         {
-          type: 'numeric', title: 'Caudal y volumen',
+          type: 'numeric', speaker: 'killa', title: 'Caudal y volumen',
           prompt: 'La comunidad reparte un caudal de 6 L/s en turnos de 2 horas. Usa V = Q × t (1 hora = 3.600 s; 1 m³ = 1.000 L).',
           problems: [
             { q: '¿Cuántos litros recibe una parcela en un turno de 2 horas?', answer: 43200, tolerance: 0, unit: 'L' },
@@ -317,7 +344,7 @@ window.GAME_DATA = {
           wrongTip: 'A fair table needs all the information: who, how long and how much water.'
         },
         {
-          type: 'turns', title: 'La tabla de turnos',
+          type: 'turns', speaker: 'lucia', title: 'La tabla de turnos',
           prompt: 'Hay 6 horas (360 minutos) de agua al día. Hasta hoy todas las familias recibían 90 minutos, sin importar el tamaño de su parcela. Reparte el tiempo en proporción a la superficie de cada parcela.',
           totalMinutes: 360, step: 15, start: 90,
           families: [
@@ -359,7 +386,7 @@ window.GAME_DATA = {
           { who: 'killa', text: 'El problema: no hay un horario claro; algunos usan más agua de la que les corresponde y otros se quedan sin regar. Eso genera peleas.' }
         ]},
         {
-          type: 'sort', title: '¿Bien o servicio?',
+          type: 'sort', speaker: 'killa', title: '¿Bien o servicio?',
           prompt: 'Para cada idea de emprendimiento, clasifica qué se ofrece: un bien (algo tangible, que se puede tocar) o un servicio.',
           bins: ['Bien (tangible)', 'Servicio'],
           items: [
@@ -373,7 +400,7 @@ window.GAME_DATA = {
           hints: ['Si lo puedes tocar, es un bien.', 'Organizar, instalar y coordinar son actividades: servicios.']
         },
         {
-          type: 'match', title: 'Matriz de necesidades',
+          type: 'match', speaker: 'killa', title: 'Matriz de necesidades',
           prompt: 'Relaciona cada idea con lo que soluciona.',
           pairs: [
             ['Horario de turnos de riego', 'Evita confusiones y organiza los turnos'],
@@ -384,7 +411,7 @@ window.GAME_DATA = {
           hints: ['Las válvulas controlan el paso del agua; el grupo mejora la comunicación.']
         },
         {
-          type: 'matrix', title: 'Matriz de viabilidad',
+          type: 'matrix', speaker: 'killa', title: 'Matriz de viabilidad',
           prompt: 'Suma los puntajes (1 a 3) de cada solución y elige la más viable.',
           criteria: ['Responde a la necesidad inmediata', 'Es viable con recursos y organización disponible', 'Mantiene un costo accesible', 'Favorece la equidad y sostenibilidad'],
           solutions: [
