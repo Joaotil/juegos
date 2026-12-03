@@ -4,7 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-The repository is nearly empty: `README.md` (contains only `# juegos`) is the only tracked file. There is no source code, package manifest, build, lint or test setup yet, so no commands are documented. Add them here once they exist.
+- `escape-room-lloa/`: educational escape room (plain HTML/CSS/JS, no build). Open `escape-room-lloa/index.html` directly in a browser. Content lives in `js/missions.js`; logic in the other `js/` files.
+- Test: `node escape-room-lloa/tests/recorrido.js [shots-dir] [width] [height]` plays the whole game with Playwright and fails on console errors.
 
 ## Design rule
 

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guardianes del Agua · El Agua de Lloa</title>
+  <meta name="description" content="Escape room educativo interdisciplinario sobre la distribución justa del agua de riego en Lloa, Pichincha, Ecuador.">
+  <meta name="theme-color" content="#2f5d3a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6C22 22 14 32 14 42a18 18 0 0 0 36 0C50 32 42 22 32 6z' fill='%234f9cc0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-screen="welcome">
+  <!-- Paisaje animado (lo dibuja js/scene.js) -->
+  <div id="scene" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- Barra superior -->
+  <header id="hud" hidden>
+    <div class="hud-brand"><span class="logo-drop" aria-hidden="true"></span><span id="hud-mission">El Agua de Lloa</span></div>
+    <div class="hud-progress" aria-label="Progreso">
+      <ul id="hud-keys" class="slots" aria-label="Llaves obtenidas"></ul>
+      <div class="bar"><span id="hud-progress"></span></div>
+      <small id="hud-progress-label"></small>
+    </div>
+    <div class="hud-stats">
+      <span class="stat" title="Puntuación">★ <b id="hud-score">0</b></span>
+      <span class="stat" title="Tiempo">⏱ <b id="hud-time">00:00</b></span>
+      <button id="btn-sound" class="hud-btn" aria-pressed="true"><span aria-hidden="true">♪</span><span class="lbl">Sonido: sí</span></button>
+      <button id="btn-pause" class="hud-btn"><span aria-hidden="true">❚❚</span><span class="lbl">Pausa</span></button>
+    </div>
+  </header>
+
+  <!-- Aquí aparecen las tarjetas de bienvenida, mapa y retos -->
+  <main id="stage"></main>
+
+  <!-- Medidor de equidad (decisión final) -->
+  <aside id="equity" aria-label="Medidor de equidad">
+    <span class="equity-label">Equidad</span>
+    <div class="equity-tube"><span class="equity-fill"></span></div>
+    <b class="equity-val">0%</b>
+  </aside>
+
+  <!-- Cuadro de diálogo -->
+  <section id="dialogue" hidden aria-live="polite">
+    <div class="dlg-portrait"></div>
+    <div class="dlg-body">
+      <p class="dlg-meta"><b class="dlg-name"></b> <span class="dlg-role"></span> <span class="lang-badge dlg-lang" hidden>EN</span><span class="dlg-count"></span></p>
+      <p class="dlg-text"></p>
+    </div>
+    <button class="dlg-next" aria-label="Continuar">Continuar <span aria-hidden="true">▸</span></button>
+  </section>
+
+  <!-- Pausa -->
+  <div id="pause" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="pause-card">
+      <h2 id="pause-title">Juego en pausa</h2>
+      <p id="pause-stats" class="muted"></p>
+      <button class="btn btn--primary" data-p="resume">Continuar</button>
+      <button class="btn btn--ghost" data-p="home">Ir a la pantalla de inicio</button>
+      <button class="btn btn--danger" data-p="restart">Reiniciar desde cero</button>
+      <p class="fine">Tu progreso se guarda automáticamente en este navegador.</p>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+
+  <!-- Orden de carga: contenido → utilidades → lógica -->
+  <script src="js/missions.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/challenges.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
