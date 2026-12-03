@@ -503,7 +503,7 @@ input[type="range"] { width: 100%; accent-color: var(--rojo); height: 28px; }
   .card--welcome { padding: 24px 18px 20px; }
   .stop-dot { width: 36px; height: 36px; font-size: .9rem; }
   .stop-dot svg { width: 18px; height: 18px; }
-  .stop-label { font-size: .66rem; padding: 0 5px; }
+  .stop-label { font-size: .66rem; padding: 0 5px; max-width: 62px; text-align: center; line-height: 1.15; }
   #equity { left: auto; right: 8px; top: auto; bottom: 8px; transform: translateY(calc(100% + 30px)); padding: 8px; grid-auto-flow: column; }
   .has-meter #equity { transform: none; }
   .equity-label { writing-mode: horizontal-tb; transform: none; }

@@ -140,7 +140,7 @@ const URL = 'file://' + path.join(__dirname, '..', 'index.html');
   const st = await page.evaluate(() => Game.state);
   console.log(`Fase: ${st.phase} · puntos ${st.score}/${st.maxScore} · llaves ${st.keys.join(', ')} · errores consola: ${errors.length}`);
   assert.strictEqual(st.phase, 'done');
-  assert.strictEqual(st.keys.length, 5);
+  assert.strictEqual(st.keys.length, 6);
   assert.ok(st.acta.criteria.length >= 4, 'acta firmada');
 
   // Guardado: al recargar, la bienvenida ofrece continuar

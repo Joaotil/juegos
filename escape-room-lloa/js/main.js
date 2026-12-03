@@ -15,7 +15,7 @@
     const el = await UI.mount(`
       <p class="eyebrow">${esc(DATA.project)}</p>
       <h1 class="logo"><span class="logo-drop" aria-hidden="true"></span>${esc(DATA.title)}<em>${esc(DATA.subtitle)}</em></h1>
-      <p class="lead">Lloa, Pichincha. El agua ya no alcanza para todas las parcelas de mashua y los turnos de riego generan conflictos. Supera cinco misiones, reúne las llaves y ayuda a la comunidad a decidir un reparto justo del agua.</p>
+      <p class="lead">Lloa, Pichincha. El agua ya no alcanza para todas las parcelas de mashua y los turnos de riego generan conflictos. Supera seis misiones, reúne las llaves y ayuda a la comunidad a decidir un reparto justo del agua.</p>
       <div class="cast">${['killa', 'lucia', 'oscar', 'nicolas'].map(w => `<figure>${Characters.portrait(w)}<figcaption>${esc(DATA.characters[w].name)}</figcaption></figure>`).join('')}</div>
       <div class="welcome-actions">
         ${saved ? `<button class="btn btn--primary" data-act="continue">Continuar aventura</button><button class="btn btn--ghost" data-act="new">Nueva partida</button>`
@@ -54,10 +54,6 @@
     Scene.show('valle');
     await UI.clearStage();
     await Dialogue.play(DATA.intro);
-    const r = await Challenges.run(DATA.introOrder, { eyebrow: 'Orden de Killa · Inglés' });
-    award(r);
-    await UI.clearStage();
-    await Dialogue.play(DATA.introOrder.success);
     S().phase = 'map'; Game.save();
     route();
   }
@@ -92,7 +88,7 @@
           const done = i < s.mission, current = i === progress;
           return `<button class="stop ${done ? 'is-done' : ''} ${current ? 'is-current' : ''}" style="left:${pos[i].x / 10}%;top:${pos[i].y / 2.2}%" ${current ? '' : 'disabled'} data-i="${i}">
             <span class="stop-dot">${done ? UI.rewardIcon(st.reward, 26) : i === stops.length - 1 ? '🧰' : i + 1}</span>
-            <span class="stop-label">${esc(st.label)}</span></button>`;
+            <span class="stop-label">${esc(st.label).replace('Emprendimiento', 'Empren&shy;dimiento')}</span></button>`;
         }).join('')}
       </div>
       <p class="map-next">${progress < DATA.missions.length ? `Próxima: <b>Misión ${progress + 1} · ${esc(DATA.missions[progress].title)}</b>` : 'Próximo: <b>abrir el cofre del agua</b>'}</p>
@@ -272,7 +268,7 @@
       if (e.key === 'Escape' && document.body.dataset.screen === 'game') overlay.hidden ? open() : close();
     });
     $('#pause-stats').textContent = '';
-    pauseBtn.addEventListener('click', () => { $('#pause-stats').textContent = `${S().keys.length} de 5 misiones · ${S().score} puntos · ${Game.formatTime(S().elapsed)}`; });
+    pauseBtn.addEventListener('click', () => { $('#pause-stats').textContent = `${S().keys.length} de ${DATA.missions.length} misiones · ${S().score} puntos · ${Game.formatTime(S().elapsed)}`; });
   }
 
   /* ---------- Arranque ---------- */

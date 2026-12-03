@@ -248,7 +248,7 @@
   async function titleCard(m) {
     const el = document.createElement('div');
     el.className = 'title-card';
-    el.innerHTML = `<p class="eyebrow">Misión ${m.number} de 5 · ${escapeHTML(m.subject)}</p>
+    el.innerHTML = `<p class="eyebrow">Misión ${m.number} de ${window.GAME_DATA.missions.length} · ${escapeHTML(m.subject)}</p>
       <h1>${escapeHTML(m.title)}</h1><p class="place">${escapeHTML(m.place)}</p>`;
     document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add('is-in'));

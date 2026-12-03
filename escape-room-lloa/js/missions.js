@@ -47,29 +47,8 @@ window.GAME_DATA = {
     { who: 'killa', text: 'Hola, soy Killa y vivo en Lloa. Nuestra comunidad enfrenta un problema: cada vez tenemos menos agua para regar nuestros cultivos.' },
     { who: 'lucia', text: 'Mi familia no recibe suficiente agua durante su turno y nuestros cultivos se están secando.' },
     { who: 'oscar', text: 'Nuestros antepasados nos enseñaron a compartir el agua mediante acuerdos y turnos organizados.' },
-    { who: 'killa', text: 'Nuestra misión es superar cinco retos para encontrar una solución justa. ¿Están listos?' }
+    { who: 'killa', text: 'Nuestra misión es superar seis retos para encontrar una solución justa. ¿Están listos?' }
   ],
-
-  /* Orden 1 de Killa (Inglés) — se juega al terminar la introducción */
-  introOrder: {
-    type: 'choice', lang: 'en', speaker: 'killa',
-    title: 'Order 1 — The Keys',
-    prompt: 'Guardians, listen to me, I am Killa and my order is to find my 3 keys hidden in the community: the Key of Order in the canal, the Key of Life in the crops and the Key of Fair Time in the tank. Only if you find all 3 keys and bring me the evidence of each one will you be able to open the water chest and end the fights when the water trucks arrive.',
-    options: [
-      { text: 'We will find the three keys and bring the evidence to open the water chest.', correct: true },
-      { text: 'We promise to search the community, the canal and the tank for the keys.' },
-      { text: 'We will work together to find the keys and stop the fights over water.' }
-    ],
-    hints: [
-      'Traducción: Killa pide encontrar las 3 llaves Y traer la evidencia de cada una para abrir el cofre del agua.',
-      'La respuesta completa menciona las tres llaves, la evidencia y el cofre (water chest).'
-    ],
-    wrongTip: 'Close! Killa asks for two things: the keys AND the evidence to open the chest.',
-    success: [
-      { who: 'killa', lang: 'en', text: 'Great, guardians! Find the keys and bring me the evidence.' },
-      { who: 'nicolas', text: 'Las llaves están repartidas por la comunidad. Cada misión superada abre un nuevo tramo del camino.' }
-    ]
-  },
 
   /* ---------------- MISIONES ---------------- */
   missions: [
@@ -241,18 +220,6 @@ window.GAME_DATA = {
           { who: 'lucia', text: 'Necesitamos transportar agua en un carrito, pero cuando está muy cargado cuesta más moverlo.' }
         ]},
         {
-          type: 'choice', lang: 'en', speaker: 'killa',
-          title: 'Order — Find the Key of Force',
-          prompt: 'Water does not reach the crops by itself. We need to understand how force and acceleration move objects. Solve the challenge and prove that you can use force correctly: without this key, water will not reach its destination. What will you do?',
-          options: [
-            { text: 'Go to the machines and understand how force and acceleration move objects to transport water to the crops.', correct: true },
-            { text: 'Use more water and wait for the rain to help the crops grow without using machines.' },
-            { text: 'Organize the families into turns and calculate how much water each one needs.' }
-          ],
-          hints: ['Traducción: el agua no llega sola; hay que entender cómo la fuerza y la aceleración mueven objetos.'],
-          wrongTip: 'That is important too, but this order is about force and acceleration.'
-        },
-        {
           type: 'choice', speaker: 'lucia',
           title: 'El instrumento del experimento',
           prompt: 'En el experimento jalamos una patineta con galones de agua usando una cuerda. ¿Con qué instrumento medimos la fuerza y en qué unidad?',
@@ -330,18 +297,6 @@ window.GAME_DATA = {
           ],
           hints: ['2 horas = 7.200 segundos.', 'V = 6 × 7.200 = 43.200 L; divide entre 1.000 para obtener m³.'],
           success: [{ who: 'killa', text: 'Si cada uno de los tres turnos dura 2 horas, se distribuyen 129,6 m³ en total, siempre que el caudal se mantenga constante.' }]
-        },
-        {
-          type: 'choice', lang: 'en', speaker: 'killa',
-          title: 'Turns Challenge',
-          prompt: 'What should your table have so the turn is fair?',
-          options: [
-            { text: 'Who irrigates first, for how long and with how much water, calculating the force to move the cart and the time it takes to fill the tank.', correct: true },
-            { text: 'Only who irrigates first, without saying for how long or with how much water.' },
-            { text: 'Only how much water each family uses, without saying who goes first or for how long.' }
-          ],
-          hints: ['Traducción: una tabla justa dice QUIÉN riega, CUÁNTO TIEMPO y CON CUÁNTA AGUA.'],
-          wrongTip: 'A fair table needs all the information: who, how long and how much water.'
         },
         {
           type: 'turns', speaker: 'lucia', title: 'La tabla de turnos',
@@ -438,6 +393,77 @@ window.GAME_DATA = {
           success: [{ who: 'killa', text: '¡Excelente! Organizar turnos justos, elaborar un calendario firmado y utilizar responsablemente el agua.' }]
         }
       ]
+    },
+
+    /* ===== MISIÓN 6 — INGLÉS (órdenes de Killa) ===== */
+    {
+      id: 'ingles', number: 6, subject: 'Inglés',
+      title: 'Las órdenes de Killa',
+      place: 'El mirador del valle',
+      scene: 'valle',
+      reward: { id: 'palabra', name: 'Llave de la Palabra', en: 'Key of the Word', color: '#7a5ca8' },
+      steps: [
+        { type: 'dialogue', lines: [
+          { who: 'nicolas', text: 'Misión 6 — Inglés. Killa da sus órdenes en inglés. Escuchen con atención: cada respuesta debe ser completa.' },
+          { who: 'killa', lang: 'en', text: 'Guardians, you have learned a lot. Now listen to my orders and answer in English.' }
+        ]},
+        {
+          type: 'choice', lang: 'en', speaker: 'killa',
+          title: 'Order 1 — The Keys',
+          prompt: 'Guardians, listen to me, I am Killa and my order is to find my 3 keys hidden in the community: the Key of Order in the canal, the Key of Life in the crops and the Key of Fair Time in the tank. Only if you find all 3 keys and bring me the evidence of each one will you be able to open the water chest and end the fights when the water trucks arrive.',
+          options: [
+            { text: 'We will find the three keys and bring the evidence to open the water chest.', correct: true },
+            { text: 'We promise to search the community, the canal and the tank for the keys.' },
+            { text: 'We will work together to find the keys and stop the fights over water.' }
+          ],
+          hints: [
+            'Traducción: Killa pide encontrar las 3 llaves Y traer la evidencia de cada una para abrir el cofre del agua.',
+            'La respuesta completa menciona las tres llaves, la evidencia y el cofre (water chest).'
+          ],
+          wrongTip: 'Close! Killa asks for two things: the keys AND the evidence to open the chest.',
+          success: [
+            { who: 'killa', lang: 'en', text: 'Great, guardians! Find the keys and bring me the evidence.' }
+          ]
+        },
+        {
+          type: 'choice', lang: 'en', speaker: 'killa',
+          title: 'Order — Find the Key of Force',
+          prompt: 'Water does not reach the crops by itself. We need to understand how force and acceleration move objects. Solve the challenge and prove that you can use force correctly: without this key, water will not reach its destination. What will you do?',
+          options: [
+            { text: 'Go to the machines and understand how force and acceleration move objects to transport water to the crops.', correct: true },
+            { text: 'Use more water and wait for the rain to help the crops grow without using machines.' },
+            { text: 'Organize the families into turns and calculate how much water each one needs.' }
+          ],
+          hints: ['Traducción: el agua no llega sola; hay que entender cómo la fuerza y la aceleración mueven objetos.'],
+          wrongTip: 'That is important too, but this order is about force and acceleration.'
+        },
+        {
+          type: 'memory', speaker: 'killa', title: 'Water words',
+          prompt: 'Match each English word with its meaning in Spanish.',
+          lang: 'en',
+          pairs: [
+            ['Water', 'Agua'],
+            ['Crops', 'Cultivos'],
+            ['Turn', 'Turno'],
+            ['Fair', 'Justo'],
+            ['Schedule', 'Horario'],
+            ['Key', 'Llave']
+          ],
+          hints: ['“Crops” son los cultivos; “schedule” es un horario.']
+        },
+        {
+          type: 'choice', lang: 'en', speaker: 'killa', key: true,
+          title: 'Turns Challenge',
+          prompt: 'What should your table have so the turn is fair?',
+          options: [
+            { text: 'Who irrigates first, for how long and with how much water, calculating the force to move the cart and the time it takes to fill the tank.', correct: true },
+            { text: 'Only who irrigates first, without saying for how long or with how much water.' },
+            { text: 'Only how much water each family uses, without saying who goes first or for how long.' }
+          ],
+          hints: ['Traducción: una tabla justa dice QUIÉN riega, CUÁNTO TIEMPO y CON CUÁNTA AGUA.'],
+          wrongTip: 'A fair table needs all the information: who, how long and how much water.'
+        },
+      ]
     }
   ],
 
@@ -445,8 +471,8 @@ window.GAME_DATA = {
   finale: {
     scene: 'cofre',
     before: [
-      { who: 'nicolas', text: 'Con las cuatro llaves y el Sello del Acuerdo, los guardianes llegan a la plaza. El cofre del agua los espera.' },
-      { who: 'killa', text: 'Cada llave es una evidencia: el orden de los antepasados, la vida de la mashua, la fuerza para mover el agua y el tiempo justo. Falta una última orden.' }
+      { who: 'nicolas', text: 'Con las llaves, el Sello del Acuerdo y la Llave de la Palabra, los guardianes llegan a la plaza. El cofre del agua los espera.' },
+      { who: 'killa', text: 'Cada llave es una evidencia: el orden de los antepasados, la vida de la mashua, la fuerza para mover el agua y el tiempo justo, el acuerdo y la palabra. Falta una última orden.' }
     ],
     riddle: {
       type: 'choice', lang: 'en', speaker: 'killa',

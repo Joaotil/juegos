@@ -20,12 +20,13 @@ El progreso se guarda solo en el navegador (LocalStorage). Si recargas la págin
 
 | Etapa | Asignatura | Recompensa | Mecánicas |
 |---|---|---|---|
-| Introducción | Inglés (Orden 1 de Killa) | — | Diálogos y opción múltiple |
+| Introducción | — | — | Diálogos con los personajes |
 | Misión 1 · La acequia de los antepasados | Historia | Llave del Orden | Encontrar objetos en el paisaje, ordenar el recorrido del agua, abrir las compuertas por turnos, relacionar el glosario, pregunta clave |
 | Misión 2 · Mutaciones de la mashua | Biología | Llave de la Vida | Completar palabras, memoria de términos (cartas), relacionar tipos de mutación, clasificar diversidad arrastrando tarjetas, pregunta clave |
-| Misión 3 · La fuerza del carrito | Física + Inglés | Llave de la Fuerza | Orden en inglés, dinamómetro, cálculo con los datos del experimento, simulador F = m · a, pregunta clave |
-| Misión 4 · El tiempo justo | Matemáticas + Inglés | Llave del Tiempo Justo | Candado numérico, caudal y volumen, reto en inglés, tabla de turnos proporcional, pregunta clave |
+| Misión 3 · La fuerza del carrito | Física | Llave de la Fuerza | Dinamómetro, cálculo con los datos del experimento, simulador F = m · a, pregunta clave |
+| Misión 4 · El tiempo justo | Matemáticas | Llave del Tiempo Justo | Candado numérico, caudal y volumen, tabla de turnos proporcional, pregunta clave |
 | Misión 5 · Una solución para todos | Emprendimiento | Sello del Acuerdo | Clasificar bienes y servicios, matriz de necesidades, matriz de viabilidad, pregunta clave |
+| Misión 6 · Las órdenes de Killa | Inglés | Llave de la Palabra | Order 1 (The Keys), orden de la fuerza, memoria de vocabulario, Turns Challenge |
 | Final · El cofre del agua | Todas | — | Acertijo en inglés, 5 casos de la asamblea (decisión + justificación), acta firmada con criterios equitativos |
 
 **Puntuación:**
