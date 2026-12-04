@@ -524,12 +524,13 @@ window.GAME_DATA = {
       },
       {
         who: 'killa', title: 'Llega el tanquero',
-        situation: 'When the water truck arrives, many families want to fill their tanks at the same time and arguments begin. What should the neighbors do?',
+        situation: 'Now I want to know how you will solve the problem of water turns in your community. When the water truck arrives, many families want to fill their tanks at the same time and this can cause arguments. What should the neighbors do to organize the turns fairly, respect each family and make sure that everyone receives the water they need?',
+        promptAudio: 'audio/ingles/tanquero-killa.mp3',
         lang: 'en',
         decisions: [
-          { text: 'Create a clear schedule, respect each family’s turn and share the water fairly.', correct: true },
-          { text: 'Let the first families take all the water, even if the others receive nothing.' },
-          { text: 'Argue with each other until someone decides who can use the water.' }
+          { text: 'They should create a clear schedule, respect each family’s turn and share the water fairly.', correct: true, audio: 'audio/ingles/tanquero-a.mp3' },
+          { text: 'They should let the first family take all the water, even if the others receive nothing.', audio: 'audio/ingles/tanquero-b.mp3' },
+          { text: 'They should argue with each other until someone decides who can use the water.', audio: 'audio/ingles/tanquero-c.mp3' }
         ],
         criteria: [
           { text: 'Transparencia: turnos claros y conocidos por todos.', correct: true },

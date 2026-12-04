@@ -31,6 +31,19 @@
   }
   const num = v => readings(v)[0];
 
+  /* Opción de respuesta; si trae audio, se agrega un botón 🔊 para escucharla */
+  function optionHTML(o, i, lang, listItem) {
+    const btn = `<button class="option" data-i="${i}" ${lang === 'en' ? 'lang="en"' : ''}><span class="option-letter">${'ABCD'[i]}</span><span>${esc(o.text)}</span></button>`;
+    if (!o.audio) return listItem ? btn.replace('<button class="option"', '<button class="option" role="listitem"') : btn;
+    return `<div class="option-row" ${listItem ? 'role="listitem"' : ''}>${btn}<button class="option-say" data-say="${i}" aria-label="Escuchar la opción ${'ABCD'[i]}">🔊</button></div>`;
+  }
+  function wireSay(root, list, lang) {
+    root.querySelectorAll('.option-say').forEach(b => b.addEventListener('click', () => {
+      const o = list[+b.dataset.say];
+      Voice.say(o.text, 'nicolas', { lang, audio: o.audio });
+    }));
+  }
+
   /* =================== TIPOS =================== */
   const TYPES = {
 
@@ -40,17 +53,14 @@
       return {
         noCheck: true,
         html: `<div class="options" role="list">${opts.map((o, i) =>
-          `<div class="option-row" role="listitem"><button class="option" data-i="${i}" ${step.lang === 'en' ? 'lang="en"' : ''}><span class="option-letter">${'ABCD'[i]}</span><span>${esc(o.text)}</span></button>${o.audio ? `<button class="option-say" data-say="${i}" aria-label="Escuchar la opción ${'ABCD'[i]}">🔊</button>` : ''}</div>`).join('')}</div>`,
+          optionHTML(o, i, step.lang, true)).join('')}</div>`,
         mount(el, api) {
           el.querySelectorAll('.option').forEach(b => b.addEventListener('click', () => {
             const o = opts[+b.dataset.i];
             if (o.correct) { b.classList.add('is-correct'); el.querySelectorAll('.option').forEach(x => x.disabled = true); api.solved(); }
             else { b.classList.add('is-wrong'); b.disabled = true; api.failed(); }
           }));
-          el.querySelectorAll('.option-say').forEach(b => b.addEventListener('click', () => {
-            const o = opts[+b.dataset.say];
-            Voice.say(o.text, 'nicolas', { lang: step.lang, audio: o.audio });
-          }));
+          wireSay(el, opts, step.lang);
         }
       };
     },
@@ -583,9 +593,10 @@
       return {
         noCheck: true,
         html: `<p class="situation" ${step.lang === 'en' ? 'lang="en"' : ''}>${esc(step.situation)}</p>
-          <div class="case-stage" data-stage="0"><p class="q">1. ¿Qué decide la asamblea?</p><div class="options">${decisions.map((d, i) => `<button class="option" data-i="${i}" ${step.lang === 'en' ? 'lang="en"' : ''}><span class="option-letter">${'ABC'[i]}</span><span>${esc(d.text)}</span></button>`).join('')}</div></div>
+          <div class="case-stage" data-stage="0"><p class="q">1. ¿Qué decide la asamblea?</p><div class="options">${decisions.map((d, i) => optionHTML(d, i, step.lang)).join('')}</div></div>
           <div class="case-stage" data-stage="1" hidden><p class="q">2. ¿Qué criterio justifica esa decisión?</p><div class="options">${criteria.map((d, i) => `<button class="option" data-i="${i}"><span class="option-letter">${'ABC'[i]}</span><span>${esc(d.text)}</span></button>`).join('')}</div></div>`,
         mount(el, api) {
+          wireSay(el.querySelector('[data-stage="0"]'), decisions, step.lang);
           el.querySelectorAll('.case-stage').forEach(st => st.addEventListener('click', e => {
             const b = e.target.closest('.option'); if (!b || b.disabled) return;
             const s = +st.dataset.stage, list = s === 0 ? decisions : criteria, o = list[+b.dataset.i];
