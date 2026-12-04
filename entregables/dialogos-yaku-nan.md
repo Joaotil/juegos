@@ -2,7 +2,7 @@
 
 ## Diálogos de los personajes
 
-Las líneas marcadas con *(audio)* tienen voz grabada (Narrador, Yaku y Sisa).
+Las líneas marcadas con *(audio)* tienen voz grabada.
 
 ## 1. Presentación y el problema
 
@@ -16,11 +16,17 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Narrador, Yaku y Sisa).
 
 **YAKU:** ¡Y tampoco se olviden de mí! Soy Yaku, una pequeña gota de agua. Mi recorrido debería continuar por estas acequias hasta llegar a los cultivos, pero ahora encuentro obstáculos por todas partes. *(audio yaku-01)*
 
-**KILLA:** Pero tenemos un problema. Esta mañana el agua no llegaba a mis terrenos.
+**KILLA:** Pero tenemos un problema. Esta mañana seguí la acequia y la encontré tapada con tierra, piedras, hojas y basura.
 
-**KILLA:** Seguí la acequia y la encontré tapada con tierra, piedras, hojas y basura. Si no hacemos algo, perderemos la quinua.
+**KILLA:** ¡Esto no puede seguir así! La acequia está obstruida y el agua apenas llega a los cultivos. Si no hacemos algo pronto, nuestra producción de quinua podría verse afectada. *(audio killa-01)*
+
+**INTI:** ¿Qué ocurrió, Killa? Ayer pasé por aquí y el agua todavía circulaba.
+
+**KILLA:** Ese es precisamente el problema, Inti. Las acequias necesitan mantenimiento. No podemos esperar a que se deterioren completamente para actuar. *(audio killa-02)*
 
 **YAKU:** Claro. Antes podía recorrer las acequias sin dificultades, pero ahora encuentro basura, piedras y sedimentos que impiden que el agua avance correctamente. Si las acequias no reciben mantenimiento, muchos cultivos pueden quedarse sin el agua que necesitan. *(audio yaku-02)*
+
+**KILLA:** Entonces tenemos que encontrar una solución antes de que el problema empeore. *(audio killa-03)*
 
 **SISA:** ¡Esperen! Creo que tengo algo que puede ayudarnos. Encontré este cuaderno entre los documentos de nuestra comunidad. Tiene seis registros relacionados con el agua, la agricultura y el mantenimiento de las acequias. *(audio sisa-01)*
 
@@ -40,7 +46,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Narrador, Yaku y Sisa).
 
 **SISA:** El primer registro habla de nuestros antepasados y de cómo aprovechaban el agua.
 
-**KILLA:** Construyeron canales increíbles… y sabían que había que cuidarlos.
+**KILLA:** Nuestros antepasados construyeron sistemas para conducir el agua hacia los terrenos agrícolas. Gracias a estos conocimientos, muchas comunidades pudieron desarrollar la agricultura y aprovechar mejor los recursos naturales. *(audio killa-04)*
 
 **YAKU:** ¡Exactamente! Mi recorrido por las acequias es parte de una historia mucho más antigua. Las personas han buscado diferentes maneras de transportar y aprovechar el agua. *(audio yaku-05)*
 
@@ -68,7 +74,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Narrador, Yaku y Sisa).
 
 ### Antes de los juegos
 
-**KILLA:** La quinua necesita agua, luz, nutrientes y buen suelo para crecer.
+**KILLA:** La quinua es importante para nuestra comunidad porque forma parte de nuestra producción agrícola y alimentación. Sin embargo, para desarrollarse necesita condiciones adecuadas, como luz, nutrientes, agua y un suelo apropiado. *(audio killa-05)*
 
 **YAKU:** Yo también formo parte de ese proceso. El agua es fundamental para los seres vivos y participa en diferentes funciones de las plantas. *(audio yaku-06)*
 

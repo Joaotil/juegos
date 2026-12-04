@@ -9,7 +9,7 @@
    10 preguntas, matriz de viabilidad y documento de Inglés.
 
    Diálogo: [hablante, texto, audio opcional]. Hablantes: killa, inti, sisa, yaku, narr.
-   El audio (p. ej. 'yaku-01', 'sisa-05' o 'narr-02') es assets/sounds/<personaje>/<audio>.mp3.
+   El audio (p. ej. 'yaku-01', 'sisa-05', 'killa-03' o 'narr-02') es assets/sounds/<personaje>/<audio>.mp3.
 
    Tipos de juego (campo "type"):
      memory    memoria: voltear cartas y encontrar parejas
@@ -49,9 +49,12 @@ const GAME_DATA = {
     ['inti',  'Yo soy Inti, el más curioso de la comunidad. ¡Me encargo de investigar y encontrar las pistas!'],
     ['sisa',  'Mi nombre es Sisa. Soy dirigente comunitario: organizo a los vecinos y busco soluciones para todos.'],
     ['yaku',  '¡Y tampoco se olviden de mí! Soy Yaku, una pequeña gota de agua. Mi recorrido debería continuar por estas acequias hasta llegar a los cultivos, pero ahora encuentro obstáculos por todas partes.', 'yaku-01'],
-    ['killa', 'Pero tenemos un problema. Esta mañana el agua no llegaba a mis terrenos.'],
-    ['killa', 'Seguí la acequia y la encontré tapada con tierra, piedras, hojas y basura. Si no hacemos algo, perderemos la quinua.'],
+    ['killa', 'Pero tenemos un problema. Esta mañana seguí la acequia y la encontré tapada con tierra, piedras, hojas y basura.'],
+    ['killa', '¡Esto no puede seguir así! La acequia está obstruida y el agua apenas llega a los cultivos. Si no hacemos algo pronto, nuestra producción de quinua podría verse afectada.', 'killa-01'],
+    ['inti',  '¿Qué ocurrió, Killa? Ayer pasé por aquí y el agua todavía circulaba.'],
+    ['killa', 'Ese es precisamente el problema, Inti. Las acequias necesitan mantenimiento. No podemos esperar a que se deterioren completamente para actuar.', 'killa-02'],
     ['yaku',  'Claro. Antes podía recorrer las acequias sin dificultades, pero ahora encuentro basura, piedras y sedimentos que impiden que el agua avance correctamente. Si las acequias no reciben mantenimiento, muchos cultivos pueden quedarse sin el agua que necesitan.', 'yaku-02'],
+    ['killa', 'Entonces tenemos que encontrar una solución antes de que el problema empeore.', 'killa-03'],
     ['sisa',  '¡Esperen! Creo que tengo algo que puede ayudarnos. Encontré este cuaderno entre los documentos de nuestra comunidad. Tiene seis registros relacionados con el agua, la agricultura y el mantenimiento de las acequias.', 'sisa-01'],
     ['sisa',  'Cada uno contiene una pista que debemos descubrir mediante diferentes conocimientos. Hay seis desafíos y necesitamos resolverlos todos para completar el registro.', 'sisa-02'],
     ['yaku',  '¡Eso significa que podremos descubrir cómo recuperar mi recorrido!', 'yaku-03'],
@@ -68,7 +71,7 @@ const GAME_DATA = {
       objective: 'Descubre los secretos del agua andina y abre el sello del cronista.',
       intro: [
         ['sisa',  'El primer registro habla de nuestros antepasados y de cómo aprovechaban el agua.'],
-        ['killa', 'Construyeron canales increíbles… y sabían que había que cuidarlos.'],
+        ['killa', 'Nuestros antepasados construyeron sistemas para conducir el agua hacia los terrenos agrícolas. Gracias a estos conocimientos, muchas comunidades pudieron desarrollar la agricultura y aprovechar mejor los recursos naturales.', 'killa-04'],
         ['yaku',  '¡Exactamente! Mi recorrido por las acequias es parte de una historia mucho más antigua. Las personas han buscado diferentes maneras de transportar y aprovechar el agua.', 'yaku-05'],
         ['sisa',  'Visitante, observa la información histórica que tienes delante. Debes analizar los acontecimientos, reconocer la importancia de los sistemas de riego y responder correctamente las preguntas.', 'sisa-03'],
         ['sisa',  'Si consigues resolverlas, encontrarás la primera evidencia del cuaderno.', 'sisa-04']
@@ -134,7 +137,7 @@ const GAME_DATA = {
       scene: 'biologia', guide: 'killa',
       objective: 'Haz crecer la quinua y descubre cómo cambia según su ambiente.',
       intro: [
-        ['killa', 'La quinua necesita agua, luz, nutrientes y buen suelo para crecer.'],
+        ['killa', 'La quinua es importante para nuestra comunidad porque forma parte de nuestra producción agrícola y alimentación. Sin embargo, para desarrollarse necesita condiciones adecuadas, como luz, nutrientes, agua y un suelo apropiado.', 'killa-05'],
         ['yaku',  'Yo también formo parte de ese proceso. El agua es fundamental para los seres vivos y participa en diferentes funciones de las plantas.', 'yaku-06'],
         ['inti',  'Si cambia su ambiente, cambia su desarrollo. ¡Ayúdala a crecer!']
       ],

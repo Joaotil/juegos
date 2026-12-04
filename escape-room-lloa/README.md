@@ -50,10 +50,10 @@ escape-room-lloa/
 ├── js/art.js           Ilustraciones SVG generadas por código (paisajes, personajes, mapa)
 ├── js/game.js          Motor: pantallas, diálogos, desafíos, progreso, sonido
 ├── assets/fonts/       Tipografías Fraunces y Nunito (SIL Open Font License)
-└── assets/sounds/      Voces grabadas: narr/ (9), yaku/ (18) y sisa/ (28), en .mp3
+└── assets/sounds/      Voces grabadas: narr/ (9), yaku/ (18), sisa/ (28) y killa/ (5), en .mp3
 ```
 
-Las ilustraciones se dibujan con SVG y la música y los efectos se sintetizan con Web Audio. Las voces del Narrador, Yaku y Sisa son grabaciones: cada línea con audio lleva su nombre como tercer elemento del diálogo en `data.js` (por ejemplo `'narr-02'`, `'yaku-05'` o `'sisa-12'`), y el archivo está en `assets/sounds/<personaje>/`.
+Las ilustraciones se dibujan con SVG y la música y los efectos se sintetizan con Web Audio. Las voces del Narrador, Yaku, Sisa y Killa son grabaciones: cada línea con audio lleva su nombre como tercer elemento del diálogo en `data.js` (por ejemplo `'narr-02'`, `'yaku-05'` o `'sisa-12'`), y el archivo está en `assets/sounds/<personaje>/`.
 
 ## Cómo editar el contenido
 
