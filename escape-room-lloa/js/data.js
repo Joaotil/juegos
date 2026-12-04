@@ -206,7 +206,8 @@ const GAME_DATA = {
         ['inti',  'En nuestro experimento utilizamos un carrito que transportaba recipientes de agua. Realizamos cuatro ensayos para estudiar la relación entre la masa, la fuerza y la aceleración.', 'inti-08'],
         ['inti',  '¿Y cómo se relacionan esas tres cosas?', 'inti-09'],
         ['inti',  'Mediante la segunda ley de Newton. Esta establece que la fuerza neta aplicada sobre un objeto es igual al producto de su masa por su aceleración.', 'inti-10'],
-        ['sisa', 'Su expresión matemática es F = m × a: la fuerza en newtons, la masa en kilogramos y la aceleración en m/s².'],
+        ['sisa', 'Su expresión matemática es F = m × a.'],
+        ['inti',  'Donde F representa la fuerza en newtons, m representa la masa en kilogramos y a representa la aceleración en metros por segundo al cuadrado.', 'inti-11'],
         ['yaku',  '¡No olvides utilizar las unidades correctas! Los resultados nos ayudarán a comprender mejor el movimiento del carrito.', 'yaku-09']
       ],
       stages: [
@@ -250,8 +251,11 @@ const GAME_DATA = {
       ],
       evidence: { title: 'La fuerza que mueve el agua', text: 'Mover más masa exige más fuerza (F = m · a). Retirar piedras, sedimentos y transportar herramientas requiere organizar el trabajo.' },
       outro: [
-        ['sisa', '¡Tercera evidencia!'],
+        ['inti',  'Revisemos los resultados.', 'inti-14'],
+        ['inti',  '¡Lo conseguiste! Has completado el desafío de Física.', 'inti-12'],
+        ['sisa', 'Aquí tienes la tercera evidencia.'],
         ['yaku',  '¡Cada vez estamos más cerca! Pero todavía necesitamos saber cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado.', 'yaku-10'],
+        ['inti',  'Es verdad. No podemos organizar el riego sin comprender cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado.', 'inti-13'],
         ['narr',  'El visitante ha conseguido la tercera evidencia y ahora comprende cómo actúan las fuerzas sobre los objetos. Sin embargo, todavía necesita descubrir cuánto tiempo tarda el agua en llenar un depósito y cómo pueden aprovecharla mejor. Para responder estas preguntas deberán utilizar sus conocimientos matemáticos.', 'narr-05']
       ]
     },

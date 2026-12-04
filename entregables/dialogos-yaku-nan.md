@@ -118,7 +118,9 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **INTI:** Mediante la segunda ley de Newton. Esta establece que la fuerza neta aplicada sobre un objeto es igual al producto de su masa por su aceleración. *(audio inti-10)*
 
-**SISA:** Su expresión matemática es F = m × a: la fuerza en newtons, la masa en kilogramos y la aceleración en m/s².
+**SISA:** Su expresión matemática es F = m × a.
+
+**INTI:** Donde F representa la fuerza en newtons, m representa la masa en kilogramos y a representa la aceleración en metros por segundo al cuadrado. *(audio inti-11)*
 
 **YAKU:** ¡No olvides utilizar las unidades correctas! Los resultados nos ayudarán a comprender mejor el movimiento del carrito. *(audio yaku-09)*
 
@@ -130,9 +132,15 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 ### Al conseguir la evidencia
 
-**SISA:** ¡Tercera evidencia!
+**INTI:** Revisemos los resultados. *(audio inti-14)*
+
+**INTI:** ¡Lo conseguiste! Has completado el desafío de Física. *(audio inti-12)*
+
+**SISA:** Aquí tienes la tercera evidencia.
 
 **YAKU:** ¡Cada vez estamos más cerca! Pero todavía necesitamos saber cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado. *(audio yaku-10)*
+
+**INTI:** Es verdad. No podemos organizar el riego sin comprender cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado. *(audio inti-13)*
 
 **NARRADOR:** El visitante ha conseguido la tercera evidencia y ahora comprende cómo actúan las fuerzas sobre los objetos. Sin embargo, todavía necesita descubrir cuánto tiempo tarda el agua en llenar un depósito y cómo pueden aprovecharla mejor. Para responder estas preguntas deberán utilizar sus conocimientos matemáticos. *(audio narr-05)*
 
