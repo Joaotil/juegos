@@ -205,7 +205,7 @@ window.GAME_DATA = {
           hints: ['Piensen en la pista de Nicolás: “la mashua puede cambiar por dentro, en su ADN”.'],
           wrongTip: 'Recuerden: las mutaciones producen cambios en la información genética. ¿Cómo se llaman esos cambios?',
           success: [
-            { who: 'killa', text: '¡Muy bien! Son cambios en el ADN que pueden generar nuevas características en la mashua.' },
+            { who: 'killa', text: '¡Muy bien! Son cambios en el ADN que pueden generar nuevas características en la mashua.', audio: 'audio/killa/mision2-correcto.mp3' },
             { who: 'oscar', text: 'Algunas mutaciones son neutras y no se notan. Por eso cuidamos todas las variedades en nuestras chacras.' }
           ]
         }
@@ -258,6 +258,7 @@ window.GAME_DATA = {
           type: 'choice', speaker: 'killa', key: true,
           title: 'La pregunta de Killa',
           prompt: 'Si un carrito tiene mayor masa y queremos lograr la misma aceleración, ¿necesitamos más fuerza o menos fuerza?',
+          promptAudio: 'audio/killa/mision3-pregunta.mp3',
           options: [
             { text: 'Más fuerza.', correct: true },
             { text: 'Menos fuerza.' },
@@ -265,7 +266,8 @@ window.GAME_DATA = {
           ],
           hints: ['Acabas de comprobarlo con el carrito de 24 kg.'],
           wrongTip: 'Recuerden la segunda ley de Newton: a mayor masa, mayor fuerza para conseguir la misma aceleración.',
-          success: [{ who: 'killa', text: '¡Correcto! Necesitamos aplicar más fuerza.' }]
+          wrongAudio: 'audio/killa/mision3-pista.mp3',
+          success: [{ who: 'killa', text: '¡Correcto! Necesitamos aplicar más fuerza.', audio: 'audio/killa/mision3-correcto.mp3' }]
         }
       ]
     },
@@ -319,7 +321,8 @@ window.GAME_DATA = {
         {
           type: 'choice', speaker: 'killa', key: true,
           title: 'La pregunta de Killa',
-          prompt: '¿Qué podemos utilizar para organizar y calcular los turnos de riego de manera justa?',
+          prompt: '¿Qué podemos utilizar para garantizar y calcular los turnos de riego de manera justa?',
+          promptAudio: 'audio/killa/mision4-pregunta.mp3',
           options: [
             { text: 'Una tabla de turnos.', correct: true },
             { text: 'Un sorteo cada mañana.' },
