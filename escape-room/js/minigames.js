@@ -292,10 +292,10 @@ Object.assign(STEPS, {
       <div class="r-opts" role="group" aria-label="Answers"></div>
     </div>`,
     mount(root, s, api) {
-      let qi = 0, timer = 0;
+      let qi = 0, timer = 0, rec = null;
       const tts = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
       const box = $('.radio-box', root), q = $('.r-q', root);
-      const stop = () => { clearTimeout(timer); box.classList.remove('playing'); if (tts) speechSynthesis.cancel(); };
+      const stop = () => { clearTimeout(timer); box.classList.remove('playing'); if (rec) { rec.pause(); rec = null; } if (tts) speechSynthesis.cancel(); };
       const show = () => {
         const Q = s.questions[qi];
         $('.r-n', root).textContent = qi + 1;
@@ -304,9 +304,17 @@ Object.assign(STEPS, {
         $('.r-opts', root).innerHTML = Q.options.map((o, oi) => `<button type="button" class="r-opt" data-o="${oi}"><b>${'ABC'[oi]}</b><span>${o}</span></button>`).join('');
       };
       const play = () => {
+        const Q = s.questions[qi];
+        if (Q.audio) { // pregunta grabada por los estudiantes
+          stop();
+          const a = rec = new Audio(Q.audio);
+          box.classList.add('playing');
+          a.onended = () => { if (rec === a) stop(); };
+          a.play().catch(() => { stop(); q.hidden = false; });
+          return;
+        }
         if (!tts) { q.hidden = false; return; }
         stop();
-        const Q = s.questions[qi];
         const u = new SpeechSynthesisUtterance(`${Q.q} ... A: ${Q.options[0]} ... B: ${Q.options[1]} ... C: ${Q.options[2]}`);
         u.lang = 'en-US'; u.rate = .88;
         const v = speechSynthesis.getVoices().find(x => /^en(-|_)/i.test(x.lang)); if (v) u.voice = v;

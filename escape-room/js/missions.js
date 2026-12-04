@@ -282,12 +282,12 @@ const MISSIONS = [
     ],
     steps: [
       { type: 'radio', title: 'Mission: Save the water in Lloa!',
-        prompt: 'Presiona PLAY para escuchar cada misión en inglés y elige la respuesta correcta. Si lo necesitas, muestra el texto.',
+        prompt: 'Problem: Insufficient community water storage tanks in Lloa. Presiona PLAY, escucha cada misión y elige una de las tres respuestas para pasar a la siguiente etapa. Si lo necesitas, muestra el texto.',
         questions: [
-          { q: 'Mission 1. Identify the problem. What is the main water problem in Lloa?', options: ['Too many water tanks.', 'Not enough community water tanks.', 'Too much rain.'], answer: 1 },
-          { q: 'Mission 2. Find a solution. What can the community do to improve water storage?', options: ['Build more water tanks.', 'Waste more water.', 'Close all water deposits.'], answer: 0 },
-          { q: 'Mission 3. Save water. What should people do to save water?', options: ['Leave the taps open.', 'Use water responsibly.', 'Throw water away.'], answer: 1 },
-          { q: 'Mission 4. Protect water deposits. How can we keep community water tanks clean?', options: ['Throw garbage inside.', 'Clean and maintain them regularly.', 'Leave them uncovered.'], answer: 1 },
+          { audio: 'assets/audio/english-1.mp3', q: 'Mission 1. Identify the problem. What is the main water problem in Lloa?', options: ['Too many water tanks.', 'Not enough community water tanks.', 'Too much rain.'], answer: 1 },
+          { audio: 'assets/audio/english-2.mp3', q: 'Mission 2. Find a solution. What can the community do to improve water storage?', options: ['Build more water tanks.', 'Waste more water.', 'Close all water deposits.'], answer: 0 },
+          { audio: 'assets/audio/english-3.mp3', q: 'Mission 3. Save water. What should people do to save water?', options: ['Leave the taps open.', 'Use water responsibly.', 'Throw water away.'], answer: 1 },
+          { audio: 'assets/audio/english-4.mp3', q: 'Mission 4. Protect water deposits. How can we keep community water tanks clean?', options: ['Throw garbage inside.', 'Clean and maintain them regularly.', 'Leave them uncovered.'], answer: 1 },
           { q: 'Mission 5. Evaluate water storage. Why are more community deposits necessary?', options: ['To waste more water.', 'To store enough water for everyone.', 'To make water disappear.'], answer: 1 },
           { q: 'Mission 6. Complete the mission! What is the best way to solve the problem in Lloa?', options: ['Build more deposits and manage water responsibly.', 'Stop collecting water.', 'Use all the water without planning.'], answer: 0 }
         ] },
@@ -300,7 +300,7 @@ const MISSIONS = [
         hint: 'Two words repeat: SAVE…' }
     ],
     success: [
-      ['yaku', 'Signal at 100 %! Save water, save lives!', 'success'],
+      ['yaku', 'Congratulations! You completed all the missions. You helped Lloa find solutions to its water storage problem. Save water, save lives!', 'success'],
       ['narrador', 'Ahora el mensaje de Valle Verde también se escucha en inglés.']
     ],
     evidence: ['E11']
