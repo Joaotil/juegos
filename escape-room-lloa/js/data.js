@@ -254,6 +254,7 @@ const GAME_DATA = {
         ['inti',  'Revisemos los resultados.', 'inti-14'],
         ['inti',  '¡Lo conseguiste! Has completado el desafío de Física.', 'inti-12'],
         ['sisa', 'Aquí tienes la tercera evidencia.'],
+        ['inti',  'Ahora comprendemos mejor cómo actúan las fuerzas y cómo podemos aplicar estos conocimientos a las actividades de mantenimiento.', 'inti-20'],
         ['yaku',  '¡Cada vez estamos más cerca! Pero todavía necesitamos saber cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado.', 'yaku-10'],
         ['inti',  'Es verdad. No podemos organizar el riego sin comprender cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado.', 'inti-13'],
         ['narr',  'El visitante ha conseguido la tercera evidencia y ahora comprende cómo actúan las fuerzas sobre los objetos. Sin embargo, todavía necesita descubrir cuánto tiempo tarda el agua en llenar un depósito y cómo pueden aprovecharla mejor. Para responder estas preguntas deberán utilizar sus conocimientos matemáticos.', 'narr-05'],
@@ -456,7 +457,7 @@ const GAME_DATA = {
     decision: 'Servicio comunitario de mantenimiento',
     intro: [
       ['narr',  '¡Felicitaciones! El visitante ha conseguido superar los seis desafíos y reunir todas las evidencias del registro. Ahora los habitantes de Lloa cuentan con información suficiente para analizar las alternativas y tomar una decisión que permita mejorar el mantenimiento de las acequias.', 'narr-07'],
-      ['inti',  'Tenemos todas las pistas, pero todavía debemos tomar una decisión.'],
+      ['inti',  'Tenemos todas las pistas, pero todavía debemos tomar una decisión. ¿Cuál de las alternativas será la más conveniente?', 'inti-21'],
       ['killa', 'Recuerden que nuestra prioridad es que el agua llegue correctamente a los cultivos de quinua. Necesitamos una solución que podamos mantener y que beneficie a todos los agricultores.', 'killa-09'],
       ['yaku',  'Yo quiero volver a recorrer las acequias sin encontrar obstáculos. Pero también quiero que las personas comprendan que el agua es un recurso que debemos cuidar.', 'yaku-15'],
       ['sisa',  'Visitante, ahora tienes la responsabilidad de ayudarnos a elegir. Estas son las tres alternativas que analizamos.', 'sisa-21'],
@@ -480,7 +481,7 @@ const GAME_DATA = {
     ask: [['sisa',  '¡Interesante propuesta! ¿Podrías explicarnos por qué consideras que es la mejor opción?', 'sisa-25']],
     after: [
       ['killa', 'Estoy de acuerdo. Una buena solución debe responder a las necesidades de los agricultores y mantener nuestras acequias en buenas condiciones.'],
-      ['inti', 'Y recuerda: el mantenimiento debe ser periódico.'],
+      ['inti',  'Además, no debemos olvidar que el mantenimiento debe ser periódico. Las acequias necesitan revisiones y limpieza para evitar nuevas obstrucciones.', 'inti-22'],
       ['yaku',  '¡Entonces todavía tengo esperanza de volver a recorrer las acequias!', 'yaku-14'],
       ['sisa',  'Así será. Con organización, compromiso y participación comunitaria podemos comenzar a recuperar nuestras acequias.', 'sisa-26']
     ]
@@ -489,7 +490,7 @@ const GAME_DATA = {
   ending: [
     ['narr',  'Después de superar los seis desafíos y analizar las diferentes alternativas, el visitante ha conseguido ayudar a la comunidad de Lloa. Sus conocimientos y las evidencias reunidas permitieron tomar una decisión para mejorar el mantenimiento de las acequias.', 'narr-08'],
     ['killa', 'Hoy comprendimos que el agua es fundamental para nuestra agricultura. Cuidar las acequias significa proteger nuestros cultivos de quinua y el trabajo de nuestras familias.', 'killa-10'],
-    ['inti',  'Cada asignatura nos aportó algo: la Historia, el legado del riego; la Biología, las necesidades de los cultivos; la Física y las Matemáticas, el movimiento y el aprovechamiento del agua.'],
+    ['inti',  'También aprendimos que cada asignatura nos aporta conocimientos diferentes. La Historia nos permitió conocer el legado de los sistemas de riego; la Biología nos ayudó a comprender las necesidades de los cultivos; la Física y las Matemáticas nos permitieron analizar el movimiento y el aprovechamiento del agua.', 'inti-23'],
     ['sisa',  'Por otra parte, Emprendimiento nos enseñó a evaluar soluciones y organizar nuestros recursos, mientras que el Inglés nos permitió comprender información sobre el cuidado del agua.', 'sisa-27'],
     ['yaku',  'Y yo aprendí que no basta con que el agua exista. También necesitamos personas que se preocupen por cuidar y mantener los caminos por donde circula.', 'yaku-17'],
     ['killa', '¡Gracias por ayudarnos! Ahora tenemos una propuesta para comenzar a solucionar nuestro problema.', 'killa-11'],

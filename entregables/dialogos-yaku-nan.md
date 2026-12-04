@@ -138,6 +138,8 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **SISA:** Aquí tienes la tercera evidencia.
 
+**INTI:** Ahora comprendemos mejor cómo actúan las fuerzas y cómo podemos aplicar estos conocimientos a las actividades de mantenimiento. *(audio inti-20)*
+
 **YAKU:** ¡Cada vez estamos más cerca! Pero todavía necesitamos saber cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado. *(audio yaku-10)*
 
 **INTI:** Es verdad. No podemos organizar el riego sin comprender cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado. *(audio inti-13)*
@@ -244,7 +246,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **NARRADOR:** ¡Felicitaciones! El visitante ha conseguido superar los seis desafíos y reunir todas las evidencias del registro. Ahora los habitantes de Lloa cuentan con información suficiente para analizar las alternativas y tomar una decisión que permita mejorar el mantenimiento de las acequias. *(audio narr-07)*
 
-**INTI:** Tenemos todas las pistas, pero todavía debemos tomar una decisión.
+**INTI:** Tenemos todas las pistas, pero todavía debemos tomar una decisión. ¿Cuál de las alternativas será la más conveniente? *(audio inti-21)*
 
 **KILLA:** Recuerden que nuestra prioridad es que el agua llegue correctamente a los cultivos de quinua. Necesitamos una solución que podamos mantener y que beneficie a todos los agricultores. *(audio killa-09)*
 
@@ -286,7 +288,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **KILLA:** Estoy de acuerdo. Una buena solución debe responder a las necesidades de los agricultores y mantener nuestras acequias en buenas condiciones.
 
-**INTI:** Y recuerda: el mantenimiento debe ser periódico.
+**INTI:** Además, no debemos olvidar que el mantenimiento debe ser periódico. Las acequias necesitan revisiones y limpieza para evitar nuevas obstrucciones. *(audio inti-22)*
 
 **YAKU:** ¡Entonces todavía tengo esperanza de volver a recorrer las acequias! *(audio yaku-14)*
 
@@ -298,7 +300,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **KILLA:** Hoy comprendimos que el agua es fundamental para nuestra agricultura. Cuidar las acequias significa proteger nuestros cultivos de quinua y el trabajo de nuestras familias. *(audio killa-10)*
 
-**INTI:** Cada asignatura nos aportó algo: la Historia, el legado del riego; la Biología, las necesidades de los cultivos; la Física y las Matemáticas, el movimiento y el aprovechamiento del agua.
+**INTI:** También aprendimos que cada asignatura nos aporta conocimientos diferentes. La Historia nos permitió conocer el legado de los sistemas de riego; la Biología nos ayudó a comprender las necesidades de los cultivos; la Física y las Matemáticas nos permitieron analizar el movimiento y el aprovechamiento del agua. *(audio inti-23)*
 
 **SISA:** Por otra parte, Emprendimiento nos enseñó a evaluar soluciones y organizar nuestros recursos, mientras que el Inglés nos permitió comprender información sobre el cuidado del agua. *(audio sisa-27)*
 
