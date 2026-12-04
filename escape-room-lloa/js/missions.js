@@ -442,11 +442,12 @@ window.GAME_DATA = {
         {
           type: 'choice', lang: 'en', speaker: 'killa',
           title: 'Order — Find the Key of Force',
-          prompt: 'Water does not reach the crops by itself. We need to understand how force and acceleration move objects. Solve the challenge and prove that you can use force correctly: without this key, water will not reach its destination. What will you do?',
+          prompt: 'Find the Key of Force. Go to the machines! Water does not reach the crops by itself. We need to understand how force and acceleration move objects. Solve the challenge and prove that you can use force correctly: without this key, water will not reach its destination.',
+          promptAudio: 'audio/ingles/fuerza-killa.mp3',
           options: [
-            { text: 'Go to the machines and understand how force and acceleration move objects to transport water to the crops.', correct: true },
-            { text: 'Use more water and wait for the rain to help the crops grow without using machines.' },
-            { text: 'Organize the families into turns and calculate how much water each one needs.' }
+            { text: 'Go to the machines and understand how force and acceleration move objects to transport water to the crops.', correct: true, audio: 'audio/ingles/fuerza-a.mp3' },
+            { text: 'Use more water and wait for the rain to help the crops grow without using machines.', audio: 'audio/ingles/fuerza-b.mp3' },
+            { text: 'Organize the families into turns and calculate how much water each one needs.', audio: 'audio/ingles/fuerza-c.mp3' }
           ],
           hints: ['Traducción: el agua no llega sola; hay que entender cómo la fuerza y la aceleración mueven objetos.'],
           wrongTip: 'That is important too, but this order is about force and acceleration.'
