@@ -9,7 +9,7 @@
    10 preguntas, matriz de viabilidad y documento de Inglés.
 
    Diálogo: [hablante, texto, audio opcional]. Hablantes: killa, inti, sisa, yaku, narr.
-   El audio (p. ej. 'yaku-01' o 'sisa-05') es assets/sounds/<personaje>/<audio>.mp3.
+   El audio (p. ej. 'yaku-01', 'sisa-05' o 'narr-02') es assets/sounds/<personaje>/<audio>.mp3.
 
    Tipos de juego (campo "type"):
      memory    memoria: voltear cartas y encontrar parejas
@@ -44,6 +44,7 @@ const GAME_DATA = {
 
   /* Los personajes se presentan y Killa (personaje principal) explica el problema */
   intro: [
+    ['narr',  'En las montañas de los Andes ecuatorianos se encuentra Lloa, una comunidad donde la agricultura es una de las principales actividades de sus habitantes. Allí, Killa trabaja diariamente en sus terrenos, donde cultiva quinua, un alimento andino que necesita condiciones adecuadas para crecer. Sin embargo, el agua que permite mantener sus cultivos está llegando con dificultad.', 'narr-01'],
     ['killa', '¡Hola! Soy Killa, agricultor de Lloa. Cultivo quinua en estas montañas y sé lo importante que es el agua.'],
     ['inti',  'Yo soy Inti, el más curioso de la comunidad. ¡Me encargo de investigar y encontrar las pistas!'],
     ['sisa',  'Mi nombre es Sisa. Soy dirigente comunitario: organizo a los vecinos y busco soluciones para todos.'],
@@ -55,7 +56,8 @@ const GAME_DATA = {
     ['sisa',  'Cada uno contiene una pista que debemos descubrir mediante diferentes conocimientos. Hay seis desafíos y necesitamos resolverlos todos para completar el registro.', 'sisa-02'],
     ['yaku',  '¡Eso significa que podremos descubrir cómo recuperar mi recorrido!', 'yaku-03'],
     ['inti',  '¡Necesitamos tu ayuda! Supera las seis misiones y juntos encontraremos la mejor solución.'],
-    ['yaku',  '¡Vamos! Cada pista que encontremos será un paso más para que pueda volver a recorrer los campos de quinua.', 'yaku-04']
+    ['yaku',  '¡Vamos! Cada pista que encontremos será un paso más para que pueda volver a recorrer los campos de quinua.', 'yaku-04'],
+    ['narr',  'Así comienza la investigación. El visitante acepta ayudar a los habitantes de Lloa y se prepara para descubrir el secreto de las acequias. Sisa abre el cuaderno y encuentra el primer registro.', 'narr-02']
   ],
 
   missions: [
@@ -120,6 +122,7 @@ const GAME_DATA = {
       evidence: { title: 'El legado del agua', text: 'Desde nuestros antepasados, la limpieza de canales, los turnos de agua y el trabajo colectivo mantienen vivas las acequias.' },
       outro: [
         ['sisa',  '¡Excelente! Primera evidencia conseguida.', 'sisa-05'],
+        ['narr',  'El visitante ha conseguido su primera evidencia. Ahora, mientras los habitantes continúan investigando, Inti observa una pequeña planta de quinua junto a la acequia. Su presencia le recuerda que el agua no solamente recorre los campos, sino que también es fundamental para la vida y el desarrollo de los cultivos.', 'narr-03'],
         ['inti', 'Miren esa plantita de quinua junto a la acequia… ¿qué necesitará para crecer?'],
         ['sisa',  'Entonces, el segundo registro debe ayudarnos a comprender esa relación.', 'sisa-06']
       ]
@@ -180,6 +183,7 @@ const GAME_DATA = {
       outro: [
         ['inti',  '¡Segunda evidencia!'],
         ['yaku',  '¡Qué bien! Ahora sabemos por qué es importante que el agua llegue a los cultivos.', 'yaku-07'],
+        ['narr',  'Después de comprender la importancia de la quinua y su relación con el ambiente, los habitantes descubren que necesitan organizar el trabajo para limpiar las acequias. Para ello deberán transportar herramientas y materiales. Inti recuerda entonces un experimento que realizaron con un carrito y recipientes de agua.', 'narr-04'],
         ['sisa',  'Pero todavía no sabemos cómo organizar el trabajo para limpiar las acequias. Necesitamos mover materiales, retirar piedras y transportar herramientas.', 'sisa-12'],
         ['inti',  '¡Eso es Física: fuerza, masa y aceleración!'],
         ['yaku',  '¡Por fin! Quiero descubrir qué tiene que ver una fuerza con mi recorrido.', 'yaku-08']
@@ -239,7 +243,7 @@ const GAME_DATA = {
       outro: [
         ['sisa', '¡Tercera evidencia!'],
         ['yaku',  '¡Cada vez estamos más cerca! Pero todavía necesitamos saber cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado.', 'yaku-10'],
-        ['sisa', 'Eso lo resolveremos con Matemáticas.']
+        ['narr',  'El visitante ha conseguido la tercera evidencia y ahora comprende cómo actúan las fuerzas sobre los objetos. Sin embargo, todavía necesita descubrir cuánto tiempo tarda el agua en llenar un depósito y cómo pueden aprovecharla mejor. Para responder estas preguntas deberán utilizar sus conocimientos matemáticos.', 'narr-05']
       ]
     },
 
@@ -379,7 +383,8 @@ const GAME_DATA = {
       scene: 'ingles', guide: 'inti',
       objective: 'Find the hidden words and rebuild the secret message.',
       intro: [
-        ['inti',  'Encontré un sobre escondido en la última página del cuaderno.'],
+        ['narr',  'El visitante ha analizado las diferentes alternativas y ha conseguido la quinta evidencia. Sin embargo, todavía falta una última pista para completar el antiguo registro. Mientras los habitantes revisaban las evidencias, Inti encuentra un pequeño sobre escondido en la última página del cuaderno. En su interior hay un mensaje escrito en inglés.', 'narr-06'],
+        ['inti',  '¡Aquí está! Esta debe ser la última pista.'],
         ['killa', 'El mensaje habla del agua y de los canales de riego.'],
         ['yaku',  '¡Eso tiene que ver conmigo! ¡Léelo, por favor!', 'yaku-12'],
         ['yaku',  '¡Espero que puedas encontrar todas las respuestas! ¡Esta es nuestra última oportunidad!', 'yaku-13']
@@ -433,7 +438,8 @@ const GAME_DATA = {
     title: 'El futuro de las acequias',
     decision: 'Servicio comunitario de mantenimiento',
     intro: [
-      ['inti',  'Con las seis evidencias, ahora toca decidir.'],
+      ['narr',  '¡Felicitaciones! El visitante ha conseguido superar los seis desafíos y reunir todas las evidencias del registro. Ahora los habitantes de Lloa cuentan con información suficiente para analizar las alternativas y tomar una decisión que permita mejorar el mantenimiento de las acequias.', 'narr-07'],
+      ['inti',  'Tenemos todas las pistas, pero todavía debemos tomar una decisión.'],
       ['killa', 'Necesitamos una solución que podamos mantener y que beneficie a todos.'],
       ['yaku',  'Yo quiero volver a recorrer las acequias sin encontrar obstáculos. Pero también quiero que las personas comprendan que el agua es un recurso que debemos cuidar.', 'yaku-15'],
       ['sisa',  'Visitante, ahora tienes la responsabilidad de ayudarnos a elegir. Estas son las tres alternativas que analizamos.', 'sisa-21'],
@@ -464,12 +470,14 @@ const GAME_DATA = {
   },
 
   ending: [
+    ['narr',  'Después de superar los seis desafíos y analizar las diferentes alternativas, el visitante ha conseguido ayudar a la comunidad de Lloa. Sus conocimientos y las evidencias reunidas permitieron tomar una decisión para mejorar el mantenimiento de las acequias.', 'narr-08'],
     ['killa', '¡Gracias! El agua vuelve a llegar a nuestra quinua.'],
     ['inti',  'Cada asignatura nos aportó algo: la Historia, el legado del riego; la Biología, las necesidades de los cultivos; la Física y las Matemáticas, el movimiento y el aprovechamiento del agua.'],
     ['sisa',  'Por otra parte, Emprendimiento nos enseñó a evaluar soluciones y organizar nuestros recursos, mientras que el Inglés nos permitió comprender información sobre el cuidado del agua.', 'sisa-27'],
     ['yaku',  'Y yo aprendí que no basta con que el agua exista. También necesitamos personas que se preocupen por cuidar y mantener los caminos por donde circula.', 'yaku-17'],
     ['yaku',  '¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos.', 'yaku-18'],
     ['sisa',  'Una comunidad organizada puede enfrentar sus dificultades y construir soluciones que beneficien a las futuras generaciones.', 'sisa-28'],
-    ['inti',  '¡El agua es vida, cuidarla es responsabilidad de todos!']
+    ['inti',  '¡El agua es vida, cuidarla es responsabilidad de todos!'],
+    ['narr',  'Y así, en las montañas de Lloa, los habitantes comprendieron que el secreto de las acequias no estaba únicamente en el agua, sino en el conocimiento, la organización y el compromiso de quienes la utilizan. El visitante consiguió reunir las seis evidencias y ayudar a la comunidad a encontrar un camino hacia una agricultura más sostenible. ¡Misión cumplida!', 'narr-09']
   ]
 };

@@ -2,9 +2,11 @@
 
 ## Diálogos de los personajes
 
-Las líneas marcadas con *(audio)* tienen voz grabada (Yaku y Sisa).
+Las líneas marcadas con *(audio)* tienen voz grabada (Narrador, Yaku y Sisa).
 
 ## 1. Presentación y el problema
+
+**NARRADOR:** En las montañas de los Andes ecuatorianos se encuentra Lloa, una comunidad donde la agricultura es una de las principales actividades de sus habitantes. Allí, Killa trabaja diariamente en sus terrenos, donde cultiva quinua, un alimento andino que necesita condiciones adecuadas para crecer. Sin embargo, el agua que permite mantener sus cultivos está llegando con dificultad. *(audio narr-01)*
 
 **KILLA:** ¡Hola! Soy Killa, agricultor de Lloa. Cultivo quinua en estas montañas y sé lo importante que es el agua.
 
@@ -30,6 +32,8 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Yaku y Sisa).
 
 **YAKU:** ¡Vamos! Cada pista que encontremos será un paso más para que pueda volver a recorrer los campos de quinua. *(audio yaku-04)*
 
+**NARRADOR:** Así comienza la investigación. El visitante acepta ayudar a los habitantes de Lloa y se prepara para descubrir el secreto de las acequias. Sisa abre el cuaderno y encuentra el primer registro. *(audio narr-02)*
+
 ## 2. Misión 1 · Historia: El legado del agua
 
 ### Antes de los juegos
@@ -53,6 +57,8 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Yaku y Sisa).
 ### Al conseguir la evidencia
 
 **SISA:** ¡Excelente! Primera evidencia conseguida. *(audio sisa-05)*
+
+**NARRADOR:** El visitante ha conseguido su primera evidencia. Ahora, mientras los habitantes continúan investigando, Inti observa una pequeña planta de quinua junto a la acequia. Su presencia le recuerda que el agua no solamente recorre los campos, sino que también es fundamental para la vida y el desarrollo de los cultivos. *(audio narr-03)*
 
 **INTI:** Miren esa plantita de quinua junto a la acequia… ¿qué necesitará para crecer?
 
@@ -79,6 +85,8 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Yaku y Sisa).
 **INTI:** ¡Segunda evidencia!
 
 **YAKU:** ¡Qué bien! Ahora sabemos por qué es importante que el agua llegue a los cultivos. *(audio yaku-07)*
+
+**NARRADOR:** Después de comprender la importancia de la quinua y su relación con el ambiente, los habitantes descubren que necesitan organizar el trabajo para limpiar las acequias. Para ello deberán transportar herramientas y materiales. Inti recuerda entonces un experimento que realizaron con un carrito y recipientes de agua. *(audio narr-04)*
 
 **SISA:** Pero todavía no sabemos cómo organizar el trabajo para limpiar las acequias. Necesitamos mover materiales, retirar piedras y transportar herramientas. *(audio sisa-12)*
 
@@ -108,7 +116,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Yaku y Sisa).
 
 **YAKU:** ¡Cada vez estamos más cerca! Pero todavía necesitamos saber cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado. *(audio yaku-10)*
 
-**SISA:** Eso lo resolveremos con Matemáticas.
+**NARRADOR:** El visitante ha conseguido la tercera evidencia y ahora comprende cómo actúan las fuerzas sobre los objetos. Sin embargo, todavía necesita descubrir cuánto tiempo tarda el agua en llenar un depósito y cómo pueden aprovecharla mejor. Para responder estas preguntas deberán utilizar sus conocimientos matemáticos. *(audio narr-05)*
 
 ## 5. Misión 4 · Matemáticas: El tiempo del agua
 
@@ -176,7 +184,9 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Yaku y Sisa).
 
 ### Antes de los juegos
 
-**INTI:** Encontré un sobre escondido en la última página del cuaderno.
+**NARRADOR:** El visitante ha analizado las diferentes alternativas y ha conseguido la quinta evidencia. Sin embargo, todavía falta una última pista para completar el antiguo registro. Mientras los habitantes revisaban las evidencias, Inti encuentra un pequeño sobre escondido en la última página del cuaderno. En su interior hay un mensaje escrito en inglés. *(audio narr-06)*
+
+**INTI:** ¡Aquí está! Esta debe ser la última pista.
 
 **KILLA:** El mensaje habla del agua y de los canales de riego.
 
@@ -198,7 +208,9 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Yaku y Sisa).
 
 ## 8. La decisión final
 
-**INTI:** Con las seis evidencias, ahora toca decidir.
+**NARRADOR:** ¡Felicitaciones! El visitante ha conseguido superar los seis desafíos y reunir todas las evidencias del registro. Ahora los habitantes de Lloa cuentan con información suficiente para analizar las alternativas y tomar una decisión que permita mejorar el mantenimiento de las acequias. *(audio narr-07)*
+
+**INTI:** Tenemos todas las pistas, pero todavía debemos tomar una decisión.
 
 **KILLA:** Necesitamos una solución que podamos mantener y que beneficie a todos.
 
@@ -248,6 +260,8 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Yaku y Sisa).
 
 ## 9. Desenlace
 
+**NARRADOR:** Después de superar los seis desafíos y analizar las diferentes alternativas, el visitante ha conseguido ayudar a la comunidad de Lloa. Sus conocimientos y las evidencias reunidas permitieron tomar una decisión para mejorar el mantenimiento de las acequias. *(audio narr-08)*
+
 **KILLA:** ¡Gracias! El agua vuelve a llegar a nuestra quinua.
 
 **INTI:** Cada asignatura nos aportó algo: la Historia, el legado del riego; la Biología, las necesidades de los cultivos; la Física y las Matemáticas, el movimiento y el aprovechamiento del agua.
@@ -261,3 +275,5 @@ Las líneas marcadas con *(audio)* tienen voz grabada (Yaku y Sisa).
 **SISA:** Una comunidad organizada puede enfrentar sus dificultades y construir soluciones que beneficien a las futuras generaciones. *(audio sisa-28)*
 
 **INTI:** ¡El agua es vida, cuidarla es responsabilidad de todos!
+
+**NARRADOR:** Y así, en las montañas de Lloa, los habitantes comprendieron que el secreto de las acequias no estaba únicamente en el agua, sino en el conocimiento, la organización y el compromiso de quienes la utilizan. El visitante consiguió reunir las seis evidencias y ayudar a la comunidad a encontrar un camino hacia una agricultura más sostenible. ¡Misión cumplida! *(audio narr-09)*
