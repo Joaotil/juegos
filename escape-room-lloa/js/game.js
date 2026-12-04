@@ -161,12 +161,12 @@
   /* ======================================================= DIÁLOGOS
      Cada vez que habla un personaje aparece de cuerpo entero, animado. */
   let dialogOpen = false;
-  let voice = null; // audio grabado de Yaku que suena ahora
+  let voice = null; // voz grabada que suena ahora (Yaku, Sisa)
   function stopVoice() { if (voice) { voice.pause(); voice = null; Snd.duck(false); } }
   function playVoice(id) {
     stopVoice();
     if (!id || !S.sound) return null;
-    voice = new Audio(`assets/sounds/yaku/${id}.mp3`);
+    voice = new Audio(`assets/sounds/${id.split('-')[0]}/${id}.mp3`); // 'sisa-05' -> assets/sounds/sisa/sisa-05.mp3
     const v = voice;
     v.play().then(() => Snd.duck(true)).catch(() => { if (voice === v) voice = null; });
     return v;
@@ -1108,6 +1108,7 @@
         <ul class="decision-args">${good.map((g) => `<li><strong>${esc(g.title)}:</strong> ${esc(g.t)}</li>`).join('')}</ul></div>
       <label class="field"><span>Tu justificación <small>(opcional)</small></span><textarea id="in-just" rows="3" maxlength="600" placeholder="Elijo las mingas periódicas porque…"></textarea></label>
       <div class="row-end"><button type="button" class="btn btn-primary btn-big js-present">Presentar decisión</button></div>`);
+    if (D.final.ask) playDialogue(D.final.ask);
     $('.js-present', p).addEventListener('click', async () => {
       Snd.unlockSfx();
       S.decision = { alt: alt.id, name: alt.name, args: good.map((g) => g.title), text: $('#in-just', p).value.trim().slice(0, 600) };

@@ -28,7 +28,7 @@ Controles: ratón, pantalla táctil o teclado (Tab, Enter y Espacio; Esc abre la
 | 1 | Historia · El legado del agua | Memoria del cronista · Deslizar tarjetas (sigue viva / problema nuevo) · Candado de 4 dígitos con acertijos |
 | 2 | Biología · La vida en los Andes | Haz crecer la quinua · Encuentra las 4 diferencias (lupa) · Dominó de causa y efecto |
 | 3 | Física · La fuerza que mueve el agua | Carga el carrito (teclado, F = m·g) · Carrera de carritos (a = F/m) · Acelerómetro |
-| 4 | Matemáticas · El tiempo del agua | Limpia la acequia: las 10 preguntas del Quizizz retiran 10 obstáculos |
+| 4 | Matemáticas · El tiempo del agua | Limpia la acequia: las 10 preguntas del Quizizz retiran 10 obstáculos · El depósito (Q = V / t, del guion) |
 | 5 | Emprendimiento · Una solución para todos | Tesoro de la matriz (contar monedas y podio) · Ruleta con las 4 preguntas de la sala |
 | 6 | Inglés · The last clue | Sopa de letras · Completar el mensaje secreto · 4 Key Ideas |
 
@@ -50,10 +50,10 @@ escape-room-lloa/
 ├── js/art.js           Ilustraciones SVG generadas por código (paisajes, personajes, mapa)
 ├── js/game.js          Motor: pantallas, diálogos, desafíos, progreso, sonido
 ├── assets/fonts/       Tipografías Fraunces y Nunito (SIL Open Font License)
-└── assets/sounds/yaku/ Voz grabada de Yaku: 18 audios (yaku-01.mp3 … yaku-18.mp3)
+└── assets/sounds/      Voces grabadas: yaku/ (18 audios) y sisa/ (28 audios), en .mp3
 ```
 
-Las ilustraciones se dibujan con SVG y la música y los efectos se sintetizan con Web Audio. La única grabación es la voz de Yaku: cada línea con audio lleva su nombre como tercer elemento del diálogo en `data.js` (por ejemplo `'yaku-05'`).
+Las ilustraciones se dibujan con SVG y la música y los efectos se sintetizan con Web Audio. Las voces de Yaku y Sisa son grabaciones: cada línea con audio lleva su nombre como tercer elemento del diálogo en `data.js` (por ejemplo `'yaku-05'` o `'sisa-12'`), y el archivo está en `assets/sounds/<personaje>/`.
 
 ## Cómo editar el contenido
 

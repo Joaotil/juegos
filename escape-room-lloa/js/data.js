@@ -9,7 +9,7 @@
    10 preguntas, matriz de viabilidad y documento de Inglés.
 
    Diálogo: [hablante, texto, audio opcional]. Hablantes: killa, inti, sisa, yaku, narr.
-   El audio (p. ej. 'yaku-01') es assets/sounds/yaku/yaku-01.mp3.
+   El audio (p. ej. 'yaku-01' o 'sisa-05') es assets/sounds/<personaje>/<audio>.mp3.
 
    Tipos de juego (campo "type"):
      memory    memoria: voltear cartas y encontrar parejas
@@ -51,7 +51,8 @@ const GAME_DATA = {
     ['killa', 'Pero tenemos un problema. Esta mañana el agua no llegaba a mis terrenos.'],
     ['killa', 'Seguí la acequia y la encontré tapada con tierra, piedras, hojas y basura. Si no hacemos algo, perderemos la quinua.'],
     ['yaku',  'Claro. Antes podía recorrer las acequias sin dificultades, pero ahora encuentro basura, piedras y sedimentos que impiden que el agua avance correctamente. Si las acequias no reciben mantenimiento, muchos cultivos pueden quedarse sin el agua que necesitan.', 'yaku-02'],
-    ['sisa',  'En el centro comunitario encontré este cuaderno. Tiene seis registros y cada uno esconde una evidencia.'],
+    ['sisa',  '¡Esperen! Creo que tengo algo que puede ayudarnos. Encontré este cuaderno entre los documentos de nuestra comunidad. Tiene seis registros relacionados con el agua, la agricultura y el mantenimiento de las acequias.', 'sisa-01'],
+    ['sisa',  'Cada uno contiene una pista que debemos descubrir mediante diferentes conocimientos. Hay seis desafíos y necesitamos resolverlos todos para completar el registro.', 'sisa-02'],
     ['yaku',  '¡Eso significa que podremos descubrir cómo recuperar mi recorrido!', 'yaku-03'],
     ['inti',  '¡Necesitamos tu ayuda! Supera las seis misiones y juntos encontraremos la mejor solución.'],
     ['yaku',  '¡Vamos! Cada pista que encontremos será un paso más para que pueda volver a recorrer los campos de quinua.', 'yaku-04']
@@ -67,7 +68,8 @@ const GAME_DATA = {
         ['sisa',  'El primer registro habla de nuestros antepasados y de cómo aprovechaban el agua.'],
         ['killa', 'Construyeron canales increíbles… y sabían que había que cuidarlos.'],
         ['yaku',  '¡Exactamente! Mi recorrido por las acequias es parte de una historia mucho más antigua. Las personas han buscado diferentes maneras de transportar y aprovechar el agua.', 'yaku-05'],
-        ['inti',  '¡Descubre sus secretos y abre el sello del cronista!']
+        ['sisa',  'Visitante, observa la información histórica que tienes delante. Debes analizar los acontecimientos, reconocer la importancia de los sistemas de riego y responder correctamente las preguntas.', 'sisa-03'],
+        ['sisa',  'Si consigues resolverlas, encontrarás la primera evidencia del cuaderno.', 'sisa-04']
       ],
       stages: [
         {
@@ -117,8 +119,9 @@ const GAME_DATA = {
       ],
       evidence: { title: 'El legado del agua', text: 'Desde nuestros antepasados, la limpieza de canales, los turnos de agua y el trabajo colectivo mantienen vivas las acequias.' },
       outro: [
-        ['sisa', '¡Primera evidencia conseguida!'],
-        ['inti', 'Miren esa plantita de quinua junto a la acequia… ¿qué necesitará para crecer?']
+        ['sisa',  '¡Excelente! Primera evidencia conseguida.', 'sisa-05'],
+        ['inti', 'Miren esa plantita de quinua junto a la acequia… ¿qué necesitará para crecer?'],
+        ['sisa',  'Entonces, el segundo registro debe ayudarnos a comprender esa relación.', 'sisa-06']
       ]
     },
 
@@ -177,7 +180,7 @@ const GAME_DATA = {
       outro: [
         ['inti',  '¡Segunda evidencia!'],
         ['yaku',  '¡Qué bien! Ahora sabemos por qué es importante que el agua llegue a los cultivos.', 'yaku-07'],
-        ['killa', 'Para limpiar la acequia hay que mover piedras, tierra y herramientas…'],
+        ['sisa',  'Pero todavía no sabemos cómo organizar el trabajo para limpiar las acequias. Necesitamos mover materiales, retirar piedras y transportar herramientas.', 'sisa-12'],
         ['inti',  '¡Eso es Física: fuerza, masa y aceleración!'],
         ['yaku',  '¡Por fin! Quiero descubrir qué tiene que ver una fuerza con mi recorrido.', 'yaku-08']
       ]
@@ -246,9 +249,11 @@ const GAME_DATA = {
       scene: 'matematicas', guide: 'sisa',
       objective: 'Retira los 10 obstáculos de la acequia resolviendo cada problema.',
       intro: [
-        ['sisa',  'La acequia tiene diez tramos bloqueados.'],
-        ['killa', 'Cada problema que resuelvas retira un obstáculo.'],
-        ['yaku',  '¡Y yo avanzaré un poquito más! Recuerda: caudal Q = V / t.']
+        ['killa', 'Para aprovechar el agua necesitamos hacer cálculos. Uno de los más importantes es el caudal: el volumen de agua que circula en un tiempo.'],
+        ['sisa',  'Por eso necesitamos calcularlo. Si conocemos el volumen y el tiempo, podemos determinar el caudal y comprender mejor cómo aprovechar el agua.', 'sisa-07'],
+        ['sisa',  'La fórmula que debemos utilizar es: caudal es igual a volumen sobre tiempo. Q = V / t.', 'sisa-08'],
+        ['yaku',  '¡La acequia tiene diez tramos bloqueados! Cada problema que resuelvas retira un obstáculo.'],
+        ['sisa',  'Visitante, observa el problema matemático que hemos preparado.', 'sisa-09']
       ],
       stages: [
         {
@@ -288,11 +293,23 @@ const GAME_DATA = {
           ],
           hints: ['Porcentajes: calcula el 25 % y réstalo del total.', 'Trabajo en equipo: suma lo que limpian todos juntos en una hora.', 'En "selecciona dos", ambas deben ayudar a la acequia.'],
           success: '¡La acequia está limpia!'
+        },
+        {
+          type: 'keypad', title: 'El depósito', token: 'bottle',
+          instr: 'Una acequia permite llenar un depósito de 120 litros en 4 minutos. Usa Q = V / t para resolver.',
+          items: [
+            { label: 'Caudal', data: 'V = 120 L · t = 4 min', ask: 'Q = 120 ÷ 4 =', answer: 30, tol: 0, unit: 'L/min' },
+            { label: 'Tiempo', data: 'V = 240 L · Q = 30 L/min', ask: 't = 240 ÷ 30 =', answer: 8, tol: 0, unit: 'min' }
+          ],
+          note: 'Conocer el caudal permite organizar el riego: saber cuánta agua llega y cuánto tiempo toma regar cada terreno.',
+          hints: ['Caudal = volumen ÷ tiempo.', 'Para el tiempo, despeja: t = V ÷ Q.'],
+          success: '¡Depósito lleno! 30 L/min · 8 minutos.'
         }
       ],
       evidence: { title: 'El tiempo del agua', text: 'Una obstrucción del 25 % baja el flujo de 240 a 180 L/min. Trabajando juntos, 8 agricultores limpian 1.200 m en 6 horas.' },
       outro: [
-        ['sisa',  '¡Cuarta evidencia! Juntos, 8 agricultores limpian 1.200 metros en solo 6 horas.'],
+        ['sisa',  'Comprobemos los resultados.', 'sisa-10'],
+        ['sisa',  '¡Correcto! El caudal es de 30 litros por minuto, y llenar 240 litros tomaría 8 minutos, manteniendo el mismo caudal.', 'sisa-11'],
         ['yaku',  '¡Ahora sabemos calcular cuánto tiempo necesito para llenar un depósito! Esto nos ayudará a comprender mejor el aprovechamiento del agua.', 'yaku-11'],
         ['killa', 'Ahora debemos decidir cómo organizar el mantenimiento.']
       ]
@@ -305,8 +322,12 @@ const GAME_DATA = {
       objective: 'Cuenta los puntos de la matriz y gira la ruleta de la sala.',
       intro: [
         ['sisa', 'Tenemos tres alternativas para mantener las acequias.'],
-        ['inti', 'Las calificamos de 1 a 3 en cuatro criterios: necesidad inmediata, recursos, costo y sostenibilidad.'],
-        ['yaku', '¡Recuerden que no sirve limpiar una sola vez y olvidarse!']
+        ['yaku', '¡Recuerden que no sirve limpiar una sola vez y olvidarse!'],
+        ['sisa',  'Necesitamos una matriz de viabilidad. Nos permitirá analizar las alternativas considerando cuatro criterios importantes.', 'sisa-13'],
+        ['sisa',  'Los criterios son: necesidad inmediata, ¿la propuesta resuelve el problema actual?; recursos y organización disponibles, ¿contamos con los recursos y las personas necesarias?; costo accesible, ¿podemos financiar o realizar la propuesta?; y equidad y sostenibilidad, ¿beneficia a la comunidad y puede mantenerse a largo plazo?', 'sisa-14'],
+        ['sisa',  'Cada criterio debe calificarse del 1 al 3, donde 1 es bajo, 2 es medio y 3 es alto.', 'sisa-15'],
+        ['sisa',  'Tu misión consiste en comparar las tres alternativas, asignar una puntuación del 1 al 3 a cada criterio y sumar los resultados.', 'sisa-16'],
+        ['sisa',  'Después, identifica cuál es la propuesta más viable para nuestra comunidad y explica por qué.', 'sisa-17']
       ],
       stages: [
         {
@@ -345,8 +366,9 @@ const GAME_DATA = {
       ],
       evidence: { title: 'Una solución para todos', text: 'Matriz de viabilidad: Mingas periódicas 10 puntos; Servicio especializado 8; Equipo comunitario permanente 8.' },
       outro: [
-        ['sisa', '¡Quinta evidencia!'],
-        ['inti', 'La última pista está escrita… ¡en inglés!'],
+        ['sisa',  'Vamos a revisar tu análisis. ¡Excelente trabajo! Has conseguido la quinta evidencia.', 'sisa-18'],
+        ['killa', 'Todavía no cantes victoria. Nos falta una última misión.'],
+        ['sisa',  'Es verdad. El cuaderno tiene seis registros y solamente hemos conseguido cinco. La última pista está escrita en otro idioma. Necesitaremos nuestros conocimientos de Inglés.', 'sisa-19'],
         ['yaku', '¿Ahora también tengo que aprender otro idioma?']
       ]
     },
@@ -400,7 +422,7 @@ const GAME_DATA = {
       ],
       evidence: { title: 'The last clue', text: 'Canals need regular maintenance. Community work helps protect water resources and agriculture.' },
       outro: [
-        ['sisa', '¡Tenemos las seis evidencias!'],
+        ['sisa',  '¡Por fin! Tenemos las seis evidencias. Ahora sí podemos descubrir qué debemos hacer para solucionar el problema de nuestras acequias.', 'sisa-20'],
         ['yaku',  '¡Por fin! ¡Ya quiero volver a recorrer los campos!', 'yaku-16']
       ]
     }
@@ -414,7 +436,11 @@ const GAME_DATA = {
       ['inti',  'Con las seis evidencias, ahora toca decidir.'],
       ['killa', 'Necesitamos una solución que podamos mantener y que beneficie a todos.'],
       ['yaku',  'Yo quiero volver a recorrer las acequias sin encontrar obstáculos. Pero también quiero que las personas comprendan que el agua es un recurso que debemos cuidar.', 'yaku-15'],
-      ['sisa',  'Elige la mejor alternativa y justifícala con al menos dos evidencias.']
+      ['sisa',  'Visitante, ahora tienes la responsabilidad de ayudarnos a elegir. Estas son las tres alternativas que analizamos.', 'sisa-21'],
+      ['sisa',  'Mingas periódicas: jornadas comunitarias para limpiar las acequias y revisar su estado.', 'sisa-22'],
+      ['sisa',  'Servicio especializado: contratación de un equipo que realice la limpieza, reparación y revisión.', 'sisa-23'],
+      ['sisa',  'Equipo comunitario permanente: un grupo encargado de vigilar el estado de las acequias, organizar limpiezas y comunicar los daños.', 'sisa-24'],
+      ['inti',  'Elige la mejor alternativa y justifícala con al menos dos evidencias.']
     ],
     alternatives: [
       { id: 'A', name: 'Mingas periódicas', text: 'Jornadas comunitarias para retirar basura, hojas, piedras y sedimentos, y revisar las acequias.', correct: true },
@@ -428,18 +454,22 @@ const GAME_DATA = {
       { t: 'Basta con limpiar las acequias una sola vez.', why: 'El mantenimiento debe ser periódico.' },
       { t: 'La quinua puede crecer sin agua.', why: 'La quinua necesita agua para desarrollarse.' }
     ],
+    ask: [['sisa',  '¡Interesante propuesta! ¿Podrías explicarnos por qué consideras que es la mejor opción?', 'sisa-25']],
     after: [
-      ['sisa', '¡Buena decisión! Con organización y participación podemos recuperar nuestras acequias.'],
+      ['killa', 'Estoy de acuerdo. Una buena solución debe responder a las necesidades de los agricultores y mantener nuestras acequias en buenas condiciones.'],
       ['inti', 'Y recuerda: el mantenimiento debe ser periódico.'],
-      ['yaku',  '¡Entonces todavía tengo esperanza de volver a recorrer las acequias!', 'yaku-14']
+      ['yaku',  '¡Entonces todavía tengo esperanza de volver a recorrer las acequias!', 'yaku-14'],
+      ['sisa',  'Así será. Con organización, compromiso y participación comunitaria podemos comenzar a recuperar nuestras acequias.', 'sisa-26']
     ]
   },
 
   ending: [
     ['killa', '¡Gracias! El agua vuelve a llegar a nuestra quinua.'],
+    ['inti',  'Cada asignatura nos aportó algo: la Historia, el legado del riego; la Biología, las necesidades de los cultivos; la Física y las Matemáticas, el movimiento y el aprovechamiento del agua.'],
+    ['sisa',  'Por otra parte, Emprendimiento nos enseñó a evaluar soluciones y organizar nuestros recursos, mientras que el Inglés nos permitió comprender información sobre el cuidado del agua.', 'sisa-27'],
     ['yaku',  'Y yo aprendí que no basta con que el agua exista. También necesitamos personas que se preocupen por cuidar y mantener los caminos por donde circula.', 'yaku-17'],
     ['yaku',  '¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos.', 'yaku-18'],
-    ['sisa',  'Una comunidad organizada puede resolver sus problemas.'],
+    ['sisa',  'Una comunidad organizada puede enfrentar sus dificultades y construir soluciones que beneficien a las futuras generaciones.', 'sisa-28'],
     ['inti',  '¡El agua es vida, cuidarla es responsabilidad de todos!']
   ]
 };

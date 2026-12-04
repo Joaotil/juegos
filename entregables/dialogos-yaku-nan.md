@@ -2,7 +2,7 @@
 
 ## Diálogos de los personajes
 
-Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
+Las líneas marcadas con *(audio)* tienen voz grabada (Yaku y Sisa).
 
 ## 1. Presentación y el problema
 
@@ -20,7 +20,9 @@ Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
 
 **YAKU:** Claro. Antes podía recorrer las acequias sin dificultades, pero ahora encuentro basura, piedras y sedimentos que impiden que el agua avance correctamente. Si las acequias no reciben mantenimiento, muchos cultivos pueden quedarse sin el agua que necesitan. *(audio yaku-02)*
 
-**SISA:** En el centro comunitario encontré este cuaderno. Tiene seis registros y cada uno esconde una evidencia.
+**SISA:** ¡Esperen! Creo que tengo algo que puede ayudarnos. Encontré este cuaderno entre los documentos de nuestra comunidad. Tiene seis registros relacionados con el agua, la agricultura y el mantenimiento de las acequias. *(audio sisa-01)*
+
+**SISA:** Cada uno contiene una pista que debemos descubrir mediante diferentes conocimientos. Hay seis desafíos y necesitamos resolverlos todos para completar el registro. *(audio sisa-02)*
 
 **YAKU:** ¡Eso significa que podremos descubrir cómo recuperar mi recorrido! *(audio yaku-03)*
 
@@ -38,7 +40,9 @@ Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
 
 **YAKU:** ¡Exactamente! Mi recorrido por las acequias es parte de una historia mucho más antigua. Las personas han buscado diferentes maneras de transportar y aprovechar el agua. *(audio yaku-05)*
 
-**INTI:** ¡Descubre sus secretos y abre el sello del cronista!
+**SISA:** Visitante, observa la información histórica que tienes delante. Debes analizar los acontecimientos, reconocer la importancia de los sistemas de riego y responder correctamente las preguntas. *(audio sisa-03)*
+
+**SISA:** Si consigues resolverlas, encontrarás la primera evidencia del cuaderno. *(audio sisa-04)*
 
 ### Pistas (las dice Sisa o Yaku al pedir ayuda)
 
@@ -48,9 +52,11 @@ Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
 
 ### Al conseguir la evidencia
 
-**SISA:** ¡Primera evidencia conseguida!
+**SISA:** ¡Excelente! Primera evidencia conseguida. *(audio sisa-05)*
 
 **INTI:** Miren esa plantita de quinua junto a la acequia… ¿qué necesitará para crecer?
+
+**SISA:** Entonces, el segundo registro debe ayudarnos a comprender esa relación. *(audio sisa-06)*
 
 ## 3. Misión 2 · Biología: La vida en los Andes
 
@@ -74,7 +80,7 @@ Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
 
 **YAKU:** ¡Qué bien! Ahora sabemos por qué es importante que el agua llegue a los cultivos. *(audio yaku-07)*
 
-**KILLA:** Para limpiar la acequia hay que mover piedras, tierra y herramientas…
+**SISA:** Pero todavía no sabemos cómo organizar el trabajo para limpiar las acequias. Necesitamos mover materiales, retirar piedras y transportar herramientas. *(audio sisa-12)*
 
 **INTI:** ¡Eso es Física: fuerza, masa y aceleración!
 
@@ -108,19 +114,26 @@ Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
 
 ### Antes de los juegos
 
-**SISA:** La acequia tiene diez tramos bloqueados.
+**KILLA:** Para aprovechar el agua necesitamos hacer cálculos. Uno de los más importantes es el caudal: el volumen de agua que circula en un tiempo.
 
-**KILLA:** Cada problema que resuelvas retira un obstáculo.
+**SISA:** Por eso necesitamos calcularlo. Si conocemos el volumen y el tiempo, podemos determinar el caudal y comprender mejor cómo aprovechar el agua. *(audio sisa-07)*
 
-**YAKU:** ¡Y yo avanzaré un poquito más! Recuerda: caudal Q = V / t.
+**SISA:** La fórmula que debemos utilizar es: caudal es igual a volumen sobre tiempo. Q = V / t. *(audio sisa-08)*
+
+**YAKU:** ¡La acequia tiene diez tramos bloqueados! Cada problema que resuelvas retira un obstáculo.
+
+**SISA:** Visitante, observa el problema matemático que hemos preparado. *(audio sisa-09)*
 
 ### Pistas (las dice Sisa o Yaku al pedir ayuda)
 
 - **Limpia la acequia:** Porcentajes: calcula el 25 % y réstalo del total. / Trabajo en equipo: suma lo que limpian todos juntos en una hora. / En "selecciona dos", ambas deben ayudar a la acequia.
+- **El depósito:** Caudal = volumen ÷ tiempo. / Para el tiempo, despeja: t = V ÷ Q.
 
 ### Al conseguir la evidencia
 
-**SISA:** ¡Cuarta evidencia! Juntos, 8 agricultores limpian 1.200 metros en solo 6 horas.
+**SISA:** Comprobemos los resultados. *(audio sisa-10)*
+
+**SISA:** ¡Correcto! El caudal es de 30 litros por minuto, y llenar 240 litros tomaría 8 minutos, manteniendo el mismo caudal. *(audio sisa-11)*
 
 **YAKU:** ¡Ahora sabemos calcular cuánto tiempo necesito para llenar un depósito! Esto nos ayudará a comprender mejor el aprovechamiento del agua. *(audio yaku-11)*
 
@@ -132,9 +145,17 @@ Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
 
 **SISA:** Tenemos tres alternativas para mantener las acequias.
 
-**INTI:** Las calificamos de 1 a 3 en cuatro criterios: necesidad inmediata, recursos, costo y sostenibilidad.
-
 **YAKU:** ¡Recuerden que no sirve limpiar una sola vez y olvidarse!
+
+**SISA:** Necesitamos una matriz de viabilidad. Nos permitirá analizar las alternativas considerando cuatro criterios importantes. *(audio sisa-13)*
+
+**SISA:** Los criterios son: necesidad inmediata, ¿la propuesta resuelve el problema actual?; recursos y organización disponibles, ¿contamos con los recursos y las personas necesarias?; costo accesible, ¿podemos financiar o realizar la propuesta?; y equidad y sostenibilidad, ¿beneficia a la comunidad y puede mantenerse a largo plazo? *(audio sisa-14)*
+
+**SISA:** Cada criterio debe calificarse del 1 al 3, donde 1 es bajo, 2 es medio y 3 es alto. *(audio sisa-15)*
+
+**SISA:** Tu misión consiste en comparar las tres alternativas, asignar una puntuación del 1 al 3 a cada criterio y sumar los resultados. *(audio sisa-16)*
+
+**SISA:** Después, identifica cuál es la propuesta más viable para nuestra comunidad y explica por qué. *(audio sisa-17)*
 
 ### Pistas (las dice Sisa o Yaku al pedir ayuda)
 
@@ -143,9 +164,11 @@ Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
 
 ### Al conseguir la evidencia
 
-**SISA:** ¡Quinta evidencia!
+**SISA:** Vamos a revisar tu análisis. ¡Excelente trabajo! Has conseguido la quinta evidencia. *(audio sisa-18)*
 
-**INTI:** La última pista está escrita… ¡en inglés!
+**KILLA:** Todavía no cantes victoria. Nos falta una última misión.
+
+**SISA:** Es verdad. El cuaderno tiene seis registros y solamente hemos conseguido cinco. La última pista está escrita en otro idioma. Necesitaremos nuestros conocimientos de Inglés. *(audio sisa-19)*
 
 **YAKU:** ¿Ahora también tengo que aprender otro idioma?
 
@@ -169,7 +192,7 @@ Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
 
 ### Al conseguir la evidencia
 
-**SISA:** ¡Tenemos las seis evidencias!
+**SISA:** ¡Por fin! Tenemos las seis evidencias. Ahora sí podemos descubrir qué debemos hacer para solucionar el problema de nuestras acequias. *(audio sisa-20)*
 
 **YAKU:** ¡Por fin! ¡Ya quiero volver a recorrer los campos! *(audio yaku-16)*
 
@@ -181,7 +204,15 @@ Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
 
 **YAKU:** Yo quiero volver a recorrer las acequias sin encontrar obstáculos. Pero también quiero que las personas comprendan que el agua es un recurso que debemos cuidar. *(audio yaku-15)*
 
-**SISA:** Elige la mejor alternativa y justifícala con al menos dos evidencias.
+**SISA:** Visitante, ahora tienes la responsabilidad de ayudarnos a elegir. Estas son las tres alternativas que analizamos. *(audio sisa-21)*
+
+**SISA:** Mingas periódicas: jornadas comunitarias para limpiar las acequias y revisar su estado. *(audio sisa-22)*
+
+**SISA:** Servicio especializado: contratación de un equipo que realice la limpieza, reparación y revisión. *(audio sisa-23)*
+
+**SISA:** Equipo comunitario permanente: un grupo encargado de vigilar el estado de las acequias, organizar limpiezas y comunicar los daños. *(audio sisa-24)*
+
+**INTI:** Elige la mejor alternativa y justifícala con al menos dos evidencias.
 
 ### Si eligen otra alternativa
 
@@ -201,22 +232,32 @@ Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
 
 **SISA:** «La quinua puede crecer sin agua.» La quinua necesita agua para desarrollarse.
 
+### Al escribir la justificación
+
+**SISA:** ¡Interesante propuesta! ¿Podrías explicarnos por qué consideras que es la mejor opción? *(audio sisa-25)*
+
 ### Al presentar la decisión
 
-**SISA:** ¡Buena decisión! Con organización y participación podemos recuperar nuestras acequias.
+**KILLA:** Estoy de acuerdo. Una buena solución debe responder a las necesidades de los agricultores y mantener nuestras acequias en buenas condiciones.
 
 **INTI:** Y recuerda: el mantenimiento debe ser periódico.
 
 **YAKU:** ¡Entonces todavía tengo esperanza de volver a recorrer las acequias! *(audio yaku-14)*
 
+**SISA:** Así será. Con organización, compromiso y participación comunitaria podemos comenzar a recuperar nuestras acequias. *(audio sisa-26)*
+
 ## 9. Desenlace
 
 **KILLA:** ¡Gracias! El agua vuelve a llegar a nuestra quinua.
+
+**INTI:** Cada asignatura nos aportó algo: la Historia, el legado del riego; la Biología, las necesidades de los cultivos; la Física y las Matemáticas, el movimiento y el aprovechamiento del agua.
+
+**SISA:** Por otra parte, Emprendimiento nos enseñó a evaluar soluciones y organizar nuestros recursos, mientras que el Inglés nos permitió comprender información sobre el cuidado del agua. *(audio sisa-27)*
 
 **YAKU:** Y yo aprendí que no basta con que el agua exista. También necesitamos personas que se preocupen por cuidar y mantener los caminos por donde circula. *(audio yaku-17)*
 
 **YAKU:** ¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos. *(audio yaku-18)*
 
-**SISA:** Una comunidad organizada puede resolver sus problemas.
+**SISA:** Una comunidad organizada puede enfrentar sus dificultades y construir soluciones que beneficien a las futuras generaciones. *(audio sisa-28)*
 
 **INTI:** ¡El agua es vida, cuidarla es responsabilidad de todos!
