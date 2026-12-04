@@ -469,11 +469,12 @@ window.GAME_DATA = {
         {
           type: 'choice', lang: 'en', speaker: 'killa', key: true,
           title: 'Turns Challenge',
-          prompt: 'What should your table have so the turn is fair?',
+          prompt: 'Let’s see if the table helps so the turn is fair. What should your table have?',
+          promptAudio: 'audio/ingles/turnos-killa.mp3',
           options: [
-            { text: 'Who irrigates first, for how long and with how much water, calculating the force to move the cart and the time it takes to fill the tank.', correct: true },
-            { text: 'Only who irrigates first, without saying for how long or with how much water.' },
-            { text: 'Only how much water each family uses, without saying who goes first or for how long.' }
+            { text: 'Who irrigates first, for how long and with how much water, calculating the force to move the cart and the time it takes to fill the tank.', correct: true, audio: 'audio/ingles/turnos-a.mp3' },
+            { text: 'Only who irrigates first, without saying for how long or with how much water.', audio: 'audio/ingles/turnos-b.mp3' },
+            { text: 'Only how much water each family uses, without saying who goes first or for how long.', audio: 'audio/ingles/turnos-c.mp3' }
           ],
           hints: ['Traducción: una tabla justa dice QUIÉN riega, CUÁNTO TIEMPO y CON CUÁNTA AGUA.'],
           wrongTip: 'A fair table needs all the information: who, how long and how much water.'
