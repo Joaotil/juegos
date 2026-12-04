@@ -402,7 +402,7 @@ window.GAME_DATA = {
           hints: ['Recuerden las pistas: turnos, cultivos y organización.'],
           wrongTip: 'Recuerden las pistas: turnos, cultivos y organización. ¿Qué solución beneficiaría a todos?',
           wrongAudio: 'audio/killa/mision5-pista.mp3',
-          success: [{ who: 'killa', text: '¡Excelente! Organizar turnos justos, elaborar un calendario firmado y utilizar responsablemente el agua.' }]
+          success: [{ who: 'killa', text: '¡Excelente! Organizar turnos justos, elaborar un calendario firmado y utilizar responsablemente el agua.', audio: 'audio/killa/mision5-correcto.mp3' }]
         }
       ]
     },
