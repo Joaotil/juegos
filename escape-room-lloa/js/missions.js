@@ -542,12 +542,13 @@ window.GAME_DATA = {
       },
       {
         who: 'oscar', title: 'Dos familias, un mismo momento',
-        situation: 'Two families need water at the same time: one already used its turn, but the other still needs water for its crops and animals. You organize the turns. What do you do?',
+        situation: 'Imagine that two families need water at the same time. One family has already used its turn, but the other family still needs water for its crops and animals. If you were responsible for organizing the water turns, what would you do to solve this problem peacefully, avoid another fight and make sure that the rules are fair for the whole community?',
+        promptAudio: 'audio/ingles/familias-pregunta.mp3',
         lang: 'en',
         decisions: [
-          { text: 'Listen to both families, review the schedule and find a fair solution together.', correct: true },
-          { text: 'Give all the water to the family that complains the loudest.' },
-          { text: 'Ignore the problem and let the families decide by themselves.' }
+          { text: 'I will listen to both families, review the schedule and find a fair solution together.', correct: true, audio: 'audio/ingles/familias-a.mp3' },
+          { text: 'I will give all the water to the family that complains the loudest.', audio: 'audio/ingles/familias-b.mp3' },
+          { text: 'I will ignore the problem and let the families decide by themselves.', audio: 'audio/ingles/familias-c.mp3' }
         ],
         criteria: [
           { text: 'Diálogo: escuchar a todos y revisar el calendario acordado.', correct: true },
