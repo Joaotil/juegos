@@ -148,7 +148,12 @@ const VOICES = [
   { who: 'mateo', starts: 'También organizaremos turnos', src: 'assets/audio/mateo-6.mp3' },
   { who: 'yaku', starts: 'Pueden mejorar los depósitos existentes', src: 'assets/audio/yaku-1.mp3' },
   { who: 'yaku', starts: 'Cada gota cuenta', src: 'assets/audio/yaku-2.mp3' },
-  { who: 'yaku', starts: '¡Y el agua es la vida de nuestras raíces', src: 'assets/audio/yaku-3.mp3' }
+  { who: 'yaku', starts: '¡Y el agua es la vida de nuestras raíces', src: 'assets/audio/yaku-3.mp3' },
+  { who: 'rosa', starts: 'Tienes razón, Don Manuel', src: 'assets/audio/rosa-1.mp3' },
+  { who: 'rosa', starts: 'Debemos conocer las necesidades de todos y necesitamos saber', src: 'assets/audio/rosa-2.mp3' },
+  { who: 'rosa', starts: 'Debemos conocer las necesidades de todos y organizar', src: 'assets/audio/rosa-3.mp3' },
+  { who: 'rosa', starts: 'También debemos pensar en las familias', src: 'assets/audio/rosa-4.mp3' },
+  { who: 'rosa', starts: '¡Así podremos proteger nuestros cultivos', src: 'assets/audio/rosa-5.mp3' }
 ];
 const voiceFor = (id, text) => (VOICES.find(v => v.who === id && text.startsWith(v.starts)) || {}).src;
 
@@ -158,7 +163,7 @@ const STORY_INTRO = [
   ['narrador', 'Sin embargo, la comunidad enfrentaba un problema: los depósitos comunitarios no tenían la suficiente capacidad para almacenar el agua necesaria.', 'drip'],
   ['narrador', 'Las familias estaban preocupadas porque el agua debía repartirse entre los hogares y los cultivos. Si no encontraban una solución, la producción de oca podría verse afectada.'],
   ['manuel', '¡Esto es preocupante! Nuestros depósitos ya no son suficientes para guardar toda el agua que necesitamos.'],
-  ['rosa', 'Tienes razón, Don Manuel. Nuestros cultivos de oca necesitan agua para crecer, y muchas familias dependen de ella.'],
+  ['rosa', 'Tienes razón, Don Manuel. Nuestros cultivos de oca necesitan agua para crecer y muchas familias necesitan de ello.'],
   ['mateo', 'Como encargado del agua, debo encontrar una manera de organizar su distribución para que todos reciban una cantidad justa.'],
   ['narrador', 'En ese momento, unos pasos se acercan por el camino de piedra… Llega un visitante a la comunidad.', 'mystery'],
   ['narrador', '¡Bienvenido, Visitante! Para ayudar a Valle Verde recorrerás seis estaciones, una por materia: Historia, Biología, Física, Matemáticas, Inglés y Emprendimiento. Cada una te dará evidencias para una solución sostenible.'],

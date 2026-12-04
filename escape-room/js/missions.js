@@ -213,9 +213,10 @@ const MISSIONS = [
     id: 4, label: 'Matemáticas', title: 'Cuentas del agua', char: 'rosa', icon: 'calc',
     goal: 'Calcula la demanda, el déficit, el reparto justo y el llenado del depósito.',
     intro: [
-      ['rosa', 'Debemos conocer las necesidades de todos: cuánta agua requieren las familias y los agricultores.'],
+      ['rosa', 'Debemos conocer las necesidades de todos y necesitamos saber cuánta agua requieren las familias y los agricultores para mantener sus actividades diarias.'],
       ['visitante', '¿Y cómo evitamos que algunas familias reciban demasiada agua mientras otras se quedan sin ella?'],
-      ['rosa', 'Con números claros. Primero mira qué pasa cuando intentamos guardar la lluvia.', 'drip']
+      ['rosa', 'Debemos conocer las necesidades de todos y organizar una distribución justa.'],
+      ['narrador', 'Primero mira qué pasa cuando la comunidad intenta guardar la lluvia.', 'drip']
     ],
     steps: [
       { type: 'catch', title: 'Guarda la lluvia', cap: 10, demand: 15, grant: 'E1',
@@ -360,7 +361,8 @@ const MISSIONS = [
         intro: [
           ['mateo', 'Hemos llegado a un momento importante. Tenemos varias alternativas, pero debemos elegir una solución que realmente ayude a Valle Verde.', 'mystery'],
           ['manuel', 'Podemos mejorar los depósitos actuales, construir nuevos o recolectar agua de lluvia.'],
-          ['rosa', 'También debemos pensar en las familias y en nuestros cultivos de oca. Justifica tu decisión con al menos 2 evidencias.']
+          ['rosa', 'También debemos pensar en las familias y en nuestros cultivos de oca. No podemos tomar una decisión sin considerar nuestras necesidades.'],
+          ['narrador', 'Ahora debes justificar tu decisión utilizando mínimo 2 evidencias obtenidas en las estaciones anteriores.']
         ] },
       { type: 'pledge', title: 'Compromiso con la comunidad',
         intro: [
