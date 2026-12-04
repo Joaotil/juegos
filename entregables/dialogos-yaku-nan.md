@@ -72,7 +72,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **NARRADOR:** El visitante ha conseguido su primera evidencia. Ahora, mientras los habitantes continúan investigando, Inti observa una pequeña planta de quinua junto a la acequia. Su presencia le recuerda que el agua no solamente recorre los campos, sino que también es fundamental para la vida y el desarrollo de los cultivos. *(audio narr-03)*
 
-**INTI:** Miren esa plantita de quinua junto a la acequia… ¿qué necesitará para crecer?
+**INTI:** Miren esta planta. Está creciendo cerca del recorrido del agua. ¿Saben qué relación tiene con nuestro problema? *(audio inti-06)*
 
 **SISA:** Entonces, el segundo registro debe ayudarnos a comprender esa relación. *(audio sisa-06)*
 
@@ -102,7 +102,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **SISA:** Pero todavía no sabemos cómo organizar el trabajo para limpiar las acequias. Necesitamos mover materiales, retirar piedras y transportar herramientas. *(audio sisa-12)*
 
-**INTI:** ¡Eso es Física: fuerza, masa y aceleración!
+**INTI:** En nuestro proyecto realizamos un experimento para comprender cómo se mueven los objetos cuando aplicamos una fuerza. *(audio inti-07)*
 
 **YAKU:** ¡Por fin! Quiero descubrir qué tiene que ver una fuerza con mi recorrido. *(audio yaku-08)*
 
@@ -112,9 +112,13 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **KILLA:** Para realizar el mantenimiento de las acequias necesitamos transportar herramientas y materiales. Comprender cómo se mueven los objetos puede ayudarnos a organizar mejor estas actividades. *(audio killa-06)*
 
-**INTI:** En nuestro experimento, un carrito llevó recipientes con agua en cuatro ensayos.
+**INTI:** En nuestro experimento utilizamos un carrito que transportaba recipientes de agua. Realizamos cuatro ensayos para estudiar la relación entre la masa, la fuerza y la aceleración. *(audio inti-08)*
 
-**SISA:** La segunda ley de Newton dice: F = m × a.
+**INTI:** ¿Y cómo se relacionan esas tres cosas? *(audio inti-09)*
+
+**INTI:** Mediante la segunda ley de Newton. Esta establece que la fuerza neta aplicada sobre un objeto es igual al producto de su masa por su aceleración. *(audio inti-10)*
+
+**SISA:** Su expresión matemática es F = m × a: la fuerza en newtons, la masa en kilogramos y la aceleración en m/s².
 
 **YAKU:** ¡No olvides utilizar las unidades correctas! Los resultados nos ayudarán a comprender mejor el movimiento del carrito. *(audio yaku-09)*
 

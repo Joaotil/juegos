@@ -129,7 +129,7 @@ const GAME_DATA = {
       outro: [
         ['sisa',  '¡Excelente! Primera evidencia conseguida.', 'sisa-05'],
         ['narr',  'El visitante ha conseguido su primera evidencia. Ahora, mientras los habitantes continúan investigando, Inti observa una pequeña planta de quinua junto a la acequia. Su presencia le recuerda que el agua no solamente recorre los campos, sino que también es fundamental para la vida y el desarrollo de los cultivos.', 'narr-03'],
-        ['inti', 'Miren esa plantita de quinua junto a la acequia… ¿qué necesitará para crecer?'],
+        ['inti',  'Miren esta planta. Está creciendo cerca del recorrido del agua. ¿Saben qué relación tiene con nuestro problema?', 'inti-06'],
         ['sisa',  'Entonces, el segundo registro debe ayudarnos a comprender esa relación.', 'sisa-06']
       ]
     },
@@ -191,7 +191,7 @@ const GAME_DATA = {
         ['yaku',  '¡Qué bien! Ahora sabemos por qué es importante que el agua llegue a los cultivos.', 'yaku-07'],
         ['narr',  'Después de comprender la importancia de la quinua y su relación con el ambiente, los habitantes descubren que necesitan organizar el trabajo para limpiar las acequias. Para ello deberán transportar herramientas y materiales. Inti recuerda entonces un experimento que realizaron con un carrito y recipientes de agua.', 'narr-04'],
         ['sisa',  'Pero todavía no sabemos cómo organizar el trabajo para limpiar las acequias. Necesitamos mover materiales, retirar piedras y transportar herramientas.', 'sisa-12'],
-        ['inti',  '¡Eso es Física: fuerza, masa y aceleración!'],
+        ['inti',  'En nuestro proyecto realizamos un experimento para comprender cómo se mueven los objetos cuando aplicamos una fuerza.', 'inti-07'],
         ['yaku',  '¡Por fin! Quiero descubrir qué tiene que ver una fuerza con mi recorrido.', 'yaku-08']
       ]
     },
@@ -203,8 +203,10 @@ const GAME_DATA = {
       objective: 'Carga el carrito, gana la carrera y abre el acelerómetro.',
       intro: [
         ['killa', 'Para realizar el mantenimiento de las acequias necesitamos transportar herramientas y materiales. Comprender cómo se mueven los objetos puede ayudarnos a organizar mejor estas actividades.', 'killa-06'],
-        ['inti', 'En nuestro experimento, un carrito llevó recipientes con agua en cuatro ensayos.'],
-        ['sisa', 'La segunda ley de Newton dice: F = m × a.'],
+        ['inti',  'En nuestro experimento utilizamos un carrito que transportaba recipientes de agua. Realizamos cuatro ensayos para estudiar la relación entre la masa, la fuerza y la aceleración.', 'inti-08'],
+        ['inti',  '¿Y cómo se relacionan esas tres cosas?', 'inti-09'],
+        ['inti',  'Mediante la segunda ley de Newton. Esta establece que la fuerza neta aplicada sobre un objeto es igual al producto de su masa por su aceleración.', 'inti-10'],
+        ['sisa', 'Su expresión matemática es F = m × a: la fuerza en newtons, la masa en kilogramos y la aceleración en m/s².'],
         ['yaku',  '¡No olvides utilizar las unidades correctas! Los resultados nos ayudarán a comprender mejor el movimiento del carrito.', 'yaku-09']
       ],
       stages: [
