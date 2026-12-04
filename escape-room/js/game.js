@@ -3,7 +3,14 @@
    ========================================================= */
 
 const Game = {
-  KEY: 'mision-lloa-secreto-aguas-v1',
+  // Modo revisión: todas las estaciones abiertas, con un guardado aparte que no toca la partida real
+  REVIEW: (() => { try { return new URLSearchParams(location.search).has('revision') || localStorage.getItem('mision-lloa-revision') === '1'; } catch (e) { return false; } })(),
+  get KEY() { return 'mision-lloa-secreto-aguas-v1' + (this.REVIEW ? '-revision' : ''); },
+  setReview(on) {
+    try { on ? localStorage.setItem('mision-lloa-revision', '1') : localStorage.removeItem('mision-lloa-revision'); } catch (e) {}
+    const u = new URL(location.href); on ? u.searchParams.set('revision', '') : u.searchParams.delete('revision');
+    location.href = u.href;
+  },
   BASE: 100,          // puntos por desafío
   PENALTY: 10,        // puntos que se restan por cada intento fallido
   MIN: 40,            // mínimo por desafío completado
@@ -27,7 +34,7 @@ const Game = {
   status(id) {
     if (this.state.completed.includes(id)) return 'done';
     const next = MISSIONS.find(m => !this.state.completed.includes(m.id));
-    return next && next.id === id ? 'open' : 'locked';
+    return this.REVIEW || (next && next.id === id) ? 'open' : 'locked';
   },
   addError(id) { this.state.errors[id] = (this.state.errors[id] || 0) + 1; this.save(); },
   addEvidence(evId) { if (!this.state.evidence.includes(evId)) { this.state.evidence.push(evId); this.save(); return true; } return false; },

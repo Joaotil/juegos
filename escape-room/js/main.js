@@ -96,6 +96,7 @@ function hud() {
   const done = Game.state.completed.length;
   return `<header class="hud">
     <button class="pill brand" data-act="map" aria-label="Ir al mapa">${icon('drop')}<span>Misión Lloa</span></button>
+    ${Game.REVIEW ? '<button class="pill review-tag" data-act="review-off" title="Salir del modo revisión">Revisión</button>' : ''}
     <div class="hud-chips">
       <div class="pill drops" role="img" aria-label="Progreso: ${done} de ${MISSIONS.length} estaciones">${MISSIONS.map((m, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('')}<b>${done}/${MISSIONS.length}</b></div>
       <div class="pill" title="Puntuación">${icon('star')}<b id="hud-score">${Game.total()}</b></div>
@@ -128,6 +129,7 @@ function screenWelcome() {
           ${has ? `<button class="btn primary lg" data-act="continue">${icon('next')}<span>Continuar aventura</span></button><button class="btn sand" data-act="newgame"><span>Nueva partida</span></button>`
                 : `<button class="btn primary lg" data-act="start">${icon('next')}<span>Comenzar aventura</span></button>`}
         </div>
+        <button class="review-link" data-act="${Game.REVIEW ? 'review-off' : 'review-on'}">${icon('search')} ${Game.REVIEW ? 'Salir del modo revisión' : 'Modo revisión (docentes): todas las estaciones abiertas'}</button>
         <div class="hero-foot">
           <label class="switch"><input type="checkbox" id="amb-toggle" ${Sound.ambientOn ? 'checked' : ''}><span class="track"><span></span></span>${icon('music')} Música ambiental</label>
           <div class="medallions" role="img" aria-label="Personajes de Valle Verde">${['narrador', 'manuel', 'rosa', 'mateo', 'nami', 'visitante'].map(id => `<span class="medal" title="${CHARACTERS[id].name}">${avatar(id)}</span>`).join('')}</div>
@@ -778,6 +780,7 @@ function openMenu() {
       ${tile('evidence', 'bag', 'Evidencias', `${st.evidence.length} reunidas`, 't-yellow')}
       ${tile('sound', Sound.on ? 'sound' : 'mute', 'Sonidos', Sound.on ? 'Activados' : 'Apagados', 't-teal')}
       ${tile('amb', 'music', 'Música', Sound.ambientOn ? 'Activada' : 'Apagada', 't-purple')}
+      ${tile('review', 'search', 'Modo revisión', Game.REVIEW ? 'Activado · toca para salir' : 'Todas las estaciones abiertas', 't-blue wide')}
       ${tile('reset', 'reset', 'Reiniciar', 'Borra el progreso', 't-red wide')}
     </div>`);
   d.classList.add('menu-sheet');
@@ -787,6 +790,7 @@ function openMenu() {
     Sound.play('click');
     if (a === 'amb') { Sound.toggleAmbient(); $('small', b).textContent = Sound.ambientOn ? 'Activada' : 'Apagada'; return; }
     if (a === 'sound') { Sound.toggle(); $('small', b).textContent = Sound.on ? 'Activados' : 'Apagados'; refreshHud(); return; }
+    if (a === 'review') { Game.setReview(!Game.REVIEW); return; }
     if (a === 'reset') {
       if (b.dataset.confirm) { d.close(); Game.reset(); screenWelcome(); return; }
       b.dataset.confirm = '1'; $('span', b).textContent = '¿Seguro?'; $('small', b).textContent = 'Toca otra vez para borrar todo'; return;
@@ -834,6 +838,7 @@ document.addEventListener('click', e => {
     if (a === 'sound') { Sound.toggle(); if (!Sound.on) stopVoice(); refreshHud(); }
     if (a === 'ending') { $$('.reward').forEach(r => r.remove()); screenEnding(); }
     if (a === 'replay') { Game.reset(); screenWelcome(); }
+    if (a === 'review-on' || a === 'review-off') Game.setReview(a === 'review-on');
     return;
   }
   const cc = e.target.closest('[data-say]');

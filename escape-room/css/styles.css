@@ -755,3 +755,8 @@ textarea:focus, .name-in input:focus { outline: none; box-shadow: 0 0 0 3px var(
   .jr-a { grid-column: 2; margin-top: -6px; }
   .journey-btn span { font-size: .9rem; }
 }
+
+/* Modo revisión */
+.review-tag { background: var(--ochre); color: var(--ink); font-weight: 800; }
+.review-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 2px; border: 0; background: none; color: var(--ink); font: 700 .9rem var(--body, inherit); text-decoration: underline dotted; text-underline-offset: 4px; opacity: .8; text-align: left; }
+.review-link .ic { width: 18px; height: 18px; flex: none; }
