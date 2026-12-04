@@ -680,8 +680,8 @@
       let mistakes = 0, hints = 0, done = false;
       // El personaje aparece junto al reto y lee la pregunta en voz alta
       const sayText = step.prompt || step.situation;
-      if (step.speaker) { UI.Actors.host(step.speaker); if (sayText) UI.speakAs(step.speaker, sayText, step.lang); }
-      el.querySelector('.listen-btn')?.addEventListener('click', () => { UI.Actors.host(step.speaker); UI.speakAs(step.speaker, sayText, step.lang); });
+      if (step.speaker) { UI.Actors.host(step.speaker); if (sayText) UI.speakAs(step.speaker, sayText, step.lang, step.promptAudio); }
+      el.querySelector('.listen-btn')?.addEventListener('click', () => { UI.Actors.host(step.speaker); UI.speakAs(step.speaker, sayText, step.lang, step.promptAudio); });
       const finish = v => { Voice.stop(); UI.Actors.clear(); resolve(v); };
       const fb = el.querySelector('.feedback');
 
@@ -705,7 +705,7 @@
           const tip = msg || step.wrongTip || 'Todavía no. Revisa y vuelve a intentarlo.';
           fb.innerHTML = step.speaker && !msg ? `<span class="fb-who">${esc(GAME_DATA.characters[step.speaker].name)}:</span> ${esc(tip)}` : esc(tip);
           el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
-          if (step.speaker) { UI.Actors.react('bad'); UI.speakAs(step.speaker, tip, msg ? 'es' : step.lang); }
+          if (step.speaker) { UI.Actors.react('bad'); UI.speakAs(step.speaker, tip, msg ? 'es' : step.lang, msg ? null : step.wrongAudio); }
         },
         note(msg) { fb.className = 'feedback is-note'; fb.textContent = msg; },
         check() {

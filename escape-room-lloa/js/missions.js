@@ -26,7 +26,8 @@
      turns     → tabla de turnos { totalMinutes, step, families:[...] }
      matrix    → matriz de viabilidad { criteria, solutions }
    Todos los pasos con reto aceptan: title, prompt, hints[], success[] (líneas
-   que se dicen al acertar) y wrongTip (frase al fallar).
+   que se dicen al acertar) y wrongTip (frase al fallar). Audios grabados
+   opcionales: promptAudio (lee el prompt) y wrongAudio (lee el wrongTip).
    ===================================================================== */
 
 window.GAME_DATA = {
@@ -45,7 +46,7 @@ window.GAME_DATA = {
   intro: [
     { who: 'nicolas', text: 'Guardianes del Agua. El Agua de Lloa.', audio: 'audio/nicolas/intro-titulo.mp3' },
     { who: 'nicolas', text: 'Lloa, parroquia rural al suroccidente de Quito, en Pichincha. Ríos, quebradas y vertientes bajan de la montaña… pero el agua no llega igual a todas las parcelas de mashua.' },
-    { who: 'killa', text: 'Hola, soy Killa y vivo en Lloa. Nuestra comunidad enfrenta un problema: cada vez tenemos menos agua para regar nuestros cultivos.' },
+    { who: 'killa', text: 'Hola, soy Killa y vivo en Lloa. Nuestra comunidad enfrenta un problema: cada vez tenemos menos agua para regar nuestros cultivos.', audio: 'audio/killa/intro-hola.mp3' },
     { who: 'lucia', text: 'Mi familia no recibe suficiente agua durante su turno y nuestros cultivos se están secando.' },
     { who: 'oscar', text: 'Nuestros antepasados nos enseñaron a compartir el agua mediante acuerdos y turnos organizados.' },
     { who: 'killa', text: 'Nuestra misión es superar seis retos para encontrar una solución justa. ¿Están listos?' }
@@ -112,14 +113,16 @@ window.GAME_DATA = {
           type: 'choice', speaker: 'killa', key: true,
           title: 'La pregunta de Killa',
           prompt: '¿Cómo se organizaba el reparto del agua para evitar conflictos?',
+          promptAudio: 'audio/killa/mision1-pregunta.mp3',
           options: [
             { text: 'Se compartía mediante acuerdos y turnos organizados.', correct: true },
             { text: 'La primera familia en llegar al canal se llevaba toda el agua.' },
             { text: 'Cada familia abría su propio canal sin consultar a nadie.' }
           ],
           hints: ['Recuerden lo que dijo Don Óscar al inicio de la aventura.'],
-          wrongTip: 'Recuerden lo que dijo Don Óscar. ¿Cómo se organizaban para compartir el agua?',
-          success: [{ who: 'killa', text: '¡Correcto! Se compartía mediante acuerdos y turnos organizados.' }]
+          wrongTip: '¿Recuerdan lo que dijo Don Óscar? ¿Cómo se organizaban para compartir el agua?',
+          wrongAudio: 'audio/killa/mision1-pista.mp3',
+          success: [{ who: 'killa', text: '¡Correcto! Se compartía mediante acuerdos y turnos organizados.', audio: 'audio/killa/mision1-correcto.mp3' }]
         }
       ]
     },
@@ -193,6 +196,7 @@ window.GAME_DATA = {
           type: 'choice', speaker: 'killa', key: true,
           title: 'La pregunta de Killa',
           prompt: '¿Qué son las mutaciones?',
+          promptAudio: 'audio/killa/mision2-pregunta.mp3',
           options: [
             { text: 'Cambios en el ADN que pueden generar nuevas características en la mashua.', correct: true },
             { text: 'Plagas que atacan los tubérculos durante la cosecha.' },

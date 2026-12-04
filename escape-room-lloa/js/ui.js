@@ -66,9 +66,9 @@
   })();
 
   /* Hace hablar a un personaje: voz + boca animada */
-  function speakAs(who, text, lang) {
+  function speakAs(who, text, lang, audio) {
     Actors.talk(true);
-    return Voice.say(text, who, { lang, onStart: () => Actors.talk(true), onEnd: () => Actors.talk(false) });
+    return Voice.say(text, who, { lang, audio, onStart: () => Actors.talk(true), onEnd: () => Actors.talk(false) });
   }
 
   /* ---------- Diálogos ---------- */
