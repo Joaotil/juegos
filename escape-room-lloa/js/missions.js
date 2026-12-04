@@ -49,7 +49,7 @@ window.GAME_DATA = {
     { who: 'nicolas', text: 'Lloa, parroquia rural al suroccidente de Quito, en Pichincha. Ríos, quebradas y vertientes bajan de la montaña… pero el agua no llega igual a todas las parcelas de mashua.' },
     { who: 'killa', text: 'Hola, soy Killa y vivo en Lloa. Nuestra comunidad enfrenta un problema: cada vez tenemos menos agua para regar nuestros cultivos.', audio: 'audio/killa/intro-hola.mp3' },
     { who: 'lucia', text: 'Mi familia no recibe suficiente agua durante su turno y nuestros cultivos se están secando.', audio: 'audio/lucia/intro-familia.mp3' },
-    { who: 'oscar', text: 'Nuestros antepasados nos enseñaron a compartir el agua mediante acuerdos y turnos organizados.' },
+    { who: 'oscar', text: 'Nuestros antepasados nos enseñaron a compartir el agua mediante acuerdos y turnos organizados.', audio: 'audio/oscar/intro-antepasados.mp3' },
     { who: 'killa', text: 'Nuestra misión es superar retos para encontrar una solución justa. ¿Están listos?', audio: 'audio/killa/intro-mision.mp3' }
   ],
 
@@ -65,7 +65,7 @@ window.GAME_DATA = {
       steps: [
         { type: 'dialogue', lines: [
           { who: 'nicolas', text: 'Misión 1 — Historia. Atención con esta pista: en Lloa nuestros antepasados construyeron canales para llevar el agua a todos los cultivos, y para que no haya peleas, cada familia tenía su turno.', audio: 'audio/nicolas/mision1-historia.mp3' },
-          { who: 'oscar', text: 'Nuestros antepasados utilizaban canales y sistemas de riego para distribuir el agua.' },
+          { who: 'oscar', text: 'Nuestros antepasados utilizaban canales y sistemas de riego para distribuir el agua.', audio: 'audio/oscar/mision1-canales.mp3' },
           { who: 'oscar', text: 'Los pueblos andinos, y también los incas, levantaron canales, terrazas y reservorios para captar, conducir y repartir el agua. Busquen esas huellas en el paisaje.' }
         ]},
         {
@@ -138,7 +138,7 @@ window.GAME_DATA = {
       steps: [
         { type: 'dialogue', lines: [
           { who: 'nicolas', text: 'Misión 2 — Biología. Escuchen esta pista: la mashua puede cambiar por dentro, en su ADN, y esos cambios hacen que nazcan diferentes, más fuertes o de otro color.', audio: 'audio/nicolas/mision2-biologia.mp3' },
-          { who: 'oscar', text: 'La mashua es un cultivo andino que puede presentar variaciones genéticas debido a las mutaciones.' },
+          { who: 'oscar', text: 'La mashua es un cultivo andino que puede presentar variaciones genéticas debido a las mutaciones.', audio: 'audio/oscar/mision2-mashua.mp3' },
           { who: 'lucia', text: 'En nuestras chacras hay mashuas de formas y colores distintos. Si se secan por falta de agua, también perdemos esa diversidad.' }
         ]},
         {
@@ -611,7 +611,7 @@ window.GAME_DATA = {
       { who: 'nicolas', text: '¡Excelente! Ya resolvieron todas las misiones, guardianes. Ahora escuchen el final.', audio: 'audio/nicolas/cierre-final.mp3' },
       { who: 'killa', text: '¡Misión cumplida! Hoy aprendimos que cuidar el agua requiere organización, conocimiento y responsabilidad.', audio: 'audio/killa/cierre-mision-cumplida.mp3' },
       { who: 'lucia', text: 'Con turnos justos podremos proteger nuestros cultivos.', audio: 'audio/lucia/cierre-turnos.mp3' },
-      { who: 'oscar', text: 'El conocimiento de nuestros antepasados sigue vivo.' },
+      { who: 'oscar', text: 'El conocimiento de nuestros antepasados sigue vivo.', audio: 'audio/oscar/cierre-conocimiento.mp3' },
       { who: 'killa', text: '¡Gracias por ayudarnos, guardianes!', audio: 'audio/killa/cierre-gracias.mp3' },
       { who: 'all', text: '¡Cada gota cuenta!', audio: 'audio/todos-cada-gota.mp3' }
     ]

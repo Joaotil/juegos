@@ -1,8 +1,8 @@
 # Audios que faltan grabar
 
-53 diálogos todavía usan la voz del navegador. Cada uno indica dónde aparece y el texto exacto que hay que leer.
+49 diálogos todavía usan la voz del navegador. Cada uno indica dónde aparece y el texto exacto que hay que leer.
 
-**Cómo grabar:** un audio por diálogo, leyendo solo el texto (sin decir "si está bien", "opción A" ni el número de la pregunta). Nombra cada audio con el número de la lista, por ejemplo "Killa 5".
+**Cómo grabar:** un audio por diálogo, leyendo solo el texto (sin decir "si está bien", "opción A" ni el número de la pregunta). Nombra cada audio con el personaje y el número de la lista, por ejemplo "Killa 5".
 
 ## NICOLÁS (7)
 
@@ -127,50 +127,38 @@
    > Un vecino abre la compuerta de noche, fuera de su turno, y la familia siguiente recibe menos agua.
 
 
-## DON ÓSCAR (15)
+## DON ÓSCAR (11)
 
-1. **Introducción**
-   > Nuestros antepasados nos enseñaron a compartir el agua mediante acuerdos y turnos organizados.
-
-2. **Misión 1 (Historia)**
-   > Nuestros antepasados utilizaban canales y sistemas de riego para distribuir el agua.
-
-3. **Misión 1 (Historia)**
+1. **Misión 1 (Historia)**
    > Los pueblos andinos, y también los incas, levantaron canales, terrazas y reservorios para captar, conducir y repartir el agua. Busquen esas huellas en el paisaje.
 
-4. **Misión 1 (Historia) · pregunta «El recorrido del agua»**
+2. **Misión 1 (Historia) · pregunta «El recorrido del agua»**
    > Ordena cómo viaja el agua desde la fuente hasta las parcelas de mashua.
 
-5. **Misión 1 (Historia) · cuando aciertan «El recorrido del agua»**
+3. **Misión 1 (Historia) · cuando aciertan «El recorrido del agua»**
    > Así es: fuente, captación, conducción y distribución. Si un tramo falla, el agua no llega a todos.
 
-6. **Misión 1 (Historia) · pregunta «Las compuertas del turno»**
+4. **Misión 1 (Historia) · pregunta «Las compuertas del turno»**
    > Así repartían el agua nuestros antepasados: por turnos acordados. Abre solo la compuerta de la familia a la que le toca y suelta el agua.
 
-7. **Misión 1 (Historia) · cuando aciertan «Las compuertas del turno»**
+5. **Misión 1 (Historia) · cuando aciertan «Las compuertas del turno»**
    > Eso es un turno organizado: cada familia sabe cuándo le llega el agua y nadie se queda sin regar.
 
-8. **Misión 1 (Historia) · pregunta «Glosario del Tawantinsuyu»**
+6. **Misión 1 (Historia) · pregunta «Glosario del Tawantinsuyu»**
    > Relaciona cada construcción o término con su definición.
 
-9. **Misión 2 (Biología)**
-   > La mashua es un cultivo andino que puede presentar variaciones genéticas debido a las mutaciones.
-
-10. **Misión 2 (Biología) · pregunta «Tipos de mutación»**
+7. **Misión 2 (Biología) · pregunta «Tipos de mutación»**
    > Relaciona cada tipo de mutación con lo que ocurre en el ADN.
 
-11. **Misión 2 (Biología) · cuando aciertan «¿Lo vemos o está en el ADN?»**
+8. **Misión 2 (Biología) · cuando aciertan «¿Lo vemos o está en el ADN?»**
    > Bien visto. Dos mashuas pueden parecerse y ser distintas por dentro. Ninguna variedad es mejor solo por su color: cada una sirve en su contexto.
 
-12. **Misión 2 (Biología) · cuando aciertan «La pregunta de Killa»**
+9. **Misión 2 (Biología) · cuando aciertan «La pregunta de Killa»**
    > Algunas mutaciones son neutras y no se notan. Por eso cuidamos todas las variedades en nuestras chacras.
 
-13. **Final · asamblea**
+10. **Final · asamblea**
    > Escuchen a todos antes de decidir. Un acuerdo justo considera la superficie, el cultivo y el agua que realmente hay.
 
-14. **Final · acta**
+11. **Final · acta**
    > Último paso: redacten el acuerdo que todos firmarán. Justifiquen por qué estos criterios son equitativos.
-
-15. **Cierre**
-   > El conocimiento de nuestros antepasados sigue vivo.
 
