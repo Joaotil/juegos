@@ -155,7 +155,11 @@ const VOICES = [
   { who: 'rosa', starts: 'También debemos pensar en las familias', src: 'assets/audio/rosa-4.mp3' },
   { who: 'rosa', starts: '¡Así podremos proteger nuestros cultivos', src: 'assets/audio/rosa-5.mp3' },
   { who: 'rosa', starts: 'Además, promoveremos la recolección', src: 'assets/audio/rosa-6.mp3' },
-  { who: 'rosa', starts: '¡Juntos podemos cuidar el agua', src: 'assets/audio/rosa-7.mp3' }
+  { who: 'rosa', starts: '¡Juntos podemos cuidar el agua', src: 'assets/audio/rosa-7.mp3' },
+  { who: 'nami', starts: '¡Saludos, Visitante!', src: 'assets/audio/nami-1.mp3' },
+  { who: 'nami', starts: 'Debemos utilizar el agua responsablemente', src: 'assets/audio/nami-2.mp3' },
+  { who: 'nami', starts: 'Antes de terminar, recuerda', src: 'assets/audio/nami-3.mp3' },
+  { who: 'nami', starts: 'La esperanza es como una semilla', src: 'assets/audio/nami-4.mp3' }
 ];
 const voiceFor = (id, text) => (VOICES.find(v => v.who === id && text.startsWith(v.starts)) || {}).src;
 

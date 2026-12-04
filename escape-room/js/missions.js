@@ -121,7 +121,8 @@ const MISSIONS = [
     intro: [
       ['nami', '¡Saludos, Visitante! Soy Nami Killa, guardiana de los cultivos andinos. La oca es parte importante de nuestra alimentación y debemos protegerla.', 'wind'],
       ['visitante', '¿Qué podemos hacer para que el cultivo no se vea afectado por la falta de agua?'],
-      ['nami', 'Debemos usar el agua con responsabilidad y mejorar el riego. Pero antes, entiende cómo responde la oca a la sequía.']
+      ['nami', 'Debemos utilizar el agua responsablemente, evitar desperdiciarla y buscar formas de mejorar el riego.'],
+      ['narrador', 'En esta estación descubrirás cómo responde la oca a la sequía y cómo proteger su producción.']
     ],
     steps: [
       { type: 'place', mode: 'order', title: 'La oca y la sequía',
@@ -366,7 +367,7 @@ const MISSIONS = [
         ] },
       { type: 'pledge', title: 'Compromiso con la comunidad',
         intro: [
-          ['nami', 'Antes de terminar, recuerda que el agua no solo es importante para los cultivos: también lo es para la vida de todas las personas.', 'wind'],
+          ['nami', 'Antes de terminar, recuerda que el agua no solo es importante para los cultivos, también para la vida de todas las personas.', 'wind'],
           ['yaku', 'Cada gota cuenta. Si desperdiciamos el agua, pondremos en riesgo el futuro de nuestra comunidad.', 'drip']
         ],
         prompt: 'Marca cada compromiso y escribe tu nombre para convertirte en guardián del agua.',
