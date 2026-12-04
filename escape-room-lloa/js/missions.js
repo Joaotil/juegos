@@ -330,7 +330,8 @@ window.GAME_DATA = {
           ],
           hints: ['Acabas de construir una.'],
           wrongTip: 'Piensen en una herramienta que nos ayude a ordenar los horarios y calcular el tiempo de riego.',
-          success: [{ who: 'killa', text: '¡Exacto! Una tabla de turnos nos permite organizar el tiempo de cada familia.' }]
+          wrongAudio: 'audio/killa/mision4-pista.mp3',
+          success: [{ who: 'killa', text: '¡Exacto! Una tabla de turnos nos permite organizar el tiempo de cada familia.', audio: 'audio/killa/mision4-correcto.mp3' }]
         }
       ]
     },
@@ -345,7 +346,7 @@ window.GAME_DATA = {
       steps: [
         { type: 'dialogue', lines: [
           { who: 'nicolas', text: 'Misión 5 — Emprendimiento. Última pista: ya tienen toda la información. Piensen en una solución que sirva para todos, que se pueda cumplir y que evite peleas por el agua.', audio: 'audio/nicolas/mision5-emprendimiento.mp3' },
-          { who: 'killa', text: '¡Ya tenemos todas las pistas! Ahora debemos encontrar una solución para evitar los conflictos por el agua.' },
+          { who: 'killa', text: '¡Ya tenemos todas las pistas! Ahora debemos encontrar una solución para evitar los conflictos por el agua.', audio: 'audio/killa/mision5-pistas.mp3' },
           { who: 'killa', text: 'El problema: no hay un horario claro; algunos usan más agua de la que les corresponde y otros se quedan sin regar. Eso genera peleas.' }
         ]},
         {
@@ -391,6 +392,7 @@ window.GAME_DATA = {
           type: 'choice', speaker: 'killa', key: true,
           title: 'La pregunta de Killa',
           prompt: '¿Cuál sería una solución justa y viable para nuestra comunidad?',
+          promptAudio: 'audio/killa/mision5-pregunta.mp3',
           options: [
             { text: 'Organizar turnos justos, elaborar un calendario firmado y utilizar responsablemente el agua.', correct: true },
             { text: 'Que cada familia compre su propio tanque y no comparta el agua.' },
@@ -398,6 +400,7 @@ window.GAME_DATA = {
           ],
           hints: ['Recuerden las pistas: turnos, cultivos y organización.'],
           wrongTip: 'Recuerden las pistas: turnos, cultivos y organización. ¿Qué solución beneficiaría a todos?',
+          wrongAudio: 'audio/killa/mision5-pista.mp3',
           success: [{ who: 'killa', text: '¡Excelente! Organizar turnos justos, elaborar un calendario firmado y utilizar responsablemente el agua.' }]
         }
       ]
