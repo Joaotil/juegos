@@ -104,6 +104,8 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 ### Antes de los juegos
 
+**KILLA:** Para realizar el mantenimiento de las acequias necesitamos transportar herramientas y materiales. Comprender cómo se mueven los objetos puede ayudarnos a organizar mejor estas actividades. *(audio killa-06)*
+
 **INTI:** En nuestro experimento, un carrito llevó recipientes con agua en cuatro ensayos.
 
 **SISA:** La segunda ley de Newton dice: F = m × a.
@@ -128,7 +130,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 ### Antes de los juegos
 
-**KILLA:** Para aprovechar el agua necesitamos hacer cálculos. Uno de los más importantes es el caudal: el volumen de agua que circula en un tiempo.
+**KILLA:** Para aprovechar correctamente el agua necesitamos realizar cálculos. Uno de los conceptos más importantes es el caudal, que representa el volumen de agua que circula durante un determinado tiempo. *(audio killa-07)*
 
 **SISA:** Por eso necesitamos calcularlo. Si conocemos el volumen y el tiempo, podemos determinar el caudal y comprender mejor cómo aprovechar el agua. *(audio sisa-07)*
 
@@ -137,6 +139,8 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 **YAKU:** ¡La acequia tiene diez tramos bloqueados! Cada problema que resuelvas retira un obstáculo.
 
 **SISA:** Visitante, observa el problema matemático que hemos preparado. *(audio sisa-09)*
+
+**KILLA:** Analiza los datos y realiza las operaciones necesarias. *(audio killa-08)*
 
 ### Pistas (las dice Sisa o Yaku al pedir ayuda)
 
@@ -218,7 +222,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **INTI:** Tenemos todas las pistas, pero todavía debemos tomar una decisión.
 
-**KILLA:** Necesitamos una solución que podamos mantener y que beneficie a todos.
+**KILLA:** Recuerden que nuestra prioridad es que el agua llegue correctamente a los cultivos de quinua. Necesitamos una solución que podamos mantener y que beneficie a todos los agricultores. *(audio killa-09)*
 
 **YAKU:** Yo quiero volver a recorrer las acequias sin encontrar obstáculos. Pero también quiero que las personas comprendan que el agua es un recurso que debemos cuidar. *(audio yaku-15)*
 
@@ -268,7 +272,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **NARRADOR:** Después de superar los seis desafíos y analizar las diferentes alternativas, el visitante ha conseguido ayudar a la comunidad de Lloa. Sus conocimientos y las evidencias reunidas permitieron tomar una decisión para mejorar el mantenimiento de las acequias. *(audio narr-08)*
 
-**KILLA:** ¡Gracias! El agua vuelve a llegar a nuestra quinua.
+**KILLA:** Hoy comprendimos que el agua es fundamental para nuestra agricultura. Cuidar las acequias significa proteger nuestros cultivos de quinua y el trabajo de nuestras familias. *(audio killa-10)*
 
 **INTI:** Cada asignatura nos aportó algo: la Historia, el legado del riego; la Biología, las necesidades de los cultivos; la Física y las Matemáticas, el movimiento y el aprovechamiento del agua.
 
@@ -276,9 +280,11 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **YAKU:** Y yo aprendí que no basta con que el agua exista. También necesitamos personas que se preocupen por cuidar y mantener los caminos por donde circula. *(audio yaku-17)*
 
-**YAKU:** ¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos. *(audio yaku-18)*
+**KILLA:** ¡Gracias por ayudarnos! Ahora tenemos una propuesta para comenzar a solucionar nuestro problema. *(audio killa-11)*
 
 **SISA:** Una comunidad organizada puede enfrentar sus dificultades y construir soluciones que beneficien a las futuras generaciones. *(audio sisa-28)*
+
+**YAKU:** ¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos. *(audio yaku-18)*
 
 **INTI:** ¡El agua es vida, cuidarla es responsabilidad de todos!
 

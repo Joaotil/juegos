@@ -199,6 +199,7 @@ const GAME_DATA = {
       scene: 'fisica', guide: 'inti',
       objective: 'Carga el carrito, gana la carrera y abre el acelerómetro.',
       intro: [
+        ['killa', 'Para realizar el mantenimiento de las acequias necesitamos transportar herramientas y materiales. Comprender cómo se mueven los objetos puede ayudarnos a organizar mejor estas actividades.', 'killa-06'],
         ['inti', 'En nuestro experimento, un carrito llevó recipientes con agua en cuatro ensayos.'],
         ['sisa', 'La segunda ley de Newton dice: F = m × a.'],
         ['yaku',  '¡No olvides utilizar las unidades correctas! Los resultados nos ayudarán a comprender mejor el movimiento del carrito.', 'yaku-09']
@@ -256,11 +257,12 @@ const GAME_DATA = {
       scene: 'matematicas', guide: 'sisa',
       objective: 'Retira los 10 obstáculos de la acequia resolviendo cada problema.',
       intro: [
-        ['killa', 'Para aprovechar el agua necesitamos hacer cálculos. Uno de los más importantes es el caudal: el volumen de agua que circula en un tiempo.'],
+        ['killa', 'Para aprovechar correctamente el agua necesitamos realizar cálculos. Uno de los conceptos más importantes es el caudal, que representa el volumen de agua que circula durante un determinado tiempo.', 'killa-07'],
         ['sisa',  'Por eso necesitamos calcularlo. Si conocemos el volumen y el tiempo, podemos determinar el caudal y comprender mejor cómo aprovechar el agua.', 'sisa-07'],
         ['sisa',  'La fórmula que debemos utilizar es: caudal es igual a volumen sobre tiempo. Q = V / t.', 'sisa-08'],
         ['yaku',  '¡La acequia tiene diez tramos bloqueados! Cada problema que resuelvas retira un obstáculo.'],
-        ['sisa',  'Visitante, observa el problema matemático que hemos preparado.', 'sisa-09']
+        ['sisa',  'Visitante, observa el problema matemático que hemos preparado.', 'sisa-09'],
+        ['killa', 'Analiza los datos y realiza las operaciones necesarias.', 'killa-08']
       ],
       stages: [
         {
@@ -443,7 +445,7 @@ const GAME_DATA = {
     intro: [
       ['narr',  '¡Felicitaciones! El visitante ha conseguido superar los seis desafíos y reunir todas las evidencias del registro. Ahora los habitantes de Lloa cuentan con información suficiente para analizar las alternativas y tomar una decisión que permita mejorar el mantenimiento de las acequias.', 'narr-07'],
       ['inti',  'Tenemos todas las pistas, pero todavía debemos tomar una decisión.'],
-      ['killa', 'Necesitamos una solución que podamos mantener y que beneficie a todos.'],
+      ['killa', 'Recuerden que nuestra prioridad es que el agua llegue correctamente a los cultivos de quinua. Necesitamos una solución que podamos mantener y que beneficie a todos los agricultores.', 'killa-09'],
       ['yaku',  'Yo quiero volver a recorrer las acequias sin encontrar obstáculos. Pero también quiero que las personas comprendan que el agua es un recurso que debemos cuidar.', 'yaku-15'],
       ['sisa',  'Visitante, ahora tienes la responsabilidad de ayudarnos a elegir. Estas son las tres alternativas que analizamos.', 'sisa-21'],
       ['sisa',  'Mingas periódicas: jornadas comunitarias para limpiar las acequias y revisar su estado.', 'sisa-22'],
@@ -474,12 +476,13 @@ const GAME_DATA = {
 
   ending: [
     ['narr',  'Después de superar los seis desafíos y analizar las diferentes alternativas, el visitante ha conseguido ayudar a la comunidad de Lloa. Sus conocimientos y las evidencias reunidas permitieron tomar una decisión para mejorar el mantenimiento de las acequias.', 'narr-08'],
-    ['killa', '¡Gracias! El agua vuelve a llegar a nuestra quinua.'],
+    ['killa', 'Hoy comprendimos que el agua es fundamental para nuestra agricultura. Cuidar las acequias significa proteger nuestros cultivos de quinua y el trabajo de nuestras familias.', 'killa-10'],
     ['inti',  'Cada asignatura nos aportó algo: la Historia, el legado del riego; la Biología, las necesidades de los cultivos; la Física y las Matemáticas, el movimiento y el aprovechamiento del agua.'],
     ['sisa',  'Por otra parte, Emprendimiento nos enseñó a evaluar soluciones y organizar nuestros recursos, mientras que el Inglés nos permitió comprender información sobre el cuidado del agua.', 'sisa-27'],
     ['yaku',  'Y yo aprendí que no basta con que el agua exista. También necesitamos personas que se preocupen por cuidar y mantener los caminos por donde circula.', 'yaku-17'],
-    ['yaku',  '¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos.', 'yaku-18'],
+    ['killa', '¡Gracias por ayudarnos! Ahora tenemos una propuesta para comenzar a solucionar nuestro problema.', 'killa-11'],
     ['sisa',  'Una comunidad organizada puede enfrentar sus dificultades y construir soluciones que beneficien a las futuras generaciones.', 'sisa-28'],
+    ['yaku',  '¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos.', 'yaku-18'],
     ['inti',  '¡El agua es vida, cuidarla es responsabilidad de todos!'],
     ['narr',  'Y así, en las montañas de Lloa, los habitantes comprendieron que el secreto de las acequias no estaba únicamente en el agua, sino en el conocimiento, la organización y el compromiso de quienes la utilizan. El visitante consiguió reunir las seis evidencias y ayudar a la comunidad a encontrar un camino hacia una agricultura más sostenible. ¡Misión cumplida!', 'narr-09']
   ]
