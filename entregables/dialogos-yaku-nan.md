@@ -14,15 +14,17 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **SISA:** Mi nombre es Sisa. Soy dirigente comunitario: organizo a los vecinos y busco soluciones para todos.
 
-**YAKU:** ¡Y tampoco se olviden de mí! Soy Yaku, una pequeña gota de agua. Mi recorrido debería continuar por estas acequias hasta llegar a los cultivos, pero ahora encuentro obstáculos por todas partes. *(audio yaku-01)*
-
 **KILLA:** Pero tenemos un problema. Esta mañana seguí la acequia y la encontré tapada con tierra, piedras, hojas y basura.
 
 **KILLA:** ¡Esto no puede seguir así! La acequia está obstruida y el agua apenas llega a los cultivos. Si no hacemos algo pronto, nuestra producción de quinua podría verse afectada. *(audio killa-01)*
 
-**INTI:** ¿Qué ocurrió, Killa? Ayer pasé por aquí y el agua todavía circulaba.
+**INTI:** ¿Qué ocurrió, Killa? Ayer pasé por aquí y el agua todavía circulaba. *(audio inti-01)*
 
 **KILLA:** Ese es precisamente el problema, Inti. Las acequias necesitan mantenimiento. No podemos esperar a que se deterioren completamente para actuar. *(audio killa-02)*
+
+**YAKU:** ¡Y tampoco se olviden de mí! Soy Yaku, una pequeña gota de agua. Mi recorrido debería continuar por estas acequias hasta llegar a los cultivos, pero ahora encuentro obstáculos por todas partes. *(audio yaku-01)*
+
+**INTI:** ¡Una gota que habla! Esto sí que es extraño. ¿Puedes contarnos qué está pasando? *(audio inti-02)*
 
 **YAKU:** Claro. Antes podía recorrer las acequias sin dificultades, pero ahora encuentro basura, piedras y sedimentos que impiden que el agua avance correctamente. Si las acequias no reciben mantenimiento, muchos cultivos pueden quedarse sin el agua que necesitan. *(audio yaku-02)*
 
@@ -30,11 +32,13 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **SISA:** ¡Esperen! Creo que tengo algo que puede ayudarnos. Encontré este cuaderno entre los documentos de nuestra comunidad. Tiene seis registros relacionados con el agua, la agricultura y el mantenimiento de las acequias. *(audio sisa-01)*
 
+**INTI:** ¿Y qué dicen esos registros? *(audio inti-03)*
+
 **SISA:** Cada uno contiene una pista que debemos descubrir mediante diferentes conocimientos. Hay seis desafíos y necesitamos resolverlos todos para completar el registro. *(audio sisa-02)*
 
 **YAKU:** ¡Eso significa que podremos descubrir cómo recuperar mi recorrido! *(audio yaku-03)*
 
-**INTI:** ¡Necesitamos tu ayuda! Supera las seis misiones y juntos encontraremos la mejor solución.
+**INTI:** ¡Tú! Justamente necesitamos ayuda. ¿Estarías dispuesto a acompañarnos? *(audio inti-04)*
 
 **YAKU:** ¡Vamos! Cada pista que encontremos será un paso más para que pueda volver a recorrer los campos de quinua. *(audio yaku-04)*
 
@@ -47,6 +51,8 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 **SISA:** El primer registro habla de nuestros antepasados y de cómo aprovechaban el agua.
 
 **KILLA:** Nuestros antepasados construyeron sistemas para conducir el agua hacia los terrenos agrícolas. Gracias a estos conocimientos, muchas comunidades pudieron desarrollar la agricultura y aprovechar mejor los recursos naturales. *(audio killa-04)*
+
+**INTI:** También debemos recordar que estos sistemas necesitan mantenimiento. No basta con construirlos; debemos conservarlos para que sigan funcionando. *(audio inti-05)*
 
 **YAKU:** ¡Exactamente! Mi recorrido por las acequias es parte de una historia mucho más antigua. Las personas han buscado diferentes maneras de transportar y aprovechar el agua. *(audio yaku-05)*
 
