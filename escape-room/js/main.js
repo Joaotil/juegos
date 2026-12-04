@@ -55,24 +55,38 @@ const charHTML = (id, cls = '') => `<div class="char ${cls}" data-id="${id}" sty
 
 /* Escribe el texto letra por letra mientras el personaje mueve la boca.
    el._finish() completa el texto al instante (botón «Siguiente»). */
+let voice = null; // audio grabado que suena en este momento
+function stopVoice() { if (voice) { voice.pause(); voice = null; } }
+
 function speak(el, text, id, done) {
   if (!el) return; // la pantalla cambió antes de que el personaje hablara
   clearTimeout(el._t);
+  stopVoice();
   $$('.char.talking').forEach(c => c.classList.remove('talking'));
   const who = id ? $$(`.char[data-id="${id}"]`) : [];
   who.forEach(c => c.classList.add('talking'));
+  const quiet = () => who.forEach(c => c.classList.remove('talking'));
   const sr = el.nextElementSibling;
   if (sr && sr.classList.contains('sr-only')) sr.textContent = text;
+  // Si la línea tiene voz grabada, suena y el texto se escribe a su ritmo
+  const src = id && Sound.on ? voiceFor(id, text) : null;
+  let wait = 22, blips = !src;
+  if (src) {
+    const a = voice = new Audio(src);
+    a.addEventListener('loadedmetadata', () => { if (isFinite(a.duration)) wait = Math.max(14, a.duration * 1000 / (text.length / 2) * .85); });
+    a.addEventListener('ended', () => { if (voice === a) { voice = null; quiet(); } });
+    a.play().catch(() => { if (voice === a) voice = null; blips = true; });
+  }
   let i = 0;
-  const finish = () => { clearTimeout(el._t); el.textContent = text; el._finish = null; who.forEach(c => c.classList.remove('talking')); done && done(); };
+  const finish = () => { clearTimeout(el._t); el.textContent = text; el._finish = null; if (!voice) quiet(); done && done(); };
   el._finish = finish;
   if (reduceMotion) return finish();
   const tick = () => {
     if (!el.isConnected) return;
     i = Math.min(text.length, i + 2);
     el.textContent = text.slice(0, i);
-    if (id && i % 6 === 0) Sound.blip(CHARACTERS[id].pitch);
-    if (i < text.length) el._t = setTimeout(tick, 22); else finish();
+    if (blips && id && i % 6 === 0) Sound.blip(CHARACTERS[id].pitch);
+    if (i < text.length) el._t = setTimeout(tick, wait); else finish();
   };
   tick();
 }
@@ -94,7 +108,7 @@ function hud() {
 }
 setInterval(() => { const t = $('#hud-time'); if (t) t.textContent = fmtTime(Game.elapsed()); }, 1000);
 
-function render(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+function render(html) { stopVoice(); app.innerHTML = html; window.scrollTo(0, 0); }
 
 /* =========================================================
    PANTALLA A · Bienvenida
@@ -817,7 +831,7 @@ document.addEventListener('click', e => {
     if (a === 'journey') openJourney();
     if (a === 'evidence') openEvidence();
     if (a === 'menu') openMenu();
-    if (a === 'sound') { Sound.toggle(); refreshHud(); }
+    if (a === 'sound') { Sound.toggle(); if (!Sound.on) stopVoice(); refreshHud(); }
     if (a === 'ending') { $$('.reward').forEach(r => r.remove()); screenEnding(); }
     if (a === 'replay') { Game.reset(); screenWelcome(); }
     return;

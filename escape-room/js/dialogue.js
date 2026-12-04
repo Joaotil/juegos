@@ -135,6 +135,20 @@ function charSVG(id, head = false) {
 }
 const avatarSVG = id => charSVG(id, true);
 
+/* ---------- Voces grabadas ----------
+   Cada línea con audio se reconoce por el comienzo de su texto.
+   Para agregar una voz: copia el archivo a assets/audio/ y añade
+   { who: 'personaje', starts: 'Primeras palabras de la línea', src: 'assets/audio/archivo.mp3' } */
+const VOICES = [
+  { who: 'mateo', starts: 'Como encargado del agua, debo encontrar', src: 'assets/audio/mateo-1.mp3' },
+  { who: 'mateo', starts: 'Soy el encargado de distribuir el agua, pero necesito ayuda', src: 'assets/audio/mateo-2.mp3' },
+  { who: 'mateo', starts: '¡Excelente idea! La cooperación es fundamental', src: 'assets/audio/mateo-3.mp3' },
+  { who: 'mateo', starts: 'Hemos llegado a un momento importante', src: 'assets/audio/mateo-4.mp3' },
+  { who: 'mateo', starts: 'Estoy de acuerdo', src: 'assets/audio/mateo-5.mp3' },
+  { who: 'mateo', starts: 'También organizaremos turnos', src: 'assets/audio/mateo-6.mp3' }
+];
+const voiceFor = (id, text) => (VOICES.find(v => v.who === id && text.startsWith(v.starts)) || {}).src;
+
 /* ---------- Historia de introducción (basada en el guion) ---------- */
 const STORY_INTRO = [
   ['narrador', 'Hace muchos años, en una comunidad agrícola de Lloa llamada Valle Verde, sus habitantes se dedicaban al cultivo de la oca, un tubérculo andino muy importante para su alimentación y economía.', 'wind'],

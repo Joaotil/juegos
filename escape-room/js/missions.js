@@ -239,6 +239,11 @@ const MISSIONS = [
         ],
         hint: 'Demanda = 6 + 5 + 4. Déficit = demanda − disponibilidad.' },
       { type: 'numbers', title: 'Turnos en la sequía', sum: 7,
+        intro: [
+          ['mateo', 'Soy el encargado de distribuir el agua, pero necesito ayuda para organizar los turnos de manera ordenada.', 'water'],
+          ['visitante', 'Podríamos establecer horarios para que cada familia reciba el agua que necesita sin desperdiciarla.'],
+          ['mateo', '¡Excelente idea! La cooperación es fundamental para resolver este problema.']
+        ],
         prompt: 'Reparte las 7 unidades en proporción a lo que necesita cada familia (6 : 5 : 4). Usa dos decimales.',
         formula: 'Parte de cada familia = 7 × necesidad ÷ 15',
         fields: [
