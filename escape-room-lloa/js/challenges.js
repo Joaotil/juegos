@@ -40,12 +40,16 @@
       return {
         noCheck: true,
         html: `<div class="options" role="list">${opts.map((o, i) =>
-          `<button class="option" role="listitem" data-i="${i}" ${step.lang === 'en' ? 'lang="en"' : ''}><span class="option-letter">${'ABCD'[i]}</span><span>${esc(o.text)}</span></button>`).join('')}</div>`,
+          `<div class="option-row" role="listitem"><button class="option" data-i="${i}" ${step.lang === 'en' ? 'lang="en"' : ''}><span class="option-letter">${'ABCD'[i]}</span><span>${esc(o.text)}</span></button>${o.audio ? `<button class="option-say" data-say="${i}" aria-label="Escuchar la opción ${'ABCD'[i]}">🔊</button>` : ''}</div>`).join('')}</div>`,
         mount(el, api) {
           el.querySelectorAll('.option').forEach(b => b.addEventListener('click', () => {
             const o = opts[+b.dataset.i];
             if (o.correct) { b.classList.add('is-correct'); el.querySelectorAll('.option').forEach(x => x.disabled = true); api.solved(); }
             else { b.classList.add('is-wrong'); b.disabled = true; api.failed(); }
+          }));
+          el.querySelectorAll('.option-say').forEach(b => b.addEventListener('click', () => {
+            const o = opts[+b.dataset.say];
+            Voice.say(o.text, 'nicolas', { lang: step.lang, audio: o.audio });
           }));
         }
       };

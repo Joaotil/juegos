@@ -643,3 +643,9 @@ input[type="range"] { width: 100%; accent-color: var(--rojo); height: 28px; }
   .actor { transition: opacity 200ms ease; transform: none !important; }
   .actor[data-side="center"] { transform: translateX(-50%) !important; }
 }
+
+/* Opción con audio: botón 🔊 al lado */
+.option-row { display: flex; gap: 8px; align-items: stretch; }
+.option-row .option { flex: 1; min-width: 0; }
+.option-say { flex: none; width: 48px; border-radius: 14px; border: 1.5px solid rgba(79, 134, 176, .35); background: #eef6fb; font-size: 1.1rem; transition: transform 160ms var(--ease-out); }
+.option-say:active { transform: scale(.94); }

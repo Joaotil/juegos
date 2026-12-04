@@ -13,7 +13,8 @@
    Tipos de paso (step.type):
      dialogue  → { lines:[{who,text,lang?,audio?}] }  audio: ruta a un .mp3 grabado
                  (si falta o no carga, se usa la voz sintetizada)
-     choice    → opción múltiple { prompt, options:[{text,correct}] }
+     choice    → opción múltiple { prompt, options:[{text,correct,audio?}] }
+                 (audio en una opción agrega un botón 🔊 para escucharla)
      match     → relacionar { pairs:[[izquierda, derecha]] }
      order     → ordenar { items:[en orden correcto] }
      sort      → clasificar { bins:[a,b], items:[{text,bin}] }
@@ -423,10 +424,11 @@ window.GAME_DATA = {
           type: 'choice', lang: 'en', speaker: 'killa',
           title: 'Order 1 — The Keys',
           prompt: 'Guardians, listen to me, I am Killa and my order is to find my 3 keys hidden in the community: the Key of Order in the canal, the Key of Life in the crops and the Key of Fair Time in the tank. Only if you find all 3 keys and bring me the evidence of each one will you be able to open the water chest and end the fights when the water trucks arrive.',
+          promptAudio: 'audio/ingles/order1-killa.mp3',
           options: [
-            { text: 'We will find the three keys and bring the evidence to open the water chest.', correct: true },
-            { text: 'We promise to search the community, the canal and the tank for the keys.' },
-            { text: 'We will work together to find the keys and stop the fights over water.' }
+            { text: 'We will find the three keys and bring the evidence to open the water chest.', correct: true, audio: 'audio/ingles/order1-a.mp3' },
+            { text: 'We promise to search the community, the canal and the tank for the keys.', audio: 'audio/ingles/order1-b.mp3' },
+            { text: 'We will work together to find the keys and stop the fights over water.', audio: 'audio/ingles/order1-c.mp3' }
           ],
           hints: [
             'Traducción: Killa pide encontrar las 3 llaves Y traer la evidencia de cada una para abrir el cofre del agua.',
