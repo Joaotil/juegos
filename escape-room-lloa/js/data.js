@@ -9,7 +9,7 @@
    10 preguntas, matriz de viabilidad y documento de Inglés.
 
    Diálogo: [hablante, texto, audio opcional]. Hablantes: killa, inti, sisa, yaku, narr.
-   El audio (p. ej. 'yaku-01') es assets/sounds/yaku/yaku-01.m4a.
+   El audio (p. ej. 'yaku-01') es assets/sounds/yaku/yaku-01.mp3.
 
    Tipos de juego (campo "type"):
      memory    memoria: voltear cartas y encontrar parejas

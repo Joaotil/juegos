@@ -50,7 +50,7 @@ escape-room-lloa/
 ├── js/art.js           Ilustraciones SVG generadas por código (paisajes, personajes, mapa)
 ├── js/game.js          Motor: pantallas, diálogos, desafíos, progreso, sonido
 ├── assets/fonts/       Tipografías Fraunces y Nunito (SIL Open Font License)
-└── assets/sounds/yaku/ Voz grabada de Yaku: 18 audios (yaku-01.m4a … yaku-18.m4a)
+└── assets/sounds/yaku/ Voz grabada de Yaku: 18 audios (yaku-01.mp3 … yaku-18.mp3)
 ```
 
 Las ilustraciones se dibujan con SVG y la música y los efectos se sintetizan con Web Audio. La única grabación es la voz de Yaku: cada línea con audio lleva su nombre como tercer elemento del diálogo en `data.js` (por ejemplo `'yaku-05'`).

@@ -166,7 +166,7 @@
   function playVoice(id) {
     stopVoice();
     if (!id || !S.sound) return null;
-    voice = new Audio(`assets/sounds/yaku/${id}.m4a`);
+    voice = new Audio(`assets/sounds/yaku/${id}.mp3`);
     const v = voice;
     v.play().then(() => Snd.duck(true)).catch(() => { if (voice === v) voice = null; });
     return v;
