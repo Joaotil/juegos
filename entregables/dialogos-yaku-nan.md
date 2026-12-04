@@ -102,7 +102,7 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **SISA:** Pero todavía no sabemos cómo organizar el trabajo para limpiar las acequias. Necesitamos mover materiales, retirar piedras y transportar herramientas. *(audio sisa-12)*
 
-**INTI:** En nuestro proyecto realizamos un experimento para comprender cómo se mueven los objetos cuando aplicamos una fuerza. *(audio inti-07)*
+**INTI:** Eso me recuerda algo. En nuestro proyecto realizamos un experimento para comprender cómo se mueven los objetos cuando aplicamos una fuerza. *(audio inti-15)*
 
 **YAKU:** ¡Por fin! Quiero descubrir qué tiene que ver una fuerza con mi recorrido. *(audio yaku-08)*
 
@@ -143,6 +143,8 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 **INTI:** Es verdad. No podemos organizar el riego sin comprender cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado. *(audio inti-13)*
 
 **NARRADOR:** El visitante ha conseguido la tercera evidencia y ahora comprende cómo actúan las fuerzas sobre los objetos. Sin embargo, todavía necesita descubrir cuánto tiempo tarda el agua en llenar un depósito y cómo pueden aprovecharla mejor. Para responder estas preguntas deberán utilizar sus conocimientos matemáticos. *(audio narr-05)*
+
+**INTI:** ¡El siguiente registro es de Matemáticas! Abrámoslo. *(audio inti-16)*
 
 ## 5. Misión 4 · Matemáticas: El tiempo del agua
 
@@ -208,15 +210,19 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **YAKU:** ¿Ahora también tengo que aprender otro idioma?
 
+**INTI:** No te preocupes, nosotros nos encargaremos de eso. *(audio inti-17)*
+
 ## 7. Misión 6 · Inglés: The last clue
 
 ### Antes de los juegos
 
 **NARRADOR:** El visitante ha analizado las diferentes alternativas y ha conseguido la quinta evidencia. Sin embargo, todavía falta una última pista para completar el antiguo registro. Mientras los habitantes revisaban las evidencias, Inti encuentra un pequeño sobre escondido en la última página del cuaderno. En su interior hay un mensaje escrito en inglés. *(audio narr-06)*
 
-**INTI:** ¡Aquí está! Esta debe ser la última pista.
+**INTI:** ¡Aquí está! Esta debe ser la última pista. *(audio inti-18)*
 
-**KILLA:** El mensaje habla del agua y de los canales de riego.
+**SISA:** ¿Puedes leerlo?
+
+**INTI:** Lo intentaré. El mensaje habla sobre el agua, la agricultura y la importancia de mantener limpios los canales de riego. *(audio inti-19)*
 
 **YAKU:** ¡Eso tiene que ver conmigo! ¡Léelo, por favor! *(audio yaku-12)*
 

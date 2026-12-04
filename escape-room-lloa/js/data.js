@@ -191,7 +191,7 @@ const GAME_DATA = {
         ['yaku',  '¡Qué bien! Ahora sabemos por qué es importante que el agua llegue a los cultivos.', 'yaku-07'],
         ['narr',  'Después de comprender la importancia de la quinua y su relación con el ambiente, los habitantes descubren que necesitan organizar el trabajo para limpiar las acequias. Para ello deberán transportar herramientas y materiales. Inti recuerda entonces un experimento que realizaron con un carrito y recipientes de agua.', 'narr-04'],
         ['sisa',  'Pero todavía no sabemos cómo organizar el trabajo para limpiar las acequias. Necesitamos mover materiales, retirar piedras y transportar herramientas.', 'sisa-12'],
-        ['inti',  'En nuestro proyecto realizamos un experimento para comprender cómo se mueven los objetos cuando aplicamos una fuerza.', 'inti-07'],
+        ['inti',  'Eso me recuerda algo. En nuestro proyecto realizamos un experimento para comprender cómo se mueven los objetos cuando aplicamos una fuerza.', 'inti-15'],
         ['yaku',  '¡Por fin! Quiero descubrir qué tiene que ver una fuerza con mi recorrido.', 'yaku-08']
       ]
     },
@@ -256,7 +256,8 @@ const GAME_DATA = {
         ['sisa', 'Aquí tienes la tercera evidencia.'],
         ['yaku',  '¡Cada vez estamos más cerca! Pero todavía necesitamos saber cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado.', 'yaku-10'],
         ['inti',  'Es verdad. No podemos organizar el riego sin comprender cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado.', 'inti-13'],
-        ['narr',  'El visitante ha conseguido la tercera evidencia y ahora comprende cómo actúan las fuerzas sobre los objetos. Sin embargo, todavía necesita descubrir cuánto tiempo tarda el agua en llenar un depósito y cómo pueden aprovecharla mejor. Para responder estas preguntas deberán utilizar sus conocimientos matemáticos.', 'narr-05']
+        ['narr',  'El visitante ha conseguido la tercera evidencia y ahora comprende cómo actúan las fuerzas sobre los objetos. Sin embargo, todavía necesita descubrir cuánto tiempo tarda el agua en llenar un depósito y cómo pueden aprovecharla mejor. Para responder estas preguntas deberán utilizar sus conocimientos matemáticos.', 'narr-05'],
+        ['inti',  '¡El siguiente registro es de Matemáticas! Abrámoslo.', 'inti-16']
       ]
     },
 
@@ -387,7 +388,8 @@ const GAME_DATA = {
         ['sisa',  'Vamos a revisar tu análisis. ¡Excelente trabajo! Has conseguido la quinta evidencia.', 'sisa-18'],
         ['killa', 'Todavía no cantes victoria. Nos falta una última misión.'],
         ['sisa',  'Es verdad. El cuaderno tiene seis registros y solamente hemos conseguido cinco. La última pista está escrita en otro idioma. Necesitaremos nuestros conocimientos de Inglés.', 'sisa-19'],
-        ['yaku', '¿Ahora también tengo que aprender otro idioma?']
+        ['yaku', '¿Ahora también tengo que aprender otro idioma?'],
+        ['inti',  'No te preocupes, nosotros nos encargaremos de eso.', 'inti-17']
       ]
     },
 
@@ -398,8 +400,9 @@ const GAME_DATA = {
       objective: 'Find the hidden words and rebuild the secret message.',
       intro: [
         ['narr',  'El visitante ha analizado las diferentes alternativas y ha conseguido la quinta evidencia. Sin embargo, todavía falta una última pista para completar el antiguo registro. Mientras los habitantes revisaban las evidencias, Inti encuentra un pequeño sobre escondido en la última página del cuaderno. En su interior hay un mensaje escrito en inglés.', 'narr-06'],
-        ['inti',  '¡Aquí está! Esta debe ser la última pista.'],
-        ['killa', 'El mensaje habla del agua y de los canales de riego.'],
+        ['inti',  '¡Aquí está! Esta debe ser la última pista.', 'inti-18'],
+        ['sisa',  '¿Puedes leerlo?'],
+        ['inti',  'Lo intentaré. El mensaje habla sobre el agua, la agricultura y la importancia de mantener limpios los canales de riego.', 'inti-19'],
         ['yaku',  '¡Eso tiene que ver conmigo! ¡Léelo, por favor!', 'yaku-12'],
         ['yaku',  '¡Espero que puedas encontrar todas las respuestas! ¡Esta es nuestra última oportunidad!', 'yaku-13']
       ],
