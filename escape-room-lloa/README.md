@@ -60,6 +60,7 @@ escape-room-lloa/
 ├── js/voice.js         Voces de los personajes (síntesis de voz del navegador)
 ├── js/audio.js         Sonidos sintetizados (sin archivos externos)
 ├── js/main.js          Flujo: bienvenida → mapa → misiones → final → resultados
+├── audio/              Audios grabados de los personajes (MP3)
 ├── assets/             Carpeta para imágenes o audios propios (opcional)
 └── tests/recorrido.js  Prueba automática que juega todo el juego
 ```
@@ -72,6 +73,8 @@ Todo está dibujado con SVG y CSS, y los sonidos se generan con Web Audio. Por e
 - **Pausa o tecla Esc:** detiene el cronómetro y permite reanudar, volver al inicio o reiniciar.
 - **Sonido:** activa o silencia el ambiente, los efectos y las voces.
 - **🔊 Escuchar otra vez:** repite lo que dice el personaje del reto.
+
+**Audios grabados:** van en `audio/<personaje>/` en formato MP3. Para usar uno, agrega `audio: 'audio/…/archivo.mp3'` a la línea del diálogo en `js/missions.js`. Si el archivo falta o no carga, se usa la voz sintetizada.
 
 **Voces:** los personajes hablan con la síntesis de voz del navegador. Cada uno tiene su propio tono. La voz exacta depende de las voces instaladas en el equipo; Chrome y Edge suelen tener más voces en español.
 - **💡 Pista:** muestra ayudas progresivas (restan puntos).

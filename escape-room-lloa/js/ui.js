@@ -99,7 +99,7 @@
           Actors.speak(who);
           // la boca se mueve mientras suena la voz o se escribe el texto
           voiceOn = true;
-          Voice.say(full, who, { lang: line.lang, onStart: () => Actors.talk(true), onEnd: () => { voiceOn = false; if (!typing) Actors.talk(false); } });
+          Voice.say(full, who, { lang: line.lang, audio: line.audio, onStart: () => Actors.talk(true), onEnd: () => { voiceOn = false; if (!typing) Actors.talk(false); } });
           Actors.talk(true);
           if (reduceMotion() && !voiceOn) setTimeout(() => Actors.talk(false), 900);
           if (reduceMotion()) { textEl.textContent = full; typing = null; return; }

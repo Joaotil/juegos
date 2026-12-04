@@ -11,7 +11,8 @@
    ABP y matriz de viabilidad) e Inglés (órdenes de Killa).
 
    Tipos de paso (step.type):
-     dialogue  → { lines:[{who,text,lang?}] }
+     dialogue  → { lines:[{who,text,lang?,audio?}] }  audio: ruta a un .mp3 grabado
+                 (si falta o no carga, se usa la voz sintetizada)
      choice    → opción múltiple { prompt, options:[{text,correct}] }
      match     → relacionar { pairs:[[izquierda, derecha]] }
      order     → ordenar { items:[en orden correcto] }
@@ -42,7 +43,7 @@ window.GAME_DATA = {
 
   /* ---------------- INTRODUCCIÓN (guion) ---------------- */
   intro: [
-    { who: 'nicolas', text: 'Guardianes del Agua. El Agua de Lloa.' },
+    { who: 'nicolas', text: 'Guardianes del Agua. El Agua de Lloa.', audio: 'audio/nicolas/intro-titulo.mp3' },
     { who: 'nicolas', text: 'Lloa, parroquia rural al suroccidente de Quito, en Pichincha. Ríos, quebradas y vertientes bajan de la montaña… pero el agua no llega igual a todas las parcelas de mashua.' },
     { who: 'killa', text: 'Hola, soy Killa y vivo en Lloa. Nuestra comunidad enfrenta un problema: cada vez tenemos menos agua para regar nuestros cultivos.' },
     { who: 'lucia', text: 'Mi familia no recibe suficiente agua durante su turno y nuestros cultivos se están secando.' },
@@ -61,7 +62,7 @@ window.GAME_DATA = {
       reward: { id: 'orden', name: 'Llave del Orden', en: 'Key of Order', color: '#c98a3c' },
       steps: [
         { type: 'dialogue', lines: [
-          { who: 'nicolas', text: 'Misión 1 — Historia. Atención con esta pista: en Lloa nuestros antepasados construyeron canales para llevar el agua a todos los cultivos, y para que no haya peleas, cada familia tenía su turno.' },
+          { who: 'nicolas', text: 'Misión 1 — Historia. Atención con esta pista: en Lloa nuestros antepasados construyeron canales para llevar el agua a todos los cultivos, y para que no haya peleas, cada familia tenía su turno.', audio: 'audio/nicolas/mision1-historia.mp3' },
           { who: 'oscar', text: 'Nuestros antepasados utilizaban canales y sistemas de riego para distribuir el agua.' },
           { who: 'oscar', text: 'Los pueblos andinos, y también los incas, levantaron canales, terrazas y reservorios para captar, conducir y repartir el agua. Busquen esas huellas en el paisaje.' }
         ]},
@@ -132,7 +133,7 @@ window.GAME_DATA = {
       reward: { id: 'vida', name: 'Llave de la Vida', en: 'Key of Life', color: '#5f8f3e' },
       steps: [
         { type: 'dialogue', lines: [
-          { who: 'nicolas', text: 'Misión 2 — Biología. Escuchen esta pista: la mashua puede cambiar por dentro, en su ADN, y esos cambios hacen que nazca diferente, más fuerte o de otro color.' },
+          { who: 'nicolas', text: 'Misión 2 — Biología. Escuchen esta pista: la mashua puede cambiar por dentro, en su ADN, y esos cambios hacen que nazcan diferentes, más fuertes o de otro color.', audio: 'audio/nicolas/mision2-biologia.mp3' },
           { who: 'oscar', text: 'La mashua es un cultivo andino que puede presentar variaciones genéticas debido a las mutaciones.' },
           { who: 'lucia', text: 'En nuestras chacras hay mashuas de formas y colores distintos. Si se secan por falta de agua, también perdemos esa diversidad.' }
         ]},
@@ -216,7 +217,7 @@ window.GAME_DATA = {
       reward: { id: 'fuerza', name: 'Llave de la Fuerza', en: 'Key of Force', color: '#4f86b0' },
       steps: [
         { type: 'dialogue', lines: [
-          { who: 'nicolas', text: 'Misión 3 — Física. Pista importante: imaginen un carrito lleno de agua, pesa mucho. Si queremos que avance igual de rápido que uno vacío, vamos a tener que empujar con más fuerza.' },
+          { who: 'nicolas', text: 'Misión 3 — Física. Pista importante: imaginen un carrito lleno de agua, pesa mucho. Si queremos que avance igual de rápido que uno vacío, vamos a tener que empujar con mucha más fuerza.', audio: 'audio/nicolas/mision3-fisica.mp3' },
           { who: 'lucia', text: 'Necesitamos transportar agua en un carrito, pero cuando está muy cargado cuesta más moverlo.' }
         ]},
         {
@@ -594,7 +595,7 @@ window.GAME_DATA = {
       { who: 'lucia', text: 'Con turnos justos podremos proteger nuestros cultivos.' },
       { who: 'oscar', text: 'El conocimiento de nuestros antepasados sigue vivo.' },
       { who: 'killa', text: '¡Gracias por ayudarnos, guardianes!' },
-      { who: 'all', text: '¡Cada gota cuenta!' }
+      { who: 'all', text: '¡Cada gota cuenta!', audio: 'audio/nicolas/cierre-cada-gota.mp3' }
     ]
   }
 };

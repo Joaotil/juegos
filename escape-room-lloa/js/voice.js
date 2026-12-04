@@ -33,11 +33,27 @@
 
   /* Dice un texto. Devuelve una promesa que se resuelve al terminar.
      onStart/onEnd sirven para animar la boca del personaje. */
-  function say(text, who = 'nicolas', { lang = 'es', onStart, onEnd } = {}) {
+  let clip = null; // audio grabado que suena ahora
+
+  function say(text, who = 'nicolas', { lang = 'es', onStart, onEnd, audio } = {}) {
+    stop();
+    if (audio && enabled && !window.Sound?.isMuted()) {
+      return new Promise(resolve => {
+        const a = clip = new Audio(audio);
+        let done = false;
+        const finish = () => { if (done) return; done = true; if (clip === a) clip = null; onEnd && onEnd(); resolve(); };
+        a.addEventListener('playing', () => onStart && onStart());
+        a.addEventListener('ended', finish);
+        a.addEventListener('pause', () => { if (a.dataset.stopped) finish(); });
+        // si el archivo no carga, usa la voz sintetizada
+        const fallback = () => { if (done) return; done = true; if (clip === a) clip = null; say(text, who, { lang, onStart, onEnd }).then(resolve); };
+        a.addEventListener('error', fallback);
+        a.play().catch(fallback);
+      });
+    }
     return new Promise(resolve => {
       const finish = () => { onEnd && onEnd(); resolve(); };
       if (!synth || !enabled || window.Sound?.isMuted()) { finish(); return; }
-      synth.cancel();
       const cfg = SETTINGS[who] || SETTINGS.nicolas;
       const u = new SpeechSynthesisUtterance(text.replace(/m²/g, ' metros cuadrados').replace(/m³/g, ' metros cúbicos').replace(/m\/s²/g, ' metros por segundo al cuadrado'));
       u.lang = lang === 'en' ? 'en-US' : 'es-EC';
@@ -53,8 +69,14 @@
     });
   }
 
-  function stop() { if (synth) synth.cancel(); }
-  function pause(p) { if (!synth) return; p ? synth.pause() : synth.resume(); }
+  function stop() {
+    if (clip) { clip.dataset.stopped = '1'; clip.pause(); clip = null; }
+    if (synth) synth.cancel();
+  }
+  function pause(p) {
+    if (clip) p ? clip.pause() : clip.play().catch(() => {});
+    if (synth) p ? synth.pause() : synth.resume();
+  }
 
   window.Voice = { say, stop, pause, available: () => !!synth, setEnabled: e => { enabled = e; if (!e) stop(); } };
 })();
