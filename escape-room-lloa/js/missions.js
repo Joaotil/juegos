@@ -491,11 +491,12 @@ window.GAME_DATA = {
     riddle: {
       type: 'choice', lang: 'en', speaker: 'killa',
       title: 'Order 2 — The Riddle',
-      prompt: 'I am invisible but without me there is no crop. If you fight for me you lose me, and if you share me I multiply. What am I? Tell me the answer and justify why that answer saves my community.',
+      prompt: 'Now that you already have my three keys, my second order is to solve my riddle to open the chest. Listen carefully: I am invisible but without me there is no crop. If you fight for me you lose me, and if you share me I multiply. What am I? Tell me the answer and justify why that answer saves my community.',
+      promptAudio: 'audio/ingles/order2-killa.mp3',
       options: [
-        { text: 'The answer is water because without it there are no crops, and sharing it helps everyone.', correct: true },
-        { text: 'It is water because it is invisible, necessary for life and can multiply when shared.' },
-        { text: 'The answer is water because fighting over it causes problems, but sharing it saves the community.' }
+        { text: 'The answer is water because without it there are no crops, and sharing it helps everyone.', correct: true, audio: 'audio/ingles/order2-a.mp3' },
+        { text: 'It is water because it is invisible, necessary for life and can multiply when shared.', audio: 'audio/ingles/order2-b.mp3' },
+        { text: 'The answer is water because fighting over it causes problems, but sharing it saves the community.', audio: 'audio/ingles/order2-c.mp3' }
       ],
       hints: ['Las tres dicen “water”. Busca la justificación que explique por qué salva a la comunidad: sin agua no hay cultivos y compartirla ayuda a todos.'],
       wrongTip: 'Almost! Your justification must connect water with the crops AND with sharing for everyone.'
