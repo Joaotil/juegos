@@ -308,6 +308,8 @@ Las líneas marcadas con *(audio)* tienen voz grabada.
 
 **KILLA:** ¡Gracias por ayudarnos! Ahora tenemos una propuesta para comenzar a solucionar nuestro problema. *(audio killa-11)*
 
+**INTI:** Recuerda que el cuidado del agua es responsabilidad de todos. *(audio inti-24)*
+
 **SISA:** Una comunidad organizada puede enfrentar sus dificultades y construir soluciones que beneficien a las futuras generaciones. *(audio sisa-28)*
 
 **YAKU:** ¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos. *(audio yaku-18)*

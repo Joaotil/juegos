@@ -494,6 +494,7 @@ const GAME_DATA = {
     ['sisa',  'Por otra parte, Emprendimiento nos enseñó a evaluar soluciones y organizar nuestros recursos, mientras que el Inglés nos permitió comprender información sobre el cuidado del agua.', 'sisa-27'],
     ['yaku',  'Y yo aprendí que no basta con que el agua exista. También necesitamos personas que se preocupen por cuidar y mantener los caminos por donde circula.', 'yaku-17'],
     ['killa', '¡Gracias por ayudarnos! Ahora tenemos una propuesta para comenzar a solucionar nuestro problema.', 'killa-11'],
+    ['inti',  'Recuerda que el cuidado del agua es responsabilidad de todos.', 'inti-24'],
     ['sisa',  'Una comunidad organizada puede enfrentar sus dificultades y construir soluciones que beneficien a las futuras generaciones.', 'sisa-28'],
     ['yaku',  '¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos.', 'yaku-18'],
     ['inti',  '¡El agua es vida, cuidarla es responsabilidad de todos!'],
