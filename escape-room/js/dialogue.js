@@ -145,7 +145,10 @@ const VOICES = [
   { who: 'mateo', starts: '¡Excelente idea! La cooperación es fundamental', src: 'assets/audio/mateo-3.mp3' },
   { who: 'mateo', starts: 'Hemos llegado a un momento importante', src: 'assets/audio/mateo-4.mp3' },
   { who: 'mateo', starts: 'Estoy de acuerdo', src: 'assets/audio/mateo-5.mp3' },
-  { who: 'mateo', starts: 'También organizaremos turnos', src: 'assets/audio/mateo-6.mp3' }
+  { who: 'mateo', starts: 'También organizaremos turnos', src: 'assets/audio/mateo-6.mp3' },
+  { who: 'yaku', starts: 'Pueden mejorar los depósitos existentes', src: 'assets/audio/yaku-1.mp3' },
+  { who: 'yaku', starts: 'Cada gota cuenta', src: 'assets/audio/yaku-2.mp3' },
+  { who: 'yaku', starts: '¡Y el agua es la vida de nuestras raíces', src: 'assets/audio/yaku-3.mp3' }
 ];
 const voiceFor = (id, text) => (VOICES.find(v => v.who === id && text.startsWith(v.starts)) || {}).src;
 

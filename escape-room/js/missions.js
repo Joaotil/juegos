@@ -331,6 +331,10 @@ const MISSIONS = [
         ],
         hint: 'El traslado se descarta, y el problema principal del recorrido es el agua.' },
       { type: 'swipe', title: 'Agua limpia, agua turbia', grant: 'E8',
+        intro: [
+          ['yaku', 'Pueden mejorar los depósitos existentes, construir nuevos espacios de almacenamiento y recolectar agua de lluvia.', 'water'],
+          ['visitante', 'Entonces debemos analizar cuál de estas alternativas sería más conveniente para la comunidad.']
+        ],
         prompt: 'Desliza cada idea: a la derecha si ayuda a Valle Verde, a la izquierda si se descarta.',
         yes: 'Ayuda', no: 'Se descarta',
         cards: [
