@@ -49,7 +49,7 @@ window.GAME_DATA = {
     { who: 'killa', text: 'Hola, soy Killa y vivo en Lloa. Nuestra comunidad enfrenta un problema: cada vez tenemos menos agua para regar nuestros cultivos.', audio: 'audio/killa/intro-hola.mp3' },
     { who: 'lucia', text: 'Mi familia no recibe suficiente agua durante su turno y nuestros cultivos se están secando.' },
     { who: 'oscar', text: 'Nuestros antepasados nos enseñaron a compartir el agua mediante acuerdos y turnos organizados.' },
-    { who: 'killa', text: 'Nuestra misión es superar seis retos para encontrar una solución justa. ¿Están listos?' }
+    { who: 'killa', text: 'Nuestra misión es superar retos para encontrar una solución justa. ¿Están listos?', audio: 'audio/killa/intro-mision.mp3' }
   ],
 
   /* ---------------- MISIONES ---------------- */
@@ -204,6 +204,7 @@ window.GAME_DATA = {
           ],
           hints: ['Piensen en la pista de Nicolás: “la mashua puede cambiar por dentro, en su ADN”.'],
           wrongTip: 'Recuerden: las mutaciones producen cambios en la información genética. ¿Cómo se llaman esos cambios?',
+          wrongAudio: 'audio/killa/mision2-pista.mp3',
           success: [
             { who: 'killa', text: '¡Muy bien! Son cambios en el ADN que pueden generar nuevas características en la mashua.', audio: 'audio/killa/mision2-correcto.mp3' },
             { who: 'oscar', text: 'Algunas mutaciones son neutras y no se notan. Por eso cuidamos todas las variedades en nuestras chacras.' }
@@ -601,11 +602,11 @@ window.GAME_DATA = {
     },
     closing: [
       { who: 'nicolas', text: '¡Excelente! Ya resolvieron todas las misiones, guardianes. Ahora escuchen el final.', audio: 'audio/nicolas/cierre-final.mp3' },
-      { who: 'killa', text: '¡Misión cumplida! Hoy aprendimos que cuidar el agua requiere organización, conocimiento y responsabilidad.' },
+      { who: 'killa', text: '¡Misión cumplida! Hoy aprendimos que cuidar el agua requiere organización, conocimiento y responsabilidad.', audio: 'audio/killa/cierre-mision-cumplida.mp3' },
       { who: 'lucia', text: 'Con turnos justos podremos proteger nuestros cultivos.' },
       { who: 'oscar', text: 'El conocimiento de nuestros antepasados sigue vivo.' },
-      { who: 'killa', text: '¡Gracias por ayudarnos, guardianes!' },
-      { who: 'all', text: '¡Cada gota cuenta!', audio: 'audio/nicolas/cierre-cada-gota.mp3' }
+      { who: 'killa', text: '¡Gracias por ayudarnos, guardianes!', audio: 'audio/killa/cierre-gracias.mp3' },
+      { who: 'all', text: '¡Cada gota cuenta!', audio: 'audio/todos-cada-gota.mp3' }
     ]
   }
 };
