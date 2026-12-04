@@ -8,7 +8,8 @@
    (Castro-Albán et al., 2023), informe de Física (4 ensayos), Quizizz de
    10 preguntas, matriz de viabilidad y documento de Inglés.
 
-   Diálogo: [hablante, texto]. Hablantes: killa, inti, sisa, yaku, narr.
+   Diálogo: [hablante, texto, audio opcional]. Hablantes: killa, inti, sisa, yaku, narr.
+   El audio (p. ej. 'yaku-01') es assets/sounds/yaku/yaku-01.m4a.
 
    Tipos de juego (campo "type"):
      memory    memoria: voltear cartas y encontrar parejas
@@ -46,12 +47,14 @@ const GAME_DATA = {
     ['killa', '¡Hola! Soy Killa, agricultor de Lloa. Cultivo quinua en estas montañas y sé lo importante que es el agua.'],
     ['inti',  'Yo soy Inti, el más curioso de la comunidad. ¡Me encargo de investigar y encontrar las pistas!'],
     ['sisa',  'Mi nombre es Sisa. Soy dirigente comunitario: organizo a los vecinos y busco soluciones para todos.'],
-    ['yaku',  '¡Y yo soy Yaku, una gota de agua que habla! Recorro las acequias para llevar vida a los cultivos.'],
+    ['yaku',  '¡Y tampoco se olviden de mí! Soy Yaku, una pequeña gota de agua. Mi recorrido debería continuar por estas acequias hasta llegar a los cultivos, pero ahora encuentro obstáculos por todas partes.', 'yaku-01'],
     ['killa', 'Pero tenemos un problema. Esta mañana el agua no llegaba a mis terrenos.'],
     ['killa', 'Seguí la acequia y la encontré tapada con tierra, piedras, hojas y basura. Si no hacemos algo, perderemos la quinua.'],
-    ['yaku',  '¡Encuentro obstáculos por todas partes! Así no puedo llegar a los campos.'],
+    ['yaku',  'Claro. Antes podía recorrer las acequias sin dificultades, pero ahora encuentro basura, piedras y sedimentos que impiden que el agua avance correctamente. Si las acequias no reciben mantenimiento, muchos cultivos pueden quedarse sin el agua que necesitan.', 'yaku-02'],
     ['sisa',  'En el centro comunitario encontré este cuaderno. Tiene seis registros y cada uno esconde una evidencia.'],
-    ['inti',  '¡Necesitamos tu ayuda! Supera las seis misiones y juntos encontraremos la mejor solución.']
+    ['yaku',  '¡Eso significa que podremos descubrir cómo recuperar mi recorrido!', 'yaku-03'],
+    ['inti',  '¡Necesitamos tu ayuda! Supera las seis misiones y juntos encontraremos la mejor solución.'],
+    ['yaku',  '¡Vamos! Cada pista que encontremos será un paso más para que pueda volver a recorrer los campos de quinua.', 'yaku-04']
   ],
 
   missions: [
@@ -63,6 +66,7 @@ const GAME_DATA = {
       intro: [
         ['sisa',  'El primer registro habla de nuestros antepasados y de cómo aprovechaban el agua.'],
         ['killa', 'Construyeron canales increíbles… y sabían que había que cuidarlos.'],
+        ['yaku',  '¡Exactamente! Mi recorrido por las acequias es parte de una historia mucho más antigua. Las personas han buscado diferentes maneras de transportar y aprovechar el agua.', 'yaku-05'],
         ['inti',  '¡Descubre sus secretos y abre el sello del cronista!']
       ],
       stages: [
@@ -125,7 +129,7 @@ const GAME_DATA = {
       objective: 'Haz crecer la quinua y descubre cómo cambia según su ambiente.',
       intro: [
         ['killa', 'La quinua necesita agua, luz, nutrientes y buen suelo para crecer.'],
-        ['yaku',  '¡Y yo soy parte de ese proceso!'],
+        ['yaku',  'Yo también formo parte de ese proceso. El agua es fundamental para los seres vivos y participa en diferentes funciones de las plantas.', 'yaku-06'],
         ['inti',  'Si cambia su ambiente, cambia su desarrollo. ¡Ayúdala a crecer!']
       ],
       stages: [
@@ -172,8 +176,10 @@ const GAME_DATA = {
       evidence: { title: 'La vida en los Andes', text: 'La quinua necesita agua, luz, nutrientes y un suelo apropiado. Si la acequia se obstruye, el cultivo no se desarrolla.' },
       outro: [
         ['inti',  '¡Segunda evidencia!'],
+        ['yaku',  '¡Qué bien! Ahora sabemos por qué es importante que el agua llegue a los cultivos.', 'yaku-07'],
         ['killa', 'Para limpiar la acequia hay que mover piedras, tierra y herramientas…'],
-        ['inti',  '¡Eso es Física: fuerza, masa y aceleración!']
+        ['inti',  '¡Eso es Física: fuerza, masa y aceleración!'],
+        ['yaku',  '¡Por fin! Quiero descubrir qué tiene que ver una fuerza con mi recorrido.', 'yaku-08']
       ]
     },
 
@@ -185,7 +191,7 @@ const GAME_DATA = {
       intro: [
         ['inti', 'En nuestro experimento, un carrito llevó recipientes con agua en cuatro ensayos.'],
         ['sisa', 'La segunda ley de Newton dice: F = m × a.'],
-        ['yaku', '¡Usa bien las unidades: newtons, kilogramos y m/s²!']
+        ['yaku',  '¡No olvides utilizar las unidades correctas! Los resultados nos ayudarán a comprender mejor el movimiento del carrito.', 'yaku-09']
       ],
       stages: [
         {
@@ -229,7 +235,7 @@ const GAME_DATA = {
       evidence: { title: 'La fuerza que mueve el agua', text: 'Mover más masa exige más fuerza (F = m · a). Retirar piedras, sedimentos y transportar herramientas requiere organizar el trabajo.' },
       outro: [
         ['sisa', '¡Tercera evidencia!'],
-        ['yaku', 'Ahora quiero saber cuánta agua llega… y cuánta se pierde.'],
+        ['yaku',  '¡Cada vez estamos más cerca! Pero todavía necesitamos saber cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado.', 'yaku-10'],
         ['sisa', 'Eso lo resolveremos con Matemáticas.']
       ]
     },
@@ -287,6 +293,7 @@ const GAME_DATA = {
       evidence: { title: 'El tiempo del agua', text: 'Una obstrucción del 25 % baja el flujo de 240 a 180 L/min. Trabajando juntos, 8 agricultores limpian 1.200 m en 6 horas.' },
       outro: [
         ['sisa',  '¡Cuarta evidencia! Juntos, 8 agricultores limpian 1.200 metros en solo 6 horas.'],
+        ['yaku',  '¡Ahora sabemos calcular cuánto tiempo necesito para llenar un depósito! Esto nos ayudará a comprender mejor el aprovechamiento del agua.', 'yaku-11'],
         ['killa', 'Ahora debemos decidir cómo organizar el mantenimiento.']
       ]
     },
@@ -352,7 +359,8 @@ const GAME_DATA = {
       intro: [
         ['inti',  'Encontré un sobre escondido en la última página del cuaderno.'],
         ['killa', 'El mensaje habla del agua y de los canales de riego.'],
-        ['yaku',  '¡Léelo, por favor! Es sobre mí.']
+        ['yaku',  '¡Eso tiene que ver conmigo! ¡Léelo, por favor!', 'yaku-12'],
+        ['yaku',  '¡Espero que puedas encontrar todas las respuestas! ¡Esta es nuestra última oportunidad!', 'yaku-13']
       ],
       stages: [
         {
@@ -393,7 +401,7 @@ const GAME_DATA = {
       evidence: { title: 'The last clue', text: 'Canals need regular maintenance. Community work helps protect water resources and agriculture.' },
       outro: [
         ['sisa', '¡Tenemos las seis evidencias!'],
-        ['yaku', '¡Ya quiero volver a recorrer los campos!']
+        ['yaku',  '¡Por fin! ¡Ya quiero volver a recorrer los campos!', 'yaku-16']
       ]
     }
   ],
@@ -405,6 +413,7 @@ const GAME_DATA = {
     intro: [
       ['inti',  'Con las seis evidencias, ahora toca decidir.'],
       ['killa', 'Necesitamos una solución que podamos mantener y que beneficie a todos.'],
+      ['yaku',  'Yo quiero volver a recorrer las acequias sin encontrar obstáculos. Pero también quiero que las personas comprendan que el agua es un recurso que debemos cuidar.', 'yaku-15'],
       ['sisa',  'Elige la mejor alternativa y justifícala con al menos dos evidencias.']
     ],
     alternatives: [
@@ -421,13 +430,15 @@ const GAME_DATA = {
     ],
     after: [
       ['sisa', '¡Buena decisión! Con organización y participación podemos recuperar nuestras acequias.'],
-      ['inti', 'Y recuerda: el mantenimiento debe ser periódico.']
+      ['inti', 'Y recuerda: el mantenimiento debe ser periódico.'],
+      ['yaku',  '¡Entonces todavía tengo esperanza de volver a recorrer las acequias!', 'yaku-14']
     ]
   },
 
   ending: [
     ['killa', '¡Gracias! El agua vuelve a llegar a nuestra quinua.'],
-    ['yaku',  '¡Por fin recorro los campos otra vez! Mientras cuiden las acequias, llevaré vida a los cultivos.'],
+    ['yaku',  'Y yo aprendí que no basta con que el agua exista. También necesitamos personas que se preocupen por cuidar y mantener los caminos por donde circula.', 'yaku-17'],
+    ['yaku',  '¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos.', 'yaku-18'],
     ['sisa',  'Una comunidad organizada puede resolver sus problemas.'],
     ['inti',  '¡El agua es vida, cuidarla es responsabilidad de todos!']
   ]

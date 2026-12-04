@@ -2,6 +2,8 @@
 
 ## Diálogos de los personajes
 
+Las líneas marcadas con *(audio)* tienen la voz grabada de Yaku.
+
 ## 1. Presentación y el problema
 
 **KILLA:** ¡Hola! Soy Killa, agricultor de Lloa. Cultivo quinua en estas montañas y sé lo importante que es el agua.
@@ -10,17 +12,21 @@
 
 **SISA:** Mi nombre es Sisa. Soy dirigente comunitario: organizo a los vecinos y busco soluciones para todos.
 
-**YAKU:** ¡Y yo soy Yaku, una gota de agua que habla! Recorro las acequias para llevar vida a los cultivos.
+**YAKU:** ¡Y tampoco se olviden de mí! Soy Yaku, una pequeña gota de agua. Mi recorrido debería continuar por estas acequias hasta llegar a los cultivos, pero ahora encuentro obstáculos por todas partes. *(audio yaku-01)*
 
 **KILLA:** Pero tenemos un problema. Esta mañana el agua no llegaba a mis terrenos.
 
 **KILLA:** Seguí la acequia y la encontré tapada con tierra, piedras, hojas y basura. Si no hacemos algo, perderemos la quinua.
 
-**YAKU:** ¡Encuentro obstáculos por todas partes! Así no puedo llegar a los campos.
+**YAKU:** Claro. Antes podía recorrer las acequias sin dificultades, pero ahora encuentro basura, piedras y sedimentos que impiden que el agua avance correctamente. Si las acequias no reciben mantenimiento, muchos cultivos pueden quedarse sin el agua que necesitan. *(audio yaku-02)*
 
 **SISA:** En el centro comunitario encontré este cuaderno. Tiene seis registros y cada uno esconde una evidencia.
 
+**YAKU:** ¡Eso significa que podremos descubrir cómo recuperar mi recorrido! *(audio yaku-03)*
+
 **INTI:** ¡Necesitamos tu ayuda! Supera las seis misiones y juntos encontraremos la mejor solución.
+
+**YAKU:** ¡Vamos! Cada pista que encontremos será un paso más para que pueda volver a recorrer los campos de quinua. *(audio yaku-04)*
 
 ## 2. Misión 1 · Historia: El legado del agua
 
@@ -29,6 +35,8 @@
 **SISA:** El primer registro habla de nuestros antepasados y de cómo aprovechaban el agua.
 
 **KILLA:** Construyeron canales increíbles… y sabían que había que cuidarlos.
+
+**YAKU:** ¡Exactamente! Mi recorrido por las acequias es parte de una historia mucho más antigua. Las personas han buscado diferentes maneras de transportar y aprovechar el agua. *(audio yaku-05)*
 
 **INTI:** ¡Descubre sus secretos y abre el sello del cronista!
 
@@ -50,7 +58,7 @@
 
 **KILLA:** La quinua necesita agua, luz, nutrientes y buen suelo para crecer.
 
-**YAKU:** ¡Y yo soy parte de ese proceso!
+**YAKU:** Yo también formo parte de ese proceso. El agua es fundamental para los seres vivos y participa en diferentes funciones de las plantas. *(audio yaku-06)*
 
 **INTI:** Si cambia su ambiente, cambia su desarrollo. ¡Ayúdala a crecer!
 
@@ -64,9 +72,13 @@
 
 **INTI:** ¡Segunda evidencia!
 
+**YAKU:** ¡Qué bien! Ahora sabemos por qué es importante que el agua llegue a los cultivos. *(audio yaku-07)*
+
 **KILLA:** Para limpiar la acequia hay que mover piedras, tierra y herramientas…
 
 **INTI:** ¡Eso es Física: fuerza, masa y aceleración!
+
+**YAKU:** ¡Por fin! Quiero descubrir qué tiene que ver una fuerza con mi recorrido. *(audio yaku-08)*
 
 ## 4. Misión 3 · Física: La fuerza que mueve el agua
 
@@ -76,7 +88,7 @@
 
 **SISA:** La segunda ley de Newton dice: F = m × a.
 
-**YAKU:** ¡Usa bien las unidades: newtons, kilogramos y m/s²!
+**YAKU:** ¡No olvides utilizar las unidades correctas! Los resultados nos ayudarán a comprender mejor el movimiento del carrito. *(audio yaku-09)*
 
 ### Pistas (las dice Inti o Yaku al pedir ayuda)
 
@@ -88,7 +100,7 @@
 
 **SISA:** ¡Tercera evidencia!
 
-**YAKU:** Ahora quiero saber cuánta agua llega… y cuánta se pierde.
+**YAKU:** ¡Cada vez estamos más cerca! Pero todavía necesitamos saber cuánta agua circula y cuánto tiempo necesitamos para llenar un espacio determinado. *(audio yaku-10)*
 
 **SISA:** Eso lo resolveremos con Matemáticas.
 
@@ -109,6 +121,8 @@
 ### Al conseguir la evidencia
 
 **SISA:** ¡Cuarta evidencia! Juntos, 8 agricultores limpian 1.200 metros en solo 6 horas.
+
+**YAKU:** ¡Ahora sabemos calcular cuánto tiempo necesito para llenar un depósito! Esto nos ayudará a comprender mejor el aprovechamiento del agua. *(audio yaku-11)*
 
 **KILLA:** Ahora debemos decidir cómo organizar el mantenimiento.
 
@@ -143,7 +157,9 @@
 
 **KILLA:** El mensaje habla del agua y de los canales de riego.
 
-**YAKU:** ¡Léelo, por favor! Es sobre mí.
+**YAKU:** ¡Eso tiene que ver conmigo! ¡Léelo, por favor! *(audio yaku-12)*
+
+**YAKU:** ¡Espero que puedas encontrar todas las respuestas! ¡Esta es nuestra última oportunidad! *(audio yaku-13)*
 
 ### Pistas (las dice Inti o Yaku al pedir ayuda)
 
@@ -155,13 +171,15 @@
 
 **SISA:** ¡Tenemos las seis evidencias!
 
-**YAKU:** ¡Ya quiero volver a recorrer los campos!
+**YAKU:** ¡Por fin! ¡Ya quiero volver a recorrer los campos! *(audio yaku-16)*
 
 ## 8. La decisión final
 
 **INTI:** Con las seis evidencias, ahora toca decidir.
 
 **KILLA:** Necesitamos una solución que podamos mantener y que beneficie a todos.
+
+**YAKU:** Yo quiero volver a recorrer las acequias sin encontrar obstáculos. Pero también quiero que las personas comprendan que el agua es un recurso que debemos cuidar. *(audio yaku-15)*
 
 **SISA:** Elige la mejor alternativa y justifícala con al menos dos evidencias.
 
@@ -189,11 +207,15 @@
 
 **INTI:** Y recuerda: el mantenimiento debe ser periódico.
 
+**YAKU:** ¡Entonces todavía tengo esperanza de volver a recorrer las acequias! *(audio yaku-14)*
+
 ## 9. Desenlace
 
 **KILLA:** ¡Gracias! El agua vuelve a llegar a nuestra quinua.
 
-**YAKU:** ¡Por fin recorro los campos otra vez! Mientras cuiden las acequias, llevaré vida a los cultivos.
+**YAKU:** Y yo aprendí que no basta con que el agua exista. También necesitamos personas que se preocupen por cuidar y mantener los caminos por donde circula. *(audio yaku-17)*
+
+**YAKU:** ¡Mi recorrido no termina aquí! Mientras las personas cuiden las acequias, podré seguir llevando vida a los cultivos. *(audio yaku-18)*
 
 **SISA:** Una comunidad organizada puede resolver sus problemas.
 

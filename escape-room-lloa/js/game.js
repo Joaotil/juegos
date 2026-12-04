@@ -70,6 +70,7 @@
     }
     return {
       unlock() { unlocked = true; if (S.sound) { ensure(); this.music(true); } },
+      duck(on) { if (music && ctx) music.gain.setTargetAtTime(on ? 0.05 : 0.22, ctx.currentTime, 0.15); },
       music(on) { clearTimeout(timer); timer = null; if (on && S.sound && ensure()) timer = setTimeout(step, 400); },
       click: () => tone(660, 0.08, { type: 'triangle', vol: 0.07 }),
       blip: () => tone(480 + Math.random() * 90, 0.035, { vol: 0.02 }),
@@ -88,6 +89,7 @@
     $$('.js-sound').forEach((b) => b.setAttribute('aria-pressed', String(on)));
     $$('.js-sound-text').forEach((b) => { b.textContent = 'Sonido: ' + (on ? 'activado' : 'silenciado'); });
     Snd.music(on);
+    if (!on) stopVoice();
   }
 
   /* ======================================================= EFECTOS */
@@ -159,6 +161,16 @@
   /* ======================================================= DIÁLOGOS
      Cada vez que habla un personaje aparece de cuerpo entero, animado. */
   let dialogOpen = false;
+  let voice = null; // audio grabado de Yaku que suena ahora
+  function stopVoice() { if (voice) { voice.pause(); voice = null; Snd.duck(false); } }
+  function playVoice(id) {
+    stopVoice();
+    if (!id || !S.sound) return null;
+    voice = new Audio(`assets/sounds/yaku/${id}.m4a`);
+    const v = voice;
+    v.play().then(() => Snd.duck(true)).catch(() => { if (voice === v) voice = null; });
+    return v;
+  }
   function playDialogue(lines) {
     return new Promise((resolve) => {
       const box = $('#dialog'), txt = $('#dlg-text'), nm = $('#dlg-name'), role = $('#dlg-role'), stage = $('#dlg-actor');
@@ -168,19 +180,19 @@
       requestAnimationFrame(() => box.classList.add('open'));
 
       function close() {
-        clearInterval(timer); ac.abort(); dialogOpen = false;
+        clearInterval(timer); ac.abort(); dialogOpen = false; stopVoice();
         box.classList.remove('open');
         setTimeout(() => { if (!dialogOpen) box.hidden = true; }, 240);
         resolve();
       }
       function finish() {
         clearInterval(timer); typing = false; txt.textContent = full;
-        actor && actor.classList.remove('talking');
+        if (!voice) actor && actor.classList.remove('talking'); // con voz, la boca se mueve hasta que termina el audio
         next.textContent = i >= lines.length - 1 ? 'Continuar' : 'Siguiente';
       }
       function show() {
         if (i >= lines.length) return close();
-        const [who, t] = lines[i];
+        const [who, t, clip] = lines[i];
         const c = D.characters[who] || D.characters.narr;
         box.classList.toggle('is-narr', who === 'narr');
         if (who !== who0) {
@@ -198,16 +210,23 @@
         }
         nm.textContent = c.name; role.textContent = c.role;
         full = t; txt.textContent = ''; next.textContent = 'Siguiente';
+        const v = playVoice(clip);
+        if (v) {
+          actor && actor.classList.add('talking');
+          v.addEventListener('ended', () => { if (voice === v) { voice = null; Snd.duck(false); actor && actor.classList.remove('talking'); } });
+        }
         if (reduced) return finish();
         typing = true; actor && actor.classList.add('talking');
-        let n = 0;
+        // con voz, el texto aparece al ritmo del audio
+        let n = 0, step = v ? 0.5 : 2;
+        if (v) v.addEventListener('loadedmetadata', () => { if (isFinite(v.duration) && v.duration > 0) step = full.length / (v.duration * 0.9 * 1000 / 22); });
         timer = setInterval(() => {
-          n += 2; txt.textContent = full.slice(0, n);
-          if (n % 8 === 0) Snd.blip();
+          n += step; txt.textContent = full.slice(0, Math.floor(n));
+          if (!v && Math.floor(n) % 8 === 0) Snd.blip();
           if (n >= full.length) finish();
         }, 22);
       }
-      function advance() { Snd.click(); if (typing) finish(); else { i++; show(); } }
+      function advance() { Snd.click(); if (typing) finish(); else { stopVoice(); i++; show(); } }
 
       next.addEventListener('click', (e) => { e.stopPropagation(); advance(); }, { signal: ac.signal });
       skip.addEventListener('click', (e) => { e.stopPropagation(); Snd.click(); close(); }, { signal: ac.signal });
