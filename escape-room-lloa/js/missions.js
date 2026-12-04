@@ -275,7 +275,7 @@ window.GAME_DATA = {
       reward: { id: 'tiempo', name: 'Llave del Tiempo Justo', en: 'Key of Fair Time', color: '#d8a93a' },
       steps: [
         { type: 'dialogue', lines: [
-          { who: 'nicolas', text: 'Misión 4 — Matemáticas. Miren esta pista: si no organizamos los horarios, unas familias riegan mucho y otras casi nada. Necesitamos una forma de repartir el tiempo de forma justa para todos.' },
+          { who: 'nicolas', text: 'Misión 4 — Matemáticas. Miren esta pista: si no organizamos los horarios, unas familias riegan mucho y otras casi nada. Necesitamos una forma de repartir el tiempo de manera justa para todos.', audio: 'audio/nicolas/mision4-matematicas.mp3' },
           { who: 'lucia', text: 'Mi familia recibe menos tiempo de riego y no alcanza a llenar su depósito.' },
           { who: 'killa', text: 'El tanque de reserva tiene un candado de tres números. Los cálculos de la junta abrirán el camino.' }
         ]},
@@ -337,7 +337,7 @@ window.GAME_DATA = {
       reward: { id: 'acuerdo', name: 'Sello del Acuerdo', en: 'Seal of Agreement', color: '#a4553a' },
       steps: [
         { type: 'dialogue', lines: [
-          { who: 'nicolas', text: 'Misión 5 — Emprendimiento. Última pista: ya tienen toda la información. Piensen en una solución que sirva para todos, que se pueda cumplir y que evite peleas por el agua.' },
+          { who: 'nicolas', text: 'Misión 5 — Emprendimiento. Última pista: ya tienen toda la información. Piensen en una solución que sirva para todos, que se pueda cumplir y que evite peleas por el agua.', audio: 'audio/nicolas/mision5-emprendimiento.mp3' },
           { who: 'killa', text: '¡Ya tenemos todas las pistas! Ahora debemos encontrar una solución para evitar los conflictos por el agua.' },
           { who: 'killa', text: 'El problema: no hay un horario claro; algunos usan más agua de la que les corresponde y otros se quedan sin regar. Eso genera peleas.' }
         ]},
@@ -590,7 +590,7 @@ window.GAME_DATA = {
       ]
     },
     closing: [
-      { who: 'nicolas', text: 'Cierre. Ya resolvieron todas las misiones, guardianes. Ahora escuchen el final.' },
+      { who: 'nicolas', text: '¡Excelente! Ya resolvieron todas las misiones, guardianes. Ahora escuchen el final.', audio: 'audio/nicolas/cierre-final.mp3' },
       { who: 'killa', text: '¡Misión cumplida! Hoy aprendimos que cuidar el agua requiere organización, conocimiento y responsabilidad.' },
       { who: 'lucia', text: 'Con turnos justos podremos proteger nuestros cultivos.' },
       { who: 'oscar', text: 'El conocimiento de nuestros antepasados sigue vivo.' },
