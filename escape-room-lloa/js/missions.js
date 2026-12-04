@@ -47,7 +47,7 @@ window.GAME_DATA = {
     { who: 'nicolas', text: 'Guardianes del Agua. El Agua de Lloa.', audio: 'audio/nicolas/intro-titulo.mp3' },
     { who: 'nicolas', text: 'Lloa, parroquia rural al suroccidente de Quito, en Pichincha. Ríos, quebradas y vertientes bajan de la montaña… pero el agua no llega igual a todas las parcelas de mashua.' },
     { who: 'killa', text: 'Hola, soy Killa y vivo en Lloa. Nuestra comunidad enfrenta un problema: cada vez tenemos menos agua para regar nuestros cultivos.', audio: 'audio/killa/intro-hola.mp3' },
-    { who: 'lucia', text: 'Mi familia no recibe suficiente agua durante su turno y nuestros cultivos se están secando.' },
+    { who: 'lucia', text: 'Mi familia no recibe suficiente agua durante su turno y nuestros cultivos se están secando.', audio: 'audio/lucia/intro-familia.mp3' },
     { who: 'oscar', text: 'Nuestros antepasados nos enseñaron a compartir el agua mediante acuerdos y turnos organizados.' },
     { who: 'killa', text: 'Nuestra misión es superar retos para encontrar una solución justa. ¿Están listos?', audio: 'audio/killa/intro-mision.mp3' }
   ],
@@ -223,7 +223,7 @@ window.GAME_DATA = {
       steps: [
         { type: 'dialogue', lines: [
           { who: 'nicolas', text: 'Misión 3 — Física. Pista importante: imaginen un carrito lleno de agua, pesa mucho. Si queremos que avance igual de rápido que uno vacío, vamos a tener que empujar con mucha más fuerza.', audio: 'audio/nicolas/mision3-fisica.mp3' },
-          { who: 'lucia', text: 'Necesitamos transportar agua en un carrito, pero cuando está muy cargado cuesta más moverlo.' }
+          { who: 'lucia', text: 'Necesitamos transportar agua en un carrito, pero cuando está muy cargado cuesta más moverlo.', audio: 'audio/lucia/mision3-carrito.mp3' }
         ]},
         {
           type: 'choice', speaker: 'lucia',
@@ -283,7 +283,7 @@ window.GAME_DATA = {
       steps: [
         { type: 'dialogue', lines: [
           { who: 'nicolas', text: 'Misión 4 — Matemáticas. Miren esta pista: si no organizamos los horarios, unas familias riegan mucho y otras casi nada. Necesitamos una forma de repartir el tiempo de manera justa para todos.', audio: 'audio/nicolas/mision4-matematicas.mp3' },
-          { who: 'lucia', text: 'Mi familia recibe menos tiempo de riego y no alcanza a llenar su depósito.' },
+          { who: 'lucia', text: 'Mi familia recibe menos tiempo de riego y no alcanza a llenar su depósito.', audio: 'audio/lucia/mision4-deposito.mp3' },
           { who: 'killa', text: 'El tanque de reserva tiene un candado de tres números. Los cálculos de la junta abrirán el camino.' }
         ]},
         {
@@ -603,7 +603,7 @@ window.GAME_DATA = {
     closing: [
       { who: 'nicolas', text: '¡Excelente! Ya resolvieron todas las misiones, guardianes. Ahora escuchen el final.', audio: 'audio/nicolas/cierre-final.mp3' },
       { who: 'killa', text: '¡Misión cumplida! Hoy aprendimos que cuidar el agua requiere organización, conocimiento y responsabilidad.', audio: 'audio/killa/cierre-mision-cumplida.mp3' },
-      { who: 'lucia', text: 'Con turnos justos podremos proteger nuestros cultivos.' },
+      { who: 'lucia', text: 'Con turnos justos podremos proteger nuestros cultivos.', audio: 'audio/lucia/cierre-turnos.mp3' },
       { who: 'oscar', text: 'El conocimiento de nuestros antepasados sigue vivo.' },
       { who: 'killa', text: '¡Gracias por ayudarnos, guardianes!', audio: 'audio/killa/cierre-gracias.mp3' },
       { who: 'all', text: '¡Cada gota cuenta!', audio: 'audio/todos-cada-gota.mp3' }
